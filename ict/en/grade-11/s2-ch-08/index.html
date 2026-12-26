@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team Project: An Application for the Pesantren - ICT Module Grade 11 Senior High</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="ICT Module Grade 11, Chapter 8. Build a complete web application (Flask + SQLite or similar) as a team. Apply project management: Kanban, Git, deadlines…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/en/grade-11/s2-ch-08/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-11/s2-ch-08/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-11/s2-ch-08/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Team Project: An Application for the Pesantren - ICT Module Grade 11 Senior High">
+<meta property="og:description" content="ICT Module Grade 11, Chapter 8. Build a complete web application (Flask + SQLite or similar) as a team. Apply project management: Kanban, Git, deadlines…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/en/grade-11/s2-ch-08/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/en/grade-11/s2-ch-08/", "url": "https://creatorbe.github.io/modules/ict/en/grade-11/s2-ch-08/", "name": "Team Project: An Application for the Pesantren - ICT Module Grade 11 Senior High", "description": "ICT Module Grade 11, Chapter 8. Build a complete web application (Flask + SQLite or similar) as a team. Apply project management: Kanban, Git, deadlines…", "inLanguage": "en", "image": "https://creatorbe.github.io/modules/ict/assets/cover-en.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/en/", "name": "ICT Module for Santri"}, "educationalLevel": "Grade 11, Senior High", "teaches": "Team Project: An Application for the Pesantren"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ICT Module for Santri", "item": "https://creatorbe.github.io/modules/ict/en/"}, {"@type": "ListItem", "position": 2, "name": "Grade 11", "item": "https://creatorbe.github.io/modules/ict/en/grade-11/"}, {"@type": "ListItem", "position": 3, "name": "Team Project: An Application for the Pesantren - ICT Module Grade 11 Senior High", "item": "https://creatorbe.github.io/modules/ict/en/grade-11/s2-ch-08/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">ICT Module for Santri</a><a href="../">Grade 11</a><a class="language" lang="id" href="../../../id/grade-11/s2-ch-08/">Bahasa Indonesia</a></nav></header><main><div class="head"><div class="kicker">Learning Book · Grade 11 · Semester 2 · Chapter 8</div><h1>Team Project: An Application for the Pesantren</h1><div class="badges"><span>★ Core</span><span>Strand: Cross-Disciplinary Project</span></div><div class="scroll"><table class="alok"><tr><td><b>Theory (40')</b></td><td>5' opening · 20' plan review (Chapter 3) · 15' sprint allocation</td></tr><tr><td><b>Practicum (40')</b></td><td>40' work (3–4 meetings) + demo and presentation</td></tr></table></div></div><h2>Chapter Goals</h2>
+<p>After this chapter, you can:</p>
+<ol>
+<li>Build a complete web application (Flask + SQLite or similar) as a team.</li>
+<li>Apply project management: Kanban, Git, deadlines.</li>
+<li>Test the application with real users.</li>
+<li>Write documentation for users and developers.</li>
+<li>Present and demonstrate the application.</li>
+</ol>
+<div class="box"><div class="t">In the workplace</div>This project imitates the work of a professional software team, from plan to release. The result becomes a strong portfolio for university and work.</div><h2>1. Minimum Application Requirements</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:20%">Aspect</th>
+<th>Requirement</th>
+</tr>
+<tr>
+<td>Function</td>
+<td>Full CRUD for the main data + 1 summary/report feature</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>A database with at least 2 related tables</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>Parameterised queries, server validation, no real personal data</td>
+</tr>
+<tr>
+<td>Interface</td>
+<td>Responsive, easy to use (UI/UX principles)</td>
+</tr>
+<tr>
+<td>Collaboration</td>
+<td>A shared Git repository, every member has commits</td>
+</tr>
+<tr>
+<td>Documentation</td>
+<td>README: purpose, how to use, how to run, limitations, AI statement</td>
+</tr>
+</table></div>
+<h2>2. Sprints (Work Rounds)</h2>
+<div class="flow"><div class="fbox">Sprint 1<br><span class="small">database and list page</span></div><div class="farrow">→</div><div class="fbox">Sprint 2<br><span class="small">add, edit, delete</span></div><div class="farrow">→</div><div class="fbox">Sprint 3<br><span class="small">reports and interface</span></div><div class="farrow">→</div><div class="fbox">Sprint 4<br><span class="small">user testing and fixes</span></div></div><p>At the end of each sprint, show a usable result (a small demo) to the teacher.</p>
+<h2>3. User Testing and Release</h2>
+<ul>
+<li>Give 3 real users (santri/officers) tasks, observe, record problems.</li>
+<li>Fix high-priority problems first.</li>
+<li>Release: run it on a lab PC/server and show it to the client (the relevant pesantren department).</li>
+</ul>
+<h2>Manual Way vs AI Way</h2>
+<div class="two"><div><div class="box"><div class="t">Manual way (must be mastered)</div>The design, core code, and technical decisions are made by the team. AI is an assistant whose help is recorded.</div></div><div><div class="box"><div class="t">AI way</div>Example prompt:<br><i>"Review our Flask project's folder structure and app.py: are there security or structural problems to fix? Just list the findings: [code summary]."</i></div></div></div><p><b>Check before using an AI answer:</b></p>
+<ol>
+<li>Every finding is tested and fixed by the team.</li>
+<li>AI help is recorded in the README.</li>
+<li>Every member must be able to explain their part of the code.</li>
+</ol>
+<h2>Adab: Strength Lies in Togetherness</h2>
+<div class="box adab"><div class="t">Strength Lies in Togetherness</div><div class="arab">يَدُ اللَّهِ مَعَ الْجَمَاعَةِ</div><p class="small" style="text-align:center"><i>"The Hand (help) of Allah is with the community."</i> (Narrated by At-Tirmidhi no. 2166; graded sahih by Al-Albani)</p><p>This hadith is about the importance of keeping the Muslims united. The same lesson applies to teamwork: consultation, helping one another, and not going separate ways make work more blessed and successful.</p>
+</div><h2>Summary</h2>
+<ul>
+<li>Requirements: CRUD + reports, 2 related tables, secure, responsive, Git, README.</li>
+<li>Work in 4 sprints with a demo at the end of each.</li>
+<li>Test with 3 real users, fix, release.</li>
+<li>Each member is responsible for their part.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/en/grade-11/s2-ch-08.md">Edit this page</a><a class="button" href="../../../pdf/ict-module-en-grade-11.pdf" download>Download PDF Grade 11</a></div><div class="pager"><a class="button outline" href="../s2-ch-07/">← Previous</a><a class="button outline next" href="../s2-ch-09/">Next →</a></div></main><footer>Edition 1 · 2026 · Compiled by <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

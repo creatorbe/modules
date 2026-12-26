@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading and Fixing AI-Made Code - ICT Module Grade 9 Junior High</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="ICT Module Grade 9, Chapter 3. Read code line by line and understand its purpose. Find syntax, logic, and data-type errors. Test code with normal, boundary…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/en/grade-09/s1-ch-03/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-09/s1-ch-03/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-09/s1-ch-03/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reading and Fixing AI-Made Code - ICT Module Grade 9 Junior High">
+<meta property="og:description" content="ICT Module Grade 9, Chapter 3. Read code line by line and understand its purpose. Find syntax, logic, and data-type errors. Test code with normal, boundary…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/en/grade-09/s1-ch-03/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/en/grade-09/s1-ch-03/", "url": "https://creatorbe.github.io/modules/ict/en/grade-09/s1-ch-03/", "name": "Reading and Fixing AI-Made Code - ICT Module Grade 9 Junior High", "description": "ICT Module Grade 9, Chapter 3. Read code line by line and understand its purpose. Find syntax, logic, and data-type errors. Test code with normal, boundary…", "inLanguage": "en", "image": "https://creatorbe.github.io/modules/ict/assets/cover-en.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/en/", "name": "ICT Module for Santri"}, "educationalLevel": "Grade 9, Junior High", "teaches": "Reading and Fixing AI-Made Code"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ICT Module for Santri", "item": "https://creatorbe.github.io/modules/ict/en/"}, {"@type": "ListItem", "position": 2, "name": "Grade 9", "item": "https://creatorbe.github.io/modules/ict/en/grade-09/"}, {"@type": "ListItem", "position": 3, "name": "Reading and Fixing AI-Made Code - ICT Module Grade 9 Junior High", "item": "https://creatorbe.github.io/modules/ict/en/grade-09/s1-ch-03/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">ICT Module for Santri</a><a href="../">Grade 9</a><a class="language" lang="id" href="../../../id/grade-09/s1-ch-03/">Bahasa Indonesia</a></nav></header><main><div class="head"><div class="kicker">Learning Book · Grade 9 · Semester 1 · Chapter 3</div><h1>Reading and Fixing AI-Made Code</h1><div class="badges"><span>★ Core</span><span>Strand: Artificial Intelligence</span></div><div class="scroll"><table class="alok"><tr><td><b>Theory (40')</b></td><td>5' opening · 25' lesson · 10' quick quiz</td></tr><tr><td><b>Practicum (40')</b></td><td>5' typing · 30' practicum sheet · 5' save &amp; oral check</td></tr></table></div></div><h2>Chapter Goals</h2>
+<p>After this chapter, you can:</p>
+<ol>
+<li>Read code line by line and understand its purpose.</li>
+<li>Find syntax, logic, and data-type errors.</li>
+<li>Test code with normal, boundary, and odd cases.</li>
+<li>Ask AI to explain code, not just to write it.</li>
+<li>Take responsibility for the code you use.</li>
+</ol>
+<div class="box"><div class="t">In the workplace</div>Today's programmers use AI assistants a lot. What sets a reliable programmer apart is the ability to read, test, and fix AI code, because AI often makes subtle mistakes.</div><h2>1. Why Must AI Code Be Checked?</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:35%">Common problems with AI code</th>
+<th>Example</th>
+</tr>
+<tr>
+<td>Logic errors</td>
+<td>A wrong average formula, a loop bound off by one</td>
+</tr>
+<tr>
+<td>Not what was needed</td>
+<td>Adds unrequested features, misses an important condition</td>
+</tr>
+<tr>
+<td>Uses functions that do not exist</td>
+<td>Invented function or module names (hallucination)</td>
+</tr>
+<tr>
+<td>Does not handle odd input</td>
+<td>The program crashes on empty or letter input</td>
+</tr>
+<tr>
+<td>Security holes</td>
+<td>Stores passwords as plain text</td>
+</tr>
+</table></div>
+<h2>2. Types of Error</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:15%">Type</th>
+<th style="width:40%">Sign</th>
+<th>How to find it</th>
+</tr>
+<tr>
+<td>Syntax</td>
+<td>The program will not run (SyntaxError)</td>
+<td>Read the error message and its line number</td>
+</tr>
+<tr>
+<td>Runtime</td>
+<td>Runs then stops with an error (TypeError, ZeroDivisionError)</td>
+<td>Read the traceback from the bottom up</td>
+</tr>
+<tr>
+<td>Logic</td>
+<td>Runs without error but the result is wrong</td>
+<td>Test with data whose result you already know</td>
+</tr>
+</table></div>
+<h2>3. Techniques for Reading Code</h2>
+<ol>
+<li>Read the program's purpose first. What input and output are expected?</li>
+<li>Trace it with a trace table (as in Grade 8).</li>
+<li>Add temporary <code>print()</code> lines to see variable contents.</li>
+<li>Test 3 kinds of case: <b>normal</b> (ordinary data), <b>boundary</b> (0, empty, a value exactly at a limit), <b>odd</b> (letters, negatives).</li>
+<li>Fix one error, test again, then continue.</li>
+</ol>
+<h2>4. Prompts for Learning from AI</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:20%">Purpose</th>
+<th>Sample prompt</th>
+</tr>
+<tr>
+<td>Understand</td>
+<td>"Explain line by line what this code does."</td>
+</tr>
+<tr>
+<td>Find a bug</td>
+<td>"This code should … but the result is … Where is the mistake likely to be? Do not rewrite it yet."</td>
+</tr>
+<tr>
+<td>Test</td>
+<td>"Suggest 5 test cases, including boundary cases, for this function."</td>
+</tr>
+</table></div>
+<h2>Manual Way vs AI Way</h2>
+<div class="two"><div><div class="box"><div class="t">Manual way (must be mastered)</div>Find bugs yourself by tracing and testing. AI is used to explain, not to think for you.</div></div><div><div class="box"><div class="t">AI way</div>Example prompt:<br><i>"This Python function should return the largest number in a list, but for [-5, -2, -9] it returns 0. Explain why without giving the fixed code: [code]."</i></div></div></div><p><b>Check before using an AI answer:</b></p>
+<ol>
+<li>Prove the AI's explanation by running the code.</li>
+<li>Write the fix yourself.</li>
+<li>Test again with boundary cases.</li>
+</ol>
+<h2>Adab: Humility About the Limits of Knowledge</h2>
+<div class="box adab"><div class="t">Humility About the Limits of Knowledge</div><div class="arab">قَالُوا سُبْحَانَكَ لَا عِلْمَ لَنَا إِلَّا مَا عَلَّمْتَنَا ۖ إِنَّكَ أَنتَ الْعَلِيمُ الْحَكِيمُ</div><p class="small" style="text-align:center"><i>"They (the angels) said: Exalted are You; we have no knowledge except what You have taught us. Indeed, You are the All-Knowing, the All-Wise."</i> (Qur'an, Al-Baqarah: 32)</p><p>Even the angels acknowledged the limits of their knowledge. Humans, and machines made by humans, are more limited still. The right attitude: never assume an AI answer is certainly right, check carefully, and admit when you do not yet know.</p>
+</div><h2>Summary</h2>
+<ul>
+<li>AI code can have logic errors, miss the need, or use invented functions.</li>
+<li>Syntax, runtime, and logic errors.</li>
+<li>Trace, temporary prints, test normal-boundary-odd cases.</li>
+<li>Ask AI to explain, not just to write.</li>
+<li>You are responsible for the code you use.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/en/grade-09/s1-ch-03.md">Edit this page</a><a class="button" href="../../../pdf/ict-module-en-grade-09.pdf" download>Download PDF Grade 9</a></div><div class="pager"><a class="button outline" href="../s1-ch-02/">← Previous</a><a class="button outline next" href="../s1-ch-04/">Next →</a></div></main><footer>Edition 1 · 2026 · Compiled by <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

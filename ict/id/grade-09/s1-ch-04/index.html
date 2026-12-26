@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calc Lanjut: VLOOKUP, Validasi, dan Administrasi Data - Modul TIK Kelas 9 SMP</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="Modul TIK Kelas 9, Bab 4. Mencari data otomatis dengan VLOOKUP (dan XLOOKUP). Membatasi isian dengan Validity (daftar pilihan). Mengolah teks dengan CONCAT…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/id/grade-09/s1-ch-04/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-09/s1-ch-04/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-09/s1-ch-04/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Calc Lanjut: VLOOKUP, Validasi, dan Administrasi Data - Modul TIK Kelas 9 SMP">
+<meta property="og:description" content="Modul TIK Kelas 9, Bab 4. Mencari data otomatis dengan VLOOKUP (dan XLOOKUP). Membatasi isian dengan Validity (daftar pilihan). Mengolah teks dengan CONCAT…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/id/grade-09/s1-ch-04/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-id.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/id/grade-09/s1-ch-04/", "url": "https://creatorbe.github.io/modules/ict/id/grade-09/s1-ch-04/", "name": "Calc Lanjut: VLOOKUP, Validasi, dan Administrasi Data - Modul TIK Kelas 9 SMP", "description": "Modul TIK Kelas 9, Bab 4. Mencari data otomatis dengan VLOOKUP (dan XLOOKUP). Membatasi isian dengan Validity (daftar pilihan). Mengolah teks dengan CONCAT…", "inLanguage": "id", "image": "https://creatorbe.github.io/modules/ict/assets/cover-id.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/id/", "name": "Modul TIK Santri"}, "educationalLevel": "Kelas 9, SMP", "teaches": "Calc Lanjut: VLOOKUP, Validasi, dan Administrasi Data"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Modul TIK Santri", "item": "https://creatorbe.github.io/modules/ict/id/"}, {"@type": "ListItem", "position": 2, "name": "Kelas 9", "item": "https://creatorbe.github.io/modules/ict/id/grade-09/"}, {"@type": "ListItem", "position": 3, "name": "Calc Lanjut: VLOOKUP, Validasi, dan Administrasi Data - Modul TIK Kelas 9 SMP", "item": "https://creatorbe.github.io/modules/ict/id/grade-09/s1-ch-04/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">Modul TIK Santri</a><a href="../">Kelas 9</a><a class="language" lang="en" href="../../../en/grade-09/s1-ch-04/">English</a></nav></header><main><div class="head"><div class="kicker">Buku Materi · Kelas 9 · Semester 1 · Bab 4</div><h1>Calc Lanjut: VLOOKUP, Validasi, dan Administrasi Data</h1><div class="badges"><span>★ Inti</span><span>Pilar: Aplikasi Perkantoran</span></div><div class="scroll"><table class="alok"><tr><td><b>Teori (40')</b></td><td>5' pembuka · 25' materi · 10' kuis kilat</td></tr><tr><td><b>Praktikum (40')</b></td><td>5' mengetik · 30' lembar praktikum · 5' simpan &amp; cek lisan</td></tr></table></div></div><h2>Target Bab</h2>
+<p>Setelah bab ini, kamu bisa:</p>
+<ol>
+<li>Mencari data otomatis dengan VLOOKUP (dan XLOOKUP).</li>
+<li>Membatasi isian dengan Validity (daftar pilihan).</li>
+<li>Mengolah teks dengan CONCAT, LEFT, UPPER, PROPER.</li>
+<li>Membekukan baris judul dan menghapus data ganda.</li>
+<li>Menyusun database sederhana yang rapi.</li>
+</ol>
+<div class="box"><div class="t">Di dunia kerja</div>Bagian administrasi mengelola ribuan data: santri, pegawai, barang, transaksi. VLOOKUP dan validasi data adalah "senjata" sehari-hari staf admin dan analis.</div><h2>1. Aturan Tabel Data yang Rapi</h2>
+<ul>
+<li>Satu baris = satu data (satu santri). Satu kolom = satu jenis informasi.</li>
+<li>Baris pertama berisi judul kolom. Tanpa baris atau kolom kosong di tengah.</li>
+<li>Ada kolom <b>ID unik</b> (misal NIS) sebagai kunci.</li>
+<li>Satu sel satu nilai: jangan menulis "7A / putra" dalam satu sel.</li>
+</ul>
+<h2>2. VLOOKUP</h2>
+<p><code>=VLOOKUP(nilai_dicari; tabel; nomor_kolom; 0)</code></p>
+<div class="two"><div><pre class="code">Sheet "Data":  A=NIS  B=Nama  C=Kelas  D=Kamar
+Sheet "Cari":  A2 = S003
+B2: =VLOOKUP(A2;Data.$A$2:$D$7;2;0)   → Fatih
+C2: =VLOOKUP(A2;Data.$A$2:$D$7;3;0)   → 8A</pre>
+</div><div><ul>
+<li>Kolom kunci harus di kolom <b>paling kiri</b> tabel.</li>
+<li>Angka <code>0</code> di akhir = cari yang persis sama.</li>
+<li>Kunci tabel dengan $ agar aman disalin.</li>
+<li>Error <code>#N/A</code> = data tidak ditemukan.</li>
+<li>LibreOffice 24.8 ke atas juga punya <code>XLOOKUP</code> yang lebih fleksibel.</li>
+</ul>
+</div></div><h2>3. Validasi Data (Daftar Pilihan)</h2>
+<p>Blok sel → <b>Data → Validity…</b> → Allow: <b>Cell range</b> atau <b>List</b> → isi daftar (misal 7A, 7B, 8A) → tab <i>Error Alert</i> untuk pesan bila salah isi. Hasilnya muncul panah daftar pilihan, dan isian di luar daftar ditolak.</p>
+<h2>4. Fungsi Teks dan Fitur Penting</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:22%">Fungsi/Fitur</th>
+<th style="width:42%">Contoh</th>
+<th>Hasil</th>
+</tr>
+<tr>
+<td><code>CONCAT</code></td>
+<td><code>=CONCAT(B2;" - ";C2)</code></td>
+<td>Ahmad - 7A</td>
+</tr>
+<tr>
+<td><code>LEFT</code></td>
+<td><code>=LEFT(C2;1)</code></td>
+<td>7 (tingkat kelas)</td>
+</tr>
+<tr>
+<td><code>UPPER / PROPER</code></td>
+<td><code>=PROPER("aHMAD fauzi")</code></td>
+<td>Ahmad Fauzi</td>
+</tr>
+<tr>
+<td><code>TRIM</code></td>
+<td><code>=TRIM(B2)</code></td>
+<td>Menghapus spasi berlebih</td>
+</tr>
+<tr>
+<td>Bekukan judul</td>
+<td>View → Freeze Cells → Freeze First Row</td>
+<td>Judul tetap terlihat saat menggulir</td>
+</tr>
+<tr>
+<td>Hapus data ganda</td>
+<td>Data → More Filters → Standard Filter → Options: <i>No duplications</i></td>
+<td>Hanya data unik</td>
+</tr>
+</table></div>
+<h2>Cara Manual vs Cara dengan AI</h2>
+<div class="two"><div><div class="box"><div class="t">Cara manual (wajib dikuasai)</div>Susun tabel dengan aturan rapi dan tulis VLOOKUP sendiri. Pahami kenapa kolom kunci harus di kiri.</div></div><div><div class="box"><div class="t">Cara dengan AI</div>Contoh prompt:<br><i>"Rumus VLOOKUP saya di LibreOffice menghasilkan #N/A padahal datanya ada: [rumus dan contoh data]. Apa kemungkinan penyebabnya?"</i></div></div></div><p><b>Cek sebelum memakai jawaban AI:</b></p>
+<ol>
+<li>Penyebab umum: spasi tersembunyi, angka tersimpan sebagai teks, lupa angka 0, tabel tidak dikunci $.</li>
+<li>Periksa sendiri satu per satu.</li>
+<li>Jangan menempel data pribadi santri asli ke AI. Pakai data contoh.</li>
+</ol>
+<h2>Adab: Setiap Pemegang Amanah Akan Ditanya</h2>
+<div class="box adab"><div class="t">Setiap Pemegang Amanah Akan Ditanya</div><div class="arab">كُلُّكُمْ رَاعٍ وَكُلُّكُمْ مَسْئُولٌ عَنْ رَعِيَّتِهِ</div><p class="small" style="text-align:center"><i>"Setiap kalian adalah pemimpin, dan setiap kalian akan dimintai pertanggungjawaban atas yang dipimpinnya."</i> (HR. Al-Bukhari no. 893 dan Muslim no. 1829)</p><p>Admin yang mengelola data santri memegang amanah. Data harus benar, rapi, dan hanya dipakai untuk keperluan yang semestinya.</p>
+</div><h2>Ringkasan</h2>
+<ul>
+<li>Tabel rapi: satu baris satu data, ada ID unik, tanpa baris kosong.</li>
+<li>VLOOKUP(nilai; tabel; kolom; 0), kunci di kolom paling kiri.</li>
+<li>Data → Validity membuat daftar pilihan.</li>
+<li>CONCAT, LEFT, PROPER, TRIM untuk teks.</li>
+<li>Freeze First Row dan Standard Filter tanpa duplikat.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/id/grade-09/s1-ch-04.md">Edit halaman ini</a><a class="button" href="../../../pdf/ict-module-id-grade-09.pdf" download>Unduh PDF Kelas 9</a></div><div class="pager"><a class="button outline" href="../s1-ch-03/">← Sebelumnya</a><a class="button outline next" href="../s1-ch-05/">Berikutnya →</a></div></main><footer>Edisi 1 · 2026 · Disusun oleh <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

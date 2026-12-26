@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basic OOP in Python: Classes and Objects - ICT Module Grade 11 Senior High</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="ICT Module Grade 11, Chapter 2. Explain the concepts of class, object, attribute, and method. Write classes with __init__ and self. Create many objects from…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-02/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-02/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-02/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Basic OOP in Python: Classes and Objects - ICT Module Grade 11 Senior High">
+<meta property="og:description" content="ICT Module Grade 11, Chapter 2. Explain the concepts of class, object, attribute, and method. Write classes with __init__ and self. Create many objects from…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-02/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-02/", "url": "https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-02/", "name": "Basic OOP in Python: Classes and Objects - ICT Module Grade 11 Senior High", "description": "ICT Module Grade 11, Chapter 2. Explain the concepts of class, object, attribute, and method. Write classes with __init__ and self. Create many objects from…", "inLanguage": "en", "image": "https://creatorbe.github.io/modules/ict/assets/cover-en.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/en/", "name": "ICT Module for Santri"}, "educationalLevel": "Grade 11, Senior High", "teaches": "Basic OOP in Python: Classes and Objects"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ICT Module for Santri", "item": "https://creatorbe.github.io/modules/ict/en/"}, {"@type": "ListItem", "position": 2, "name": "Grade 11", "item": "https://creatorbe.github.io/modules/ict/en/grade-11/"}, {"@type": "ListItem", "position": 3, "name": "Basic OOP in Python: Classes and Objects - ICT Module Grade 11 Senior High", "item": "https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-02/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">ICT Module for Santri</a><a href="../">Grade 11</a><a class="language" lang="id" href="../../../id/grade-11/s1-ch-02/">Bahasa Indonesia</a></nav></header><main><div class="head"><div class="kicker">Learning Book · Grade 11 · Semester 1 · Chapter 2</div><h1>Basic OOP in Python: Classes and Objects</h1><div class="badges"><span>★ Core</span><span>Strand: Algorithms and Programming</span></div><div class="scroll"><table class="alok"><tr><td><b>Theory (40')</b></td><td>5' opening · 25' lesson · 10' quick quiz</td></tr><tr><td><b>Practicum (40')</b></td><td>5' typing · 30' practicum sheet · 5' save &amp; oral check</td></tr></table></div></div><h2>Chapter Goals</h2>
+<p>After this chapter, you can:</p>
+<ol>
+<li>Explain the concepts of class, object, attribute, and method.</li>
+<li>Write classes with __init__ and self.</li>
+<li>Create many objects from one class.</li>
+<li>Use simple inheritance.</li>
+<li>Design programs by modelling real things.</li>
+</ol>
+<div class="box"><div class="t">In the workplace</div>Large applications (games, school systems, banking apps) are built with OOP so the code is neat, reusable, and easy for teams to extend. Almost every modern language supports OOP.</div><h2>1. Classes and Objects</h2>
+<div class="two"><div><p>A <b>class</b> is a blueprint. An <b>object</b> is a real thing made from that blueprint.</p>
+<div class="scroll"><table>
+<tr>
+<th>Term</th>
+<th>Example</th>
+</tr>
+<tr>
+<td>Class</td>
+<td>Santri</td>
+</tr>
+<tr>
+<td>Object</td>
+<td>ahmad, umar</td>
+</tr>
+<tr>
+<td>Attribute (data)</td>
+<td>name, class_, recitals</td>
+</tr>
+<tr>
+<td>Method (behaviour)</td>
+<td>recite(), report()</td>
+</tr>
+</table></div>
+</div><div><pre class="code">class Santri:
+    def __init__(self, name, class_):
+        self.name = name
+        self.class_ = class_
+        self.recitals = 0
+
+    def recite(self, pages):
+        self.recitals += pages
+
+    def report(self):
+        return f"{self.name} ({self.class_}): {self.recitals} pages"
+
+ahmad = Santri("Ahmad", "11A")
+ahmad.recite(3); ahmad.recite(5)
+print(ahmad.report())   # Ahmad (11A): 8 pages</pre>
+</div></div><ul>
+<li><code>__init__</code> runs automatically when an object is created (the constructor).</li>
+<li><code>self</code> refers to the object itself.</li>
+<li>Each object keeps its own data: ahmad's recitals do not mix with umar's.</li>
+</ul>
+<h2>2. Inheritance</h2>
+<pre class="code">class Officer(Santri):               # Officer inherits from Santri
+    def __init__(self, name, class_, position):
+        super().__init__(name, class_)
+        self.position = position
+
+    def report(self):                 # overrides the parent method
+        return super().report() + f" – {self.position}"</pre>
+<h2>3. Designing with OOP</h2>
+<ol>
+<li>Identify the things in the problem (santri, kitab, circle).</li>
+<li>Decide each one's data (attributes) and behaviour (methods).</li>
+<li>Write the classes, create objects, test every method.</li>
+</ol>
+<h2>Manual Way vs AI Way</h2>
+<div class="two"><div><div class="box"><div class="t">Manual way (must be mastered)</div>Design classes on paper (name, attributes, methods) before writing code.</div></div><div><div class="box"><div class="t">AI way</div>Example prompt:<br><i>"I am confused about when to use self in Python. Explain with an example class Kitab that has borrow() and return_book() methods."</i></div></div></div><p><b>Check before using an AI answer:</b></p>
+<ol>
+<li>Run the AI's example and change it slightly to prove you understand.</li>
+<li>The final class design is still your own.</li>
+<li>Test every method.</li>
+</ol>
+<h2>Adab: Different Roles to Complement One Another</h2>
+<div class="box adab"><div class="t">Different Roles to Complement One Another</div><div class="arab">وَرَفَعْنَا بَعْضَهُمْ فَوْقَ بَعْضٍ دَرَجَاتٍ لِّيَتَّخِذَ بَعْضُهُم بَعْضًا سُخْرِيًّا</div><p class="small" style="text-align:center"><i>"…and We have raised some of them above others in degrees so that some may employ (work with) others."</i> (Qur'an, Az-Zukhruf: 32)</p><p>Allah made people differ in abilities and roles so that they need one another. In OOP, each object has its own task and works with others to form a program. Teams are the same: value everyone's role.</p>
+</div><h2>Summary</h2>
+<ul>
+<li>Class = blueprint, object = a thing made from it.</li>
+<li>Attributes hold data, methods hold behaviour.</li>
+<li>__init__ is the constructor, self refers to that object.</li>
+<li>Inheritance: a child class inherits from a parent and can override.</li>
+<li>Design: things → attributes → methods → test.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/en/grade-11/s1-ch-02.md">Edit this page</a><a class="button" href="../../../pdf/ict-module-en-grade-11.pdf" download>Download PDF Grade 11</a></div><div class="pager"><a class="button outline" href="../s1-ch-01/">← Previous</a><a class="button outline next" href="../s1-ch-03/">Next →</a></div></main><footer>Edition 1 · 2026 · Compiled by <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

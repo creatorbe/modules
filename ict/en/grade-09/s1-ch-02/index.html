@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python V: Making a Mini Game and Quiz - ICT Module Grade 9 Junior High</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="ICT Module Grade 9, Chapter 2. Use the random module. Combine loops, decisions, lists, and functions in one program. Keep a score and display the final…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/en/grade-09/s1-ch-02/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-09/s1-ch-02/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-09/s1-ch-02/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Python V: Making a Mini Game and Quiz - ICT Module Grade 9 Junior High">
+<meta property="og:description" content="ICT Module Grade 9, Chapter 2. Use the random module. Combine loops, decisions, lists, and functions in one program. Keep a score and display the final…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/en/grade-09/s1-ch-02/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/en/grade-09/s1-ch-02/", "url": "https://creatorbe.github.io/modules/ict/en/grade-09/s1-ch-02/", "name": "Python V: Making a Mini Game and Quiz - ICT Module Grade 9 Junior High", "description": "ICT Module Grade 9, Chapter 2. Use the random module. Combine loops, decisions, lists, and functions in one program. Keep a score and display the final…", "inLanguage": "en", "image": "https://creatorbe.github.io/modules/ict/assets/cover-en.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/en/", "name": "ICT Module for Santri"}, "educationalLevel": "Grade 9, Junior High", "teaches": "Python V: Making a Mini Game and Quiz"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ICT Module for Santri", "item": "https://creatorbe.github.io/modules/ict/en/"}, {"@type": "ListItem", "position": 2, "name": "Grade 9", "item": "https://creatorbe.github.io/modules/ict/en/grade-09/"}, {"@type": "ListItem", "position": 3, "name": "Python V: Making a Mini Game and Quiz - ICT Module Grade 9 Junior High", "item": "https://creatorbe.github.io/modules/ict/en/grade-09/s1-ch-02/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">ICT Module for Santri</a><a href="../">Grade 9</a><a class="language" lang="id" href="../../../id/grade-09/s1-ch-02/">Bahasa Indonesia</a></nav></header><main><div class="head"><div class="kicker">Learning Book · Grade 9 · Semester 1 · Chapter 2</div><h1>Python V: Making a Mini Game and Quiz</h1><div class="badges"><span>★ Core</span><span>Strand: Algorithms and Programming</span></div><div class="scroll"><table class="alok"><tr><td><b>Theory (40')</b></td><td>5' opening · 25' lesson · 10' quick quiz</td></tr><tr><td><b>Practicum (40')</b></td><td>5' typing · 30' practicum sheet · 5' save &amp; oral check</td></tr></table></div></div><h2>Chapter Goals</h2>
+<p>After this chapter, you can:</p>
+<ol>
+<li>Use the random module.</li>
+<li>Combine loops, decisions, lists, and functions in one program.</li>
+<li>Keep a score and display the final result.</li>
+<li>Design a fair, educational game flow.</li>
+<li>Test the program with friends (playtest).</li>
+</ol>
+<div class="box"><div class="t">In the workplace</div>Learning apps and educational games are a big industry. Many programmers started by making small games, because games train every basic programming concept at once.</div><h2>1. The random Module</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:40%">Command</th>
+<th>Result</th>
+</tr>
+<tr>
+<td><code>import random</code></td>
+<td>Loads the module (at the very top)</td>
+</tr>
+<tr>
+<td><code>random.randint(1, 10)</code></td>
+<td>A random whole number from 1 to 10</td>
+</tr>
+<tr>
+<td><code>random.choice(L)</code></td>
+<td>One random item from list L</td>
+</tr>
+<tr>
+<td><code>random.shuffle(L)</code></td>
+<td>Shuffles the order of list L</td>
+</tr>
+</table></div>
+<h2>2. Example: Guess the Number</h2>
+<pre class="code">import random
+secret = random.randint(1, 50)
+chances = 6
+while chances &gt; 0:
+    guess = int(input("Your guess: "))
+    if guess == secret:
+        print("Correct! Barakallahu fiik")
+        break
+    elif guess &lt; secret:
+        print("Too small")
+    else:
+        print("Too big")
+    chances -= 1
+else:
+    print("Out of chances. The answer was", secret)</pre>
+<p class="small">An <code>else</code> block on a while runs when the loop ends <b>without</b> a break.</p><h2>3. Example: A Quiz with a List</h2>
+<pre class="code">questions = [("Capital of Indonesia?", "jakarta"),
+             ("Number of rak'ahs in Fajr prayer?", "2"),
+             ("2 to the power of 5?", "32")]
+random.shuffle(questions)
+score = 0
+for question, key in questions:
+    answer = input(question + " ").strip().lower()
+    if answer == key:
+        score += 1
+print(f"Score: {score}/{len(questions)}")</pre>
+<h2>4. Good Game Design</h2>
+<ul>
+<li>Clear rules at the start</li>
+<li>Immediate feedback (right/wrong, hints)</li>
+<li>An ending and a score</li>
+<li>Beneficial: trains memorisation, arithmetic, or knowledge</li>
+<li>No element of betting or gambling</li>
+</ul>
+<h2>Manual Way vs AI Way</h2>
+<div class="two"><div><div class="box"><div class="t">Manual way (must be mastered)</div>Plan the game flow on paper (flowchart), then code it yourself part by part.</div></div><div><div class="box"><div class="t">AI way</div>Example prompt:<br><i>"I am making a Python quiz. How can the answer ' Jakarta ' (with spaces and a capital) still count as correct?"</i></div></div></div><p><b>Check before using an AI answer:</b></p>
+<ol>
+<li>Try the suggestion (strip, lower) in the program.</li>
+<li>Understand what each method does.</li>
+<li>Write the quiz questions yourself and check they are correct.</li>
+</ol>
+<h2>Adab: Intention Determines the Value of a Deed</h2>
+<div class="box adab"><div class="t">Intention Determines the Value of a Deed</div><div class="arab">إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى</div><p class="small" style="text-align:center"><i>"Actions are only by intentions, and every person will have what he intended."</i> (Narrated by Al-Bukhari no. 1 and Muslim no. 1907)</p><p>Games can distract, but they can also be a means of learning. Intend your game to help people learn, and do not include any gambling or betting.</p>
+</div><h2>Summary</h2>
+<ul>
+<li>import random: randint, choice, shuffle.</li>
+<li>Combine while, if, lists, and functions.</li>
+<li>else on a while runs when there is no break.</li>
+<li>.strip().lower() tidies text answers.</li>
+<li>A good game: clear rules, feedback, a score, beneficial, no gambling.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/en/grade-09/s1-ch-02.md">Edit this page</a><a class="button" href="../../../pdf/ict-module-en-grade-09.pdf" download>Download PDF Grade 9</a></div><div class="pager"><a class="button outline" href="../s1-ch-01/">← Previous</a><a class="button outline next" href="../s1-ch-03/">Next →</a></div></main><footer>Edition 1 · 2026 · Compiled by <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

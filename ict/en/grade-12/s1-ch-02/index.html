@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Agents and Workflow Automation - ICT Module Grade 12 Senior High</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="ICT Module Grade 12, Chapter 2. Explain the difference between a chatbot and an AI agent. Understand an agent&#x27;s components: model, tools, memory, and loop…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/en/grade-12/s1-ch-02/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-12/s1-ch-02/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-12/s1-ch-02/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI Agents and Workflow Automation - ICT Module Grade 12 Senior High">
+<meta property="og:description" content="ICT Module Grade 12, Chapter 2. Explain the difference between a chatbot and an AI agent. Understand an agent&#x27;s components: model, tools, memory, and loop…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/en/grade-12/s1-ch-02/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/en/grade-12/s1-ch-02/", "url": "https://creatorbe.github.io/modules/ict/en/grade-12/s1-ch-02/", "name": "AI Agents and Workflow Automation - ICT Module Grade 12 Senior High", "description": "ICT Module Grade 12, Chapter 2. Explain the difference between a chatbot and an AI agent. Understand an agent's components: model, tools, memory, and loop…", "inLanguage": "en", "image": "https://creatorbe.github.io/modules/ict/assets/cover-en.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/en/", "name": "ICT Module for Santri"}, "educationalLevel": "Grade 12, Senior High", "teaches": "AI Agents and Workflow Automation"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ICT Module for Santri", "item": "https://creatorbe.github.io/modules/ict/en/"}, {"@type": "ListItem", "position": 2, "name": "Grade 12", "item": "https://creatorbe.github.io/modules/ict/en/grade-12/"}, {"@type": "ListItem", "position": 3, "name": "AI Agents and Workflow Automation - ICT Module Grade 12 Senior High", "item": "https://creatorbe.github.io/modules/ict/en/grade-12/s1-ch-02/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">ICT Module for Santri</a><a href="../">Grade 12</a><a class="language" lang="id" href="../../../id/grade-12/s1-ch-02/">Bahasa Indonesia</a></nav></header><main><div class="head"><div class="kicker">Learning Book · Grade 12 · Semester 1 · Chapter 2</div><h1>AI Agents and Workflow Automation</h1><div class="badges"><span>★ Core</span><span>Strand: Artificial Intelligence</span></div><div class="scroll"><table class="alok"><tr><td><b>Theory (40')</b></td><td>5' opening · 25' lesson · 10' quick quiz</td></tr><tr><td><b>Practicum (40')</b></td><td>5' typing · 30' practicum sheet · 5' save &amp; oral check</td></tr></table></div></div><h2>Chapter Goals</h2>
+<p>After this chapter, you can:</p>
+<ol>
+<li>Explain the difference between a chatbot and an AI agent.</li>
+<li>Understand an agent's components: model, tools, memory, and loop.</li>
+<li>Design automatic workflows with human approval.</li>
+<li>Build a simple agent that calls Python functions.</li>
+<li>Recognise the risks of agents and how to limit them.</li>
+</ol>
+<div class="box"><div class="t">In the workplace</div>Companies are starting to use AI agents to compile reports, reply to routine emails, and process data. People who can design safe, human-supervised automation will be much needed.</div><h2>1. Chatbot vs Agent</h2>
+<div class="two"><div><div class="box"><div class="t">Chatbot</div>Answers questions with text. Takes no actions.</div></div><div><div class="box"><div class="t">AI agent</div>Plans steps, <b>uses tools</b> (looking up data, calculating, creating files, sending messages), observes the results, then continues until the task is done.</div></div></div><h2>2. Agent Components</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:25%">Component</th>
+<th>Example</th>
+</tr>
+<tr>
+<td>Model (LLM)</td>
+<td>Understands instructions and decides the steps</td>
+</tr>
+<tr>
+<td>Tools</td>
+<td>Python functions: find_santri(), class_summary(), draft_announcement()</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>The history of previous steps and results</td>
+</tr>
+<tr>
+<td>Loop</td>
+<td>Think → use a tool → observe → repeat, with a step limit</td>
+</tr>
+<tr>
+<td>Supervision</td>
+<td>A human approves before important actions</td>
+</tr>
+</table></div>
+<h2>3. A Simple Agent in Python</h2>
+<pre class="code">TOOLS = {"class_summary": class_summary, "find_santri": find_santri}
+instructions = '''You are an admin agent. Tools: class_summary(class), find_santri(name).
+Reply ONLY with JSON: {"tool": "...", "argument": "..."} or {"done": "answer"}'''
+
+history = instructions + "\nTask: " + task
+for step in range(5):                        # step limit
+    decision = json.loads(ask(history))
+    if "done" in decision:
+        print(decision["done"]); break
+    result = TOOLS[decision["tool"]](decision["argument"])
+    history += f"\nResult of {decision['tool']}: {result}"</pre>
+<p class="small">Small models sometimes do not follow the JSON format. Handle it with try/except and ask again.</p><h2>4. Rules for Safe Agents</h2>
+<ul>
+<li><b>Human approval</b> for actions with impact: sending messages, changing/deleting data, paying.</li>
+<li>Give only the tools needed (the principle of least privilege).</li>
+<li>Limit the number of steps and the time.</li>
+<li>Log every step so it can be checked.</li>
+<li>Test with sample data first.</li>
+</ul>
+<p class="small">Workflow automation tools such as n8n (open source, can be installed on your own server) connect forms, spreadsheets, email, and AI without much code.</p><h2>Manual Way vs AI Way</h2>
+<div class="two"><div><div class="box"><div class="t">Manual way (must be mastered)</div>Design the workflow and the human approval points on paper before building the agent.</div></div><div><div class="box"><div class="t">AI way</div>Example prompt:<br><i>"I am building an AI agent that drafts announcements from schedule data. Which points must ask for human approval? Explain the risks."</i></div></div></div><p><b>Check before using an AI answer:</b></p>
+<ol>
+<li>Apply human approval according to your design, not just the AI's suggestion.</li>
+<li>Test with sample data.</li>
+<li>Do not give the agent access to real data or accounts during practice.</li>
+</ol>
+<h2>Adab: Considering Consequences Before Acting</h2>
+<div class="box adab"><div class="t">Considering Consequences Before Acting</div><div class="arab">يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ وَلْتَنظُرْ نَفْسٌ مَّا قَدَّمَتْ لِغَدٍ</div><p class="small" style="text-align:center"><i>"O you who believe, fear Allah, and let every soul look to what it has put forth for tomorrow."</i> (Qur'an, Al-Hashr: 18)</p><p>This verse commands us to reflect on the consequences of our deeds for the Hereafter. The lesson is also relevant when building agents that act automatically: consider the consequences of every action, because their makers and users remain responsible.</p>
+</div><h2>Summary</h2>
+<ul>
+<li>Agent = model + tools + memory + loop + supervision.</li>
+<li>The agent chooses a tool, runs it, observes, and repeats until done.</li>
+<li>Human approval for impactful actions.</li>
+<li>Limit tools, steps, time. Keep a log.</li>
+<li>Test with sample data.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/en/grade-12/s1-ch-02.md">Edit this page</a><a class="button" href="../../../pdf/ict-module-en-grade-12.pdf" download>Download PDF Grade 12</a></div><div class="pager"><a class="button outline" href="../s1-ch-01/">← Previous</a><a class="button outline next" href="../s1-ch-03/">Next →</a></div></main><footer>Edition 1 · 2026 · Compiled by <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deployment dan Hosting - Modul TIK Kelas 12 SMA</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="Modul TIK Kelas 12, Bab 4. Menjelaskan tahap pengembangan, pengujian, dan produksi. Menjalankan aplikasi Flask dengan server produksi (waitress). Memahami…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/id/grade-12/s1-ch-04/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-12/s1-ch-04/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-12/s1-ch-04/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Deployment dan Hosting - Modul TIK Kelas 12 SMA">
+<meta property="og:description" content="Modul TIK Kelas 12, Bab 4. Menjelaskan tahap pengembangan, pengujian, dan produksi. Menjalankan aplikasi Flask dengan server produksi (waitress). Memahami…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/id/grade-12/s1-ch-04/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-id.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/id/grade-12/s1-ch-04/", "url": "https://creatorbe.github.io/modules/ict/id/grade-12/s1-ch-04/", "name": "Deployment dan Hosting - Modul TIK Kelas 12 SMA", "description": "Modul TIK Kelas 12, Bab 4. Menjelaskan tahap pengembangan, pengujian, dan produksi. Menjalankan aplikasi Flask dengan server produksi (waitress). Memahami…", "inLanguage": "id", "image": "https://creatorbe.github.io/modules/ict/assets/cover-id.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/id/", "name": "Modul TIK Santri"}, "educationalLevel": "Kelas 12, SMA", "teaches": "Deployment dan Hosting"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Modul TIK Santri", "item": "https://creatorbe.github.io/modules/ict/id/"}, {"@type": "ListItem", "position": 2, "name": "Kelas 12", "item": "https://creatorbe.github.io/modules/ict/id/grade-12/"}, {"@type": "ListItem", "position": 3, "name": "Deployment dan Hosting - Modul TIK Kelas 12 SMA", "item": "https://creatorbe.github.io/modules/ict/id/grade-12/s1-ch-04/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">Modul TIK Santri</a><a href="../">Kelas 12</a><a class="language" lang="en" href="../../../en/grade-12/s1-ch-04/">English</a></nav></header><main><div class="head"><div class="kicker">Buku Materi · Kelas 12 · Semester 1 · Bab 4</div><h1>Deployment dan Hosting</h1><div class="badges"><span>★ Inti</span><span>Pilar: Pengembangan Web</span></div><div class="scroll"><table class="alok"><tr><td><b>Teori (40')</b></td><td>5' pembuka · 25' materi · 10' kuis kilat</td></tr><tr><td><b>Praktikum (40')</b></td><td>5' mengetik · 30' lembar praktikum · 5' simpan &amp; cek lisan</td></tr></table></div></div><h2>Target Bab</h2>
+<p>Setelah bab ini, kamu bisa:</p>
+<ol>
+<li>Menjelaskan tahap pengembangan, pengujian, dan produksi.</li>
+<li>Menjalankan aplikasi Flask dengan server produksi (waitress).</li>
+<li>Memahami domain, DNS, dan HTTPS untuk situs publik.</li>
+<li>Membandingkan pilihan hosting.</li>
+<li>Menyiapkan cadangan (backup), log, dan pemantauan.</li>
+</ol>
+<div class="box"><div class="t">Di dunia kerja</div>Aplikasi baru bermanfaat bila bisa diakses pengguna. DevOps engineer dan admin sistem mengurus agar aplikasi berjalan stabil, aman, dan cepat.</div><h2>1. Dari Laptop ke Pengguna</h2>
+<div class="flow"><div class="fbox">Pengembangan<br><span class="small">laptop, debug=True</span></div><div class="farrow">→</div><div class="fbox">Pengujian<br><span class="small">data contoh, teman</span></div><div class="farrow">→</div><div class="fbox">Produksi<br><span class="small">server, pengguna nyata</span></div></div><h2>2. Server Produksi di Jaringan Lab</h2>
+<pre class="code">pip install waitress
+waitress-serve --listen=0.0.0.0:8080 app:app      # app.py berisi objek app</pre>
+<ul>
+<li>Server bawaan Flask (<code>app.run</code>) hanya untuk pengembangan. Untuk produksi pakai server seperti <b>waitress</b> (bisa di Windows) atau gunicorn (Linux).</li>
+<li>Matikan debug, atur SECRET_KEY lewat variabel lingkungan.</li>
+<li>Pengguna di LAN membuka <code>http://[IP-server]:8080</code>.</li>
+</ul>
+<h2>3. Situs Publik: Domain, DNS, HTTPS</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:22%">Unsur</th>
+<th>Penjelasan</th>
+</tr>
+<tr>
+<td>Domain</td>
+<td>Nama situs (misal ponpes-contoh.sch.id), disewa per tahun</td>
+</tr>
+<tr>
+<td>DNS</td>
+<td>Mengarahkan domain ke alamat IP server</td>
+</tr>
+<tr>
+<td>HTTPS</td>
+<td>Sertifikat (misal gratis dari Let's Encrypt) agar koneksi terenkripsi</td>
+</tr>
+<tr>
+<td>Reverse proxy</td>
+<td>Server web (Nginx/Caddy) di depan aplikasi untuk HTTPS dan efisiensi</td>
+</tr>
+</table></div>
+<h2>4. Pilihan Hosting</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:28%">Jenis</th>
+<th style="width:32%">Cocok untuk</th>
+<th>Catatan</th>
+</tr>
+<tr>
+<td>Hosting statis (misal GitHub Pages)</td>
+<td>Situs HTML/CSS/JS tanpa server</td>
+<td>Gratis, mudah, tanpa basis data</td>
+</tr>
+<tr>
+<td>Shared hosting</td>
+<td>Situs kecil (umumnya PHP)</td>
+<td>Murah, terbatas</td>
+</tr>
+<tr>
+<td>VPS (server virtual)</td>
+<td>Aplikasi Flask, basis data</td>
+<td>Fleksibel, perlu kemampuan Linux</td>
+</tr>
+<tr>
+<td>Platform (PaaS)</td>
+<td>Aplikasi tanpa mengurus server</td>
+<td>Mudah, bisa lebih mahal</td>
+</tr>
+<tr>
+<td>Server lokal pesantren</td>
+<td>Aplikasi internal (LAN)</td>
+<td>Data tetap di pesantren, perlu perawatan</td>
+</tr>
+</table></div>
+<h2>5. Cadangan, Log, Pemantauan</h2>
+<ul>
+<li>Backup basis data otomatis setiap hari ke lokasi lain (aturan 3-2-1).</li>
+<li>Simpan log akses dan error untuk menelusuri masalah.</li>
+<li>Pantau: apakah server hidup, ruang disk, error terbaru.</li>
+<li>Siapkan langkah pemulihan dan uji pemulihan dari backup.</li>
+</ul>
+<h2>Cara Manual vs Cara dengan AI</h2>
+<div class="two"><div><div class="box"><div class="t">Cara manual (wajib dikuasai)</div>Lakukan deployment di lab sendiri langkah demi langkah dan catat setiap perintah.</div></div><div><div class="box"><div class="t">Cara dengan AI</div>Contoh prompt:<br><i>"Saya menjalankan aplikasi Flask dengan waitress di Windows, tetapi PC lain di LAN tidak bisa membuka. Apa saja yang perlu diperiksa?"</i></div></div></div><p><b>Cek sebelum memakai jawaban AI:</b></p>
+<ol>
+<li>Periksa firewall Windows dan alamat --listen bersama guru.</li>
+<li>Jangan membuka port server ke internet tanpa izin admin jaringan.</li>
+<li>Catat konfigurasi yang berhasil.</li>
+</ol>
+<h2>Adab: Berikhtiar Lalu Bertawakal</h2>
+<div class="box adab"><div class="t">Berikhtiar Lalu Bertawakal</div><div class="arab">اعْقِلْهَا وَتَوَكَّلْ</div><p class="small" style="text-align:center"><i>"Ikatlah (untamu), lalu bertawakallah."</i> (HR. At-Tirmidzi no. 2517; dinilai hasan oleh Al-Albani)</p><p>Nabi ﷺ mengajarkan ikhtiar sebelum tawakal. Menyiapkan backup, keamanan, dan pemantauan adalah "mengikat unta". Setelah itu kita bertawakal kepada Allah.</p>
+</div><h2>Ringkasan</h2>
+<ul>
+<li>Pengembangan → pengujian → produksi.</li>
+<li>Produksi: waitress/gunicorn, debug mati, SECRET_KEY di variabel lingkungan.</li>
+<li>Situs publik: domain, DNS, HTTPS, reverse proxy.</li>
+<li>Hosting: statis, shared, VPS, PaaS, server lokal.</li>
+<li>Backup harian, log, pemantauan, uji pemulihan.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/id/grade-12/s1-ch-04.md">Edit halaman ini</a><a class="button" href="../../../pdf/ict-module-id-grade-12.pdf" download>Unduh PDF Kelas 12</a></div><div class="pager"><a class="button outline" href="../s1-ch-03/">← Sebelumnya</a><a class="button outline next" href="../s1-ch-05/">Berikutnya →</a></div></main><footer>Edisi 1 · 2026 · Disusun oleh <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

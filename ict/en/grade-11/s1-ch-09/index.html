@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Database Design and Normalisation - ICT Module Grade 11 Senior High</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="ICT Module Grade 11, Chapter 9. Recognise the problems of un-normalised tables (redundancy and anomalies). Draw a simple entity-relationship diagram (ERD)…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-09/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-09/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-09/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Database Design and Normalisation - ICT Module Grade 11 Senior High">
+<meta property="og:description" content="ICT Module Grade 11, Chapter 9. Recognise the problems of un-normalised tables (redundancy and anomalies). Draw a simple entity-relationship diagram (ERD)…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-09/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-09/", "url": "https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-09/", "name": "Database Design and Normalisation - ICT Module Grade 11 Senior High", "description": "ICT Module Grade 11, Chapter 9. Recognise the problems of un-normalised tables (redundancy and anomalies). Draw a simple entity-relationship diagram (ERD)…", "inLanguage": "en", "image": "https://creatorbe.github.io/modules/ict/assets/cover-en.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/en/", "name": "ICT Module for Santri"}, "educationalLevel": "Grade 11, Senior High", "teaches": "Database Design and Normalisation"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ICT Module for Santri", "item": "https://creatorbe.github.io/modules/ict/en/"}, {"@type": "ListItem", "position": 2, "name": "Grade 11", "item": "https://creatorbe.github.io/modules/ict/en/grade-11/"}, {"@type": "ListItem", "position": 3, "name": "Database Design and Normalisation - ICT Module Grade 11 Senior High", "item": "https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-09/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">ICT Module for Santri</a><a href="../">Grade 11</a><a class="language" lang="id" href="../../../id/grade-11/s1-ch-09/">Bahasa Indonesia</a></nav></header><main><div class="head"><div class="kicker">Learning Book · Grade 11 · Semester 1 · Chapter 9</div><h1>Database Design and Normalisation</h1><div class="badges"><span>☆ Enrichment</span><span>Strand: Data Analysis</span></div><div class="scroll"><table class="alok"><tr><td><b>Theory (40')</b></td><td>5' opening · 25' lesson · 10' quick quiz</td></tr><tr><td><b>Practicum (40')</b></td><td>5' typing · 30' practicum sheet · 5' save &amp; oral check</td></tr></table></div></div><h2>Chapter Goals</h2>
+<p>After this chapter, you can:</p>
+<ol>
+<li>Recognise the problems of un-normalised tables (redundancy and anomalies).</li>
+<li>Draw a simple entity-relationship diagram (ERD).</li>
+<li>Apply first, second, and third normal forms simply.</li>
+<li>Design one-to-many and many-to-many relationships.</li>
+<li>Write an SQL schema from a design.</li>
+</ol>
+<div class="box"><div class="t">In the workplace</div>Poor database design makes applications slow and data messy. Database designers and backend developers design schemas before writing code.</div><h2>1. The Problem of "Fat" Tables</h2>
+<div class="scroll"><table class="mini"><tr><th>nis</th><th>name</th><th>class</th><th>homeroom_teacher</th><th>kitab_borrowed</th></tr><tr><td>S001</td><td>Ahmad</td><td>11A</td><td>Ust. Hasan</td><td>Safinah, Jurumiyah</td></tr><tr><td>S002</td><td>Umar</td><td>11A</td><td>Ust. Hasan</td><td>Arbain</td></tr><tr><td>S003</td><td>Zaid</td><td>11B</td><td>Ust. Ali</td><td>–</td></tr></table></div>
+<ul>
+<li><b>Redundancy</b>: the homeroom teacher's name is written repeatedly.</li>
+<li><b>Update anomaly</b>: when 11A's homeroom teacher changes, every row must be changed (easy to miss one).</li>
+<li><b>Delete anomaly</b>: deleting Zaid loses the information that 11B's teacher is Ust. Ali.</li>
+<li>One cell holds several values ("Safinah, Jurumiyah").</li>
+</ul>
+<h2>2. Simple Normalisation</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:10%">Form</th>
+<th style="width:40%">Rule</th>
+<th>Fix in the example</th>
+</tr>
+<tr>
+<td>1NF</td>
+<td>Each cell holds one value, no repeating groups</td>
+<td>Loans separated: one row per kitab</td>
+</tr>
+<tr>
+<td>2NF</td>
+<td>Every column depends on the whole key</td>
+<td>Kitab data moved to a kitab table</td>
+</tr>
+<tr>
+<td>3NF</td>
+<td>No column depends on a non-key column</td>
+<td>homeroom_teacher depends on class → its own class table</td>
+</tr>
+</table></div>
+<h2>3. ERD and Relationships</h2>
+<pre class="code">CLASS (class_code PK, homeroom_teacher)
+   1 ──&lt; SANTRI (nis PK, name, class_code FK)
+               1 ──&lt; LOAN (id PK, nis FK, kitab_code FK, date) &gt;── 1 KITAB (kitab_code PK, title)</pre>
+<ul>
+<li><b>One-to-many</b> (1:N): one class has many santri → FK in the santri table.</li>
+<li><b>Many-to-many</b> (N:M): a santri borrows many kitab, a kitab is borrowed by many santri → a linking table (loan).</li>
+</ul>
+<h2>4. SQL Schema</h2>
+<pre class="code">CREATE TABLE class (class_code TEXT PRIMARY KEY, homeroom_teacher TEXT);
+CREATE TABLE santri (nis TEXT PRIMARY KEY, name TEXT NOT NULL,
+                     class_code TEXT REFERENCES class(class_code));
+CREATE TABLE kitab (kitab_code TEXT PRIMARY KEY, title TEXT NOT NULL);
+CREATE TABLE loan (id INTEGER PRIMARY KEY AUTOINCREMENT,
+  nis TEXT REFERENCES santri(nis), kitab_code TEXT REFERENCES kitab(kitab_code),
+  date TEXT);</pre>
+<h2>Manual Way vs AI Way</h2>
+<div class="two"><div><div class="box"><div class="t">Manual way (must be mastered)</div>Draw the ERD yourself on paper, then check one by one whether any data is written repeatedly.</div></div><div><div class="box"><div class="t">AI way</div>Example prompt:<br><i>"Check my table design: does it meet 3NF? Point out the columns causing redundancy, without making a new design for me: [design]."</i></div></div></div><p><b>Check before using an AI answer:</b></p>
+<ol>
+<li>Test the design with update and delete scenarios.</li>
+<li>The final design is your own.</li>
+<li>Match the terms against the material.</li>
+</ol>
+<h2>Adab: Truthfulness Leads to Goodness</h2>
+<div class="box adab"><div class="t">Truthfulness Leads to Goodness</div><div class="arab">إِنَّ الصِّدْقَ يَهْدِي إِلَى الْبِرِّ، وَإِنَّ الْبِرَّ يَهْدِي إِلَى الْجَنَّةِ</div><p class="small" style="text-align:center"><i>"Indeed, truthfulness leads to righteousness, and righteousness leads to Paradise."</i> (Narrated by Al-Bukhari no. 6094 and Muslim no. 2607)</p><p>Data written repeatedly in many places easily contradicts itself, so the system "says" untrue things. A tidy design keeps data consistent and truthful.</p>
+</div><h2>Summary</h2>
+<ul>
+<li>Fat tables: redundancy, update and delete anomalies.</li>
+<li>1NF one value per cell, 2NF depends on the whole key, 3NF no transitive dependency.</li>
+<li>1:N with a foreign key, N:M with a linking table.</li>
+<li>ERD first, then the SQL schema.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/en/grade-11/s1-ch-09.md">Edit this page</a><a class="button" href="../../../pdf/ict-module-en-grade-11.pdf" download>Download PDF Grade 11</a></div><div class="pager"><a class="button outline" href="../s1-ch-08/">← Previous</a><a class="button outline next" href="../s2-ch-01/">Next →</a></div></main><footer>Edition 1 · 2026 · Compiled by <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python III: Perulangan (for dan while) - Modul TIK Kelas 8 SMP</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="Modul TIK Kelas 8, Bab 4. Mengulang perintah dengan for dan range(). Mengulang selama syarat terpenuhi dengan while. Mengakumulasi nilai (total, hitung)…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/id/grade-08/s2-ch-04/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-08/s2-ch-04/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-08/s2-ch-04/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Python III: Perulangan (for dan while) - Modul TIK Kelas 8 SMP">
+<meta property="og:description" content="Modul TIK Kelas 8, Bab 4. Mengulang perintah dengan for dan range(). Mengulang selama syarat terpenuhi dengan while. Mengakumulasi nilai (total, hitung)…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/id/grade-08/s2-ch-04/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-id.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/id/grade-08/s2-ch-04/", "url": "https://creatorbe.github.io/modules/ict/id/grade-08/s2-ch-04/", "name": "Python III: Perulangan (for dan while) - Modul TIK Kelas 8 SMP", "description": "Modul TIK Kelas 8, Bab 4. Mengulang perintah dengan for dan range(). Mengulang selama syarat terpenuhi dengan while. Mengakumulasi nilai (total, hitung)…", "inLanguage": "id", "image": "https://creatorbe.github.io/modules/ict/assets/cover-id.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/id/", "name": "Modul TIK Santri"}, "educationalLevel": "Kelas 8, SMP", "teaches": "Python III: Perulangan (for dan while)"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Modul TIK Santri", "item": "https://creatorbe.github.io/modules/ict/id/"}, {"@type": "ListItem", "position": 2, "name": "Kelas 8", "item": "https://creatorbe.github.io/modules/ict/id/grade-08/"}, {"@type": "ListItem", "position": 3, "name": "Python III: Perulangan (for dan while) - Modul TIK Kelas 8 SMP", "item": "https://creatorbe.github.io/modules/ict/id/grade-08/s2-ch-04/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">Modul TIK Santri</a><a href="../">Kelas 8</a><a class="language" lang="en" href="../../../en/grade-08/s2-ch-04/">English</a></nav></header><main><div class="head"><div class="kicker">Buku Materi · Kelas 8 · Semester 2 · Bab 4</div><h1>Python III: Perulangan (for dan while)</h1><div class="badges"><span>★ Inti</span><span>Pilar: Algoritma dan Pemrograman</span></div><div class="scroll"><table class="alok"><tr><td><b>Teori (40')</b></td><td>5' pembuka · 25' materi · 10' kuis kilat</td></tr><tr><td><b>Praktikum (40')</b></td><td>5' mengetik · 30' lembar praktikum · 5' simpan &amp; cek lisan</td></tr></table></div></div><h2>Target Bab</h2>
+<p>Setelah bab ini, kamu bisa:</p>
+<ol>
+<li>Mengulang perintah dengan for dan range().</li>
+<li>Mengulang selama syarat terpenuhi dengan while.</li>
+<li>Mengakumulasi nilai (total, hitung).</li>
+<li>Menghentikan perulangan dengan break.</li>
+<li>Menghindari perulangan tanpa akhir.</li>
+</ol>
+<div class="box"><div class="t">Di dunia kerja</div>Komputer unggul karena bisa mengulang jutaan kali tanpa lelah: memproses data seluruh santri, mengirim ribuan email, atau menghitung laporan setiap bulan.</div><h2>1. for dan range()</h2>
+<div class="two"><div><pre class="code">for i in range(5):
+    print(i)        # 0 1 2 3 4
+
+for i in range(1, 6):
+    print(i)        # 1 2 3 4 5
+
+for i in range(2, 11, 2):
+    print(i)        # 2 4 6 8 10</pre>
+</div><div><div class="scroll"><table>
+<tr>
+<th>Bentuk</th>
+<th>Arti</th>
+</tr>
+<tr>
+<td><code>range(n)</code></td>
+<td>0 sampai n−1</td>
+</tr>
+<tr>
+<td><code>range(a, b)</code></td>
+<td>a sampai b−1</td>
+</tr>
+<tr>
+<td><code>range(a, b, s)</code></td>
+<td>a sampai b−1, langkah s</td>
+</tr>
+</table></div>
+</div></div><h2>2. Akumulasi</h2>
+<pre class="code">total = 0
+for hari in range(1, 8):
+    setoran = int(input(f"Setoran hari ke-{hari}: "))
+    total = total + setoran      # atau total += setoran
+print("Total sepekan:", total)</pre>
+<h2>3. while</h2>
+<div class="two"><div><pre class="code">tabungan = 0
+pekan = 0
+while tabungan &lt; 100000:
+    tabungan += 15000
+    pekan += 1
+print(pekan, "pekan")</pre>
+</div><div><p><code>while</code> mengulang <b>selama</b> syarat benar. Pakai bila jumlah ulangan belum diketahui.</p>
+<div class="box warn"><div class="t">Awas perulangan tanpa akhir</div>Pastikan ada perubahan yang membuat syarat suatu saat salah. Jika program macet, tekan <b>Stop</b> (Ctrl+F2) di Thonny.</div></div></div><h2>4. break dan Perulangan Bersarang</h2>
+<div class="two"><div><pre class="code">while True:
+    jawab = input("Ketik 'selesai': ")
+    if jawab == "selesai":
+        break</pre>
+</div><div><pre class="code">for i in range(1, 4):
+    for j in range(1, 4):
+        print(i * j, end=" ")
+    print()</pre>
+</div></div><h2>Cara Manual vs Cara dengan AI</h2>
+<div class="two"><div><div class="box"><div class="t">Cara manual (wajib dikuasai)</div>Telusuri perulangan dengan tabel sebelum menjalankan, agar paham isi variabel di setiap putaran.</div></div><div><div class="box"><div class="t">Cara dengan AI</div>Contoh prompt:<br><i>"Jelaskan putaran demi putaran apa yang terjadi pada kode ini, dalam bentuk tabel: [kode for/while]."</i></div></div></div><p><b>Cek sebelum memakai jawaban AI:</b></p>
+<ol>
+<li>Bandingkan tabel AI dengan tabel penelusuranmu sendiri.</li>
+<li>Jalankan kode untuk membuktikan.</li>
+<li>AI bisa keliru menghitung putaran terakhir range (b−1).</li>
+</ol>
+<h2>Adab: Menjaga Waktu</h2>
+<div class="box adab"><div class="t">Menjaga Waktu</div><div class="arab">وَالْعَصْرِ ﴿١﴾ إِنَّ الْإِنسَانَ لَفِي خُسْرٍ ﴿٢﴾ إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ</div><p class="small" style="text-align:center"><i>"Demi masa. Sesungguhnya manusia benar-benar dalam kerugian, kecuali orang-orang yang beriman, beramal saleh, saling menasihati dalam kebenaran, dan saling menasihati dalam kesabaran."</i> (QS. Al-'Ashr: 1–3)</p><p>Perulangan membuat komputer mengerjakan pekerjaan berulang dengan cepat, sehingga waktu kita lebih banyak untuk hal yang lebih penting. Waktu yang dihemat jangan disia-siakan.</p>
+</div><h2>Ringkasan</h2>
+<ul>
+<li>for i in range(a, b): a sampai b−1.</li>
+<li>Akumulasi: total = 0 lalu total += nilai di dalam perulangan.</li>
+<li>while mengulang selama syarat benar.</li>
+<li>break menghentikan perulangan.</li>
+<li>Hindari perulangan tanpa akhir.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/id/grade-08/s2-ch-04.md">Edit halaman ini</a><a class="button" href="../../../pdf/ict-module-id-grade-08.pdf" download>Unduh PDF Kelas 8</a></div><div class="pager"><a class="button outline" href="../s2-ch-03/">← Sebelumnya</a><a class="button outline next" href="../s2-ch-05/">Berikutnya →</a></div></main><footer>Edisi 1 · 2026 · Disusun oleh <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

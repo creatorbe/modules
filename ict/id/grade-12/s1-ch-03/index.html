@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keamanan Aplikasi Web - Modul TIK Kelas 12 SMA</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="Modul TIK Kelas 12, Bab 3. Mengenal kerentanan web yang paling umum (OWASP Top 10). Mencegah injection dan XSS. Menyimpan password dengan hash dan membuat…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/id/grade-12/s1-ch-03/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-12/s1-ch-03/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-12/s1-ch-03/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Keamanan Aplikasi Web - Modul TIK Kelas 12 SMA">
+<meta property="og:description" content="Modul TIK Kelas 12, Bab 3. Mengenal kerentanan web yang paling umum (OWASP Top 10). Mencegah injection dan XSS. Menyimpan password dengan hash dan membuat…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/id/grade-12/s1-ch-03/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-id.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/id/grade-12/s1-ch-03/", "url": "https://creatorbe.github.io/modules/ict/id/grade-12/s1-ch-03/", "name": "Keamanan Aplikasi Web - Modul TIK Kelas 12 SMA", "description": "Modul TIK Kelas 12, Bab 3. Mengenal kerentanan web yang paling umum (OWASP Top 10). Mencegah injection dan XSS. Menyimpan password dengan hash dan membuat…", "inLanguage": "id", "image": "https://creatorbe.github.io/modules/ict/assets/cover-id.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/id/", "name": "Modul TIK Santri"}, "educationalLevel": "Kelas 12, SMA", "teaches": "Keamanan Aplikasi Web"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Modul TIK Santri", "item": "https://creatorbe.github.io/modules/ict/id/"}, {"@type": "ListItem", "position": 2, "name": "Kelas 12", "item": "https://creatorbe.github.io/modules/ict/id/grade-12/"}, {"@type": "ListItem", "position": 3, "name": "Keamanan Aplikasi Web - Modul TIK Kelas 12 SMA", "item": "https://creatorbe.github.io/modules/ict/id/grade-12/s1-ch-03/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">Modul TIK Santri</a><a href="../">Kelas 12</a><a class="language" lang="en" href="../../../en/grade-12/s1-ch-03/">English</a></nav></header><main><div class="head"><div class="kicker">Buku Materi · Kelas 12 · Semester 1 · Bab 3</div><h1>Keamanan Aplikasi Web</h1><div class="badges"><span>★ Inti</span><span>Pilar: Keamanan Digital</span></div><div class="scroll"><table class="alok"><tr><td><b>Teori (40')</b></td><td>5' pembuka · 25' materi · 10' kuis kilat</td></tr><tr><td><b>Praktikum (40')</b></td><td>5' mengetik · 30' lembar praktikum · 5' simpan &amp; cek lisan</td></tr></table></div></div><h2>Target Bab</h2>
+<p>Setelah bab ini, kamu bisa:</p>
+<ol>
+<li>Mengenal kerentanan web yang paling umum (OWASP Top 10).</li>
+<li>Mencegah injection dan XSS.</li>
+<li>Menyimpan password dengan hash dan membuat login yang aman.</li>
+<li>Mengatur hak akses (siapa boleh melakukan apa).</li>
+<li>Memahami etika dan hukum pengujian keamanan.</li>
+</ol>
+<div class="box"><div class="t">Di dunia kerja</div>Kebocoran data sering terjadi karena celah sederhana di aplikasi web. Pengembang yang paham keamanan dan profesi penguji keamanan (pentester) sangat dibutuhkan.</div><h2>1. Kerentanan Umum (diringkas dari OWASP Top 10)</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:20%">Kerentanan</th>
+<th style="width:40%">Contoh</th>
+<th>Pencegahan</th>
+</tr>
+<tr>
+<td>Akses tidak terkontrol</td>
+<td>Santri bisa membuka /admin atau mengubah data santri lain</td>
+<td>Cek peran pengguna di setiap route</td>
+</tr>
+<tr>
+<td>Injection (SQL)</td>
+<td>Input <code>' OR '1'='1</code> membuka semua data</td>
+<td>Query berparameter</td>
+</tr>
+<tr>
+<td>XSS</td>
+<td>Komentar berisi <code>&lt;script&gt;</code> dijalankan di browser orang lain</td>
+<td>Escape keluaran (Jinja otomatis), jangan pakai |safe sembarangan</td>
+</tr>
+<tr>
+<td>Autentikasi lemah</td>
+<td>Password disimpan apa adanya, tanpa batas percobaan</td>
+<td>Hash password, batasi percobaan, 2FA</td>
+</tr>
+<tr>
+<td>Salah konfigurasi</td>
+<td>debug=True di server, kunci rahasia di kode</td>
+<td>Matikan debug, simpan rahasia di variabel lingkungan</td>
+</tr>
+<tr>
+<td>Komponen usang</td>
+<td>Pustaka lama yang punya celah</td>
+<td>Perbarui pustaka secara berkala</td>
+</tr>
+</table></div>
+<h2>2. Password dan Login di Flask</h2>
+<pre class="code">from werkzeug.security import generate_password_hash, check_password_hash
+from flask import session
+
+hash_ = generate_password_hash("rahasia123")        # simpan ini di basis data
+check_password_hash(hash_, "rahasia123")            # True
+
+app.secret_key = os.environ["SECRET_KEY"]           # bukan ditulis di kode
+@app.route("/login", methods=["POST"])
+def login():
+    u = query("SELECT * FROM pengguna WHERE nama=?", (request.form["nama"],), satu=True)
+    if u and check_password_hash(u["hash"], request.form["sandi"]):
+        session["user"], session["peran"] = u["nama"], u["peran"]
+        return redirect("/")
+    return "Login gagal", 401</pre>
+<h2>3. Hak Akses</h2>
+<pre class="code">def wajib_peran(peran):
+    if session.get("peran") != peran:
+        abort(403)                      # dilarang
+
+@app.route("/admin")
+def admin():
+    wajib_peran("admin")
+    ...</pre>
+<h2>4. Etika dan Hukum</h2>
+<div class="box warn"><div class="t">Hanya uji milik sendiri atau dengan izin tertulis</div>Mengakses sistem orang lain tanpa izin melanggar hukum (UU ITE mengatur larangan akses ilegal ke sistem elektronik) dan haram karena merugikan. Uji keamanan hanya pada aplikasi sendiri, lingkungan latihan, atau dengan izin tertulis pemilik. Temukan celah? Laporkan secara bertanggung jawab kepada pemilik.</div><h2>Cara Manual vs Cara dengan AI</h2>
+<div class="two"><div><div class="box"><div class="t">Cara manual (wajib dikuasai)</div>Periksa kodemu sendiri dengan daftar kerentanan, lalu uji dengan input berbahaya di aplikasi milikmu.</div></div><div><div class="box"><div class="t">Cara dengan AI</div>Contoh prompt:<br><i>"Review kode login Flask ini dari sisi keamanan: penyimpanan password, sesi, hak akses, dan input. Sebutkan temuan dan alasannya: [kode]."</i></div></div></div><p><b>Cek sebelum memakai jawaban AI:</b></p>
+<ol>
+<li>Uji setiap temuan pada aplikasimu sendiri.</li>
+<li>Jangan meminta AI cara membobol sistem orang lain.</li>
+<li>Kunci rahasia dan password asli tidak ditempel ke AI.</li>
+</ol>
+<h2>Adab: Tidak Membuat Kerusakan</h2>
+<div class="box adab"><div class="t">Tidak Membuat Kerusakan</div><div class="arab">وَلَا تُفْسِدُوا فِي الْأَرْضِ بَعْدَ إِصْلَاحِهَا</div><p class="small" style="text-align:center"><i>"Dan janganlah kamu berbuat kerusakan di bumi setelah (Allah) memperbaikinya."</i> (QS. Al-A'raf: 56)</p><p>Membobol, merusak, atau mencuri data dari sistem orang lain termasuk perbuatan merusak. Ilmu keamanan dipakai untuk melindungi, bukan merusak.</p>
+</div><h2>Ringkasan</h2>
+<ul>
+<li>Kerentanan umum: akses tidak terkontrol, injection, XSS, autentikasi lemah, salah konfigurasi, komponen usang.</li>
+<li>Query berparameter, escape keluaran, hash password.</li>
+<li>Cek peran di setiap route (abort 403).</li>
+<li>Rahasia di variabel lingkungan, debug mati.</li>
+<li>Uji hanya milik sendiri atau dengan izin.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/id/grade-12/s1-ch-03.md">Edit halaman ini</a><a class="button" href="../../../pdf/ict-module-id-grade-12.pdf" download>Unduh PDF Kelas 12</a></div><div class="pager"><a class="button outline" href="../s1-ch-02/">← Sebelumnya</a><a class="button outline next" href="../s1-ch-04/">Berikutnya →</a></div></main><footer>Edisi 1 · 2026 · Disusun oleh <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

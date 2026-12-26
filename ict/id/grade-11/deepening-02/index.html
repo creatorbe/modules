@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing Otomatis - Modul TIK Kelas 11 SMA</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="Modul TIK Kelas 11, Pendalaman 2. Menjelaskan manfaat pengujian otomatis. Menulis uji dengan assert dan modul unittest. Merancang kasus uji: normal, batas…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/id/grade-11/deepening-02/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-11/deepening-02/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-11/deepening-02/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Testing Otomatis - Modul TIK Kelas 11 SMA">
+<meta property="og:description" content="Modul TIK Kelas 11, Pendalaman 2. Menjelaskan manfaat pengujian otomatis. Menulis uji dengan assert dan modul unittest. Merancang kasus uji: normal, batas…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/id/grade-11/deepening-02/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-id.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/id/grade-11/deepening-02/", "url": "https://creatorbe.github.io/modules/ict/id/grade-11/deepening-02/", "name": "Testing Otomatis - Modul TIK Kelas 11 SMA", "description": "Modul TIK Kelas 11, Pendalaman 2. Menjelaskan manfaat pengujian otomatis. Menulis uji dengan assert dan modul unittest. Merancang kasus uji: normal, batas…", "inLanguage": "id", "image": "https://creatorbe.github.io/modules/ict/assets/cover-id.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/id/", "name": "Modul TIK Santri"}, "educationalLevel": "Kelas 11, SMA", "teaches": "Testing Otomatis"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Modul TIK Santri", "item": "https://creatorbe.github.io/modules/ict/id/"}, {"@type": "ListItem", "position": 2, "name": "Kelas 11", "item": "https://creatorbe.github.io/modules/ict/id/grade-11/"}, {"@type": "ListItem", "position": 3, "name": "Testing Otomatis - Modul TIK Kelas 11 SMA", "item": "https://creatorbe.github.io/modules/ict/id/grade-11/deepening-02/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">Modul TIK Santri</a><a href="../">Kelas 11</a><a class="language" lang="en" href="../../../en/grade-11/deepening-02/">English</a></nav></header><main><div class="head"><div class="kicker">Buku Materi · Kelas 11 · Pendalaman 2</div><h1>Testing Otomatis</h1><div class="badges"><span>◆ Pendalaman (pilihan guru / belajar mandiri)</span><span>Pilar: Rekayasa Perangkat Lunak</span></div><div class="scroll"><table class="alok"><tr><td><b>Teori (40')</b></td><td>Di kelas: 5' pembuka · 25' materi · 10' kuis kilat. Mandiri: ± 60' membaca contoh + latihan mandiri</td></tr><tr><td><b>Praktikum (40')</b></td><td>Di kelas: lembar praktikum (Bank Soal). Mandiri: kerjakan Level 1–2 lembar praktikum bila diberikan guru</td></tr><tr><td><b>Prasyarat</b></td><td>Buku ini Kelas 11: OOP dan Flask.</td></tr></table></div></div><h2>Target Bab</h2>
+<p>Setelah bab ini, kamu bisa:</p>
+<ol>
+<li>Menjelaskan manfaat pengujian otomatis.</li>
+<li>Menulis uji dengan assert dan modul unittest.</li>
+<li>Merancang kasus uji: normal, batas, dan masukan salah.</li>
+<li>Menerapkan siklus uji → kode → perbaiki (TDD sederhana).</li>
+<li>Memakai uji untuk mencegah bug muncul kembali (regresi).</li>
+</ol>
+<div class="box"><div class="t">Di dunia kerja</div>Perusahaan perangkat lunak menjalankan ribuan uji otomatis setiap kali kode diubah. Programmer yang menulis uji dipercaya untuk mengubah sistem penting tanpa merusaknya.</div><h2>1. Kenapa Uji Otomatis?</h2>
+<ul>
+<li>Mengecek ulang secara manual itu lambat dan mudah terlewat.</li>
+<li>Uji otomatis berjalan dalam hitungan detik setiap kali kode diubah.</li>
+<li>Uji juga menjadi dokumentasi: menunjukkan perilaku yang diharapkan.</li>
+</ul>
+<h2>2. assert dan unittest</h2>
+<pre class="code">def predikat(nilai):
+    if not 0 &lt;= nilai &lt;= 100: raise ValueError("nilai di luar 0-100")
+    if nilai &gt;= 90: return "A"
+    if nilai &gt;= 80: return "B"
+    if nilai &gt;= 70: return "C"
+    return "D"
+
+import unittest
+class UjiPredikat(unittest.TestCase):
+    def test_normal(self):    self.assertEqual(predikat(85), "B")
+    def test_batas(self):
+        self.assertEqual(predikat(90), "A")
+        self.assertEqual(predikat(89), "B")
+        self.assertEqual(predikat(0), "D")
+    def test_salah(self):
+        with self.assertRaises(ValueError): predikat(101)
+
+if __name__ == "__main__": unittest.main()</pre>
+<h2>3. Merancang Kasus Uji</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:22%">Jenis</th>
+<th>Contoh untuk predikat()</th>
+</tr>
+<tr>
+<td>Normal</td>
+<td>85 → B, 72 → C</td>
+</tr>
+<tr>
+<td>Batas</td>
+<td>90, 89, 80, 79, 70, 69, 0, 100</td>
+</tr>
+<tr>
+<td>Salah/aneh</td>
+<td>−1, 101 → error</td>
+</tr>
+</table></div>
+<p class="small">Kebanyakan bug bersembunyi di <b>batas</b>: ≥ tertukar dengan &gt;, atau 0 dan 100 terlupa.</p><h2>4. Siklus Uji Dulu</h2>
+<div class="flow"><div class="fbox">Tulis uji<br><span class="small">gagal (merah)</span></div><div class="farrow">→</div><div class="fbox">Tulis kode secukupnya</div><div class="farrow">→</div><div class="fbox">Uji lulus<br><span class="small">(hijau)</span></div><div class="farrow">→</div><div class="fbox">Rapikan kode</div><div class="farrow">→</div><div class="fbox">Ulangi</div></div><p>Saat menemukan bug, tulis dulu uji yang membuktikan bug itu, baru perbaiki. Bug yang sama tidak akan kembali tanpa ketahuan.</p>
+<h2>Cara Manual vs Cara dengan AI</h2>
+<div class="two"><div><div class="box"><div class="t">Cara manual (wajib dikuasai)</div>Rancang sendiri kasus batas dari spesifikasi. Bagian ini membutuhkan pemahaman aturan, bukan sekadar kode.</div></div><div><div class="box"><div class="t">Cara dengan AI</div>Contoh prompt:<br><i>"Untuk fungsi dengan spesifikasi ini: [spesifikasi], kasus batas apa saja yang mungkin terlewat oleh daftar uji saya: [daftar]?"</i></div></div></div><p><b>Cek sebelum memakai jawaban AI:</b></p>
+<ol>
+<li>Pastikan uji tambahan dari AI sesuai spesifikasi asli.</li>
+<li>Jalankan semua uji.</li>
+<li>Jangan mengubah uji hanya agar lulus.</li>
+</ol>
+<h2>Adab: Memeriksa Berulang dengan Rendah Hati</h2>
+<div class="box adab"><div class="t">Memeriksa Berulang dengan Rendah Hati</div><div class="arab">مَّا تَرَىٰ فِي خَلْقِ الرَّحْمَٰنِ مِن تَفَاوُتٍ ۖ فَارْجِعِ الْبَصَرَ هَلْ تَرَىٰ مِن فُطُورٍ ﴿٣﴾ ثُمَّ ارْجِعِ الْبَصَرَ كَرَّتَيْنِ يَنقَلِبْ إِلَيْكَ الْبَصَرُ خَاسِئًا وَهُوَ حَسِيرٌ</div><p class="small" style="text-align:center"><i>"Tidak akan kamu lihat sesuatu yang tidak seimbang pada ciptaan Tuhan Yang Maha Pengasih. Maka lihatlah sekali lagi, adakah kamu lihat sesuatu yang cacat? Kemudian ulangi pandangan(mu) sekali lagi (dan) sekali lagi, niscaya pandanganmu akan kembali kepadamu tanpa menemukan cacat dan ia (pandanganmu) dalam keadaan letih."</i> (QS. Al-Mulk: 3–4)</p><p>Ayat ini menegaskan kesempurnaan ciptaan Allah yang tidak bercacat walau diperiksa berulang kali. Sebagai renungan: karya manusia justru penuh kekurangan, maka kita perlu rendah hati dan memeriksanya berulang-ulang.</p>
+</div><h2>Ringkasan</h2>
+<ul>
+<li>Uji otomatis cepat, konsisten, dan menjadi dokumentasi.</li>
+<li>assert dan unittest (assertEqual, assertRaises).</li>
+<li>Kasus: normal, batas, salah.</li>
+<li>Siklus: uji gagal → kode → lulus → rapikan.</li>
+<li>Bug ditemukan → tulis uji dulu → perbaiki (cegah regresi).</li>
+</ul>
+<h2>Latihan Mandiri</h2>
+<ol>
+<li>Sebutkan kasus batas untuk aturan "lulus bila nilai ≥ 75".</li>
+<li>Metode unittest untuk memeriksa error?</li>
+<li>Apa arti regresi?</li>
+<li>Bolehkah mengubah uji supaya lulus?</li>
+</ol>
+<div class="lmk"><b>Kunci latihan mandiri</b> (cocokkan setelah mengerjakan): <b>1.</b> 74, 75 (dan 0, 100) · <b>2.</b> <code>assertRaises</code> · <b>3.</b> Bug lama muncul lagi setelah kode diubah. · <b>4.</b> Tidak, kecuali spesifikasinya memang berubah.</div><div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/id/grade-11/deepening-02.md">Edit halaman ini</a><a class="button" href="../../../pdf/ict-module-id-grade-11.pdf" download>Unduh PDF Kelas 11</a></div><div class="pager"><a class="button outline" href="../deepening-01/">← Sebelumnya</a><a class="button outline next" href="../deepening-03/">Berikutnya →</a></div></main><footer>Edisi 1 · 2026 · Disusun oleh <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

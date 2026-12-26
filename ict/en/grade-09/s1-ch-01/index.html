@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python IV: Lists and Functions - ICT Module Grade 9 Junior High</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="ICT Module Grade 9, Chapter 1. Store many pieces of data in a list. Access, add, change, and remove list items. Process lists with loops and built-in…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/en/grade-09/s1-ch-01/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-09/s1-ch-01/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-09/s1-ch-01/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Python IV: Lists and Functions - ICT Module Grade 9 Junior High">
+<meta property="og:description" content="ICT Module Grade 9, Chapter 1. Store many pieces of data in a list. Access, add, change, and remove list items. Process lists with loops and built-in…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/en/grade-09/s1-ch-01/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/en/grade-09/s1-ch-01/", "url": "https://creatorbe.github.io/modules/ict/en/grade-09/s1-ch-01/", "name": "Python IV: Lists and Functions - ICT Module Grade 9 Junior High", "description": "ICT Module Grade 9, Chapter 1. Store many pieces of data in a list. Access, add, change, and remove list items. Process lists with loops and built-in…", "inLanguage": "en", "image": "https://creatorbe.github.io/modules/ict/assets/cover-en.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/en/", "name": "ICT Module for Santri"}, "educationalLevel": "Grade 9, Junior High", "teaches": "Python IV: Lists and Functions"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ICT Module for Santri", "item": "https://creatorbe.github.io/modules/ict/en/"}, {"@type": "ListItem", "position": 2, "name": "Grade 9", "item": "https://creatorbe.github.io/modules/ict/en/grade-09/"}, {"@type": "ListItem", "position": 3, "name": "Python IV: Lists and Functions - ICT Module Grade 9 Junior High", "item": "https://creatorbe.github.io/modules/ict/en/grade-09/s1-ch-01/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">ICT Module for Santri</a><a href="../">Grade 9</a><a class="language" lang="id" href="../../../id/grade-09/s1-ch-01/">Bahasa Indonesia</a></nav></header><main><div class="head"><div class="kicker">Learning Book · Grade 9 · Semester 1 · Chapter 1</div><h1>Python IV: Lists and Functions</h1><div class="badges"><span>★ Core</span><span>⇄ May be combined with Chapter 2</span><span>Strand: Algorithms and Programming</span></div><div class="scroll"><table class="alok"><tr><td><b>Theory (40')</b></td><td>5' opening · 25' lesson · 10' quick quiz</td></tr><tr><td><b>Practicum (40')</b></td><td>5' typing · 30' practicum sheet · 5' save &amp; oral check</td></tr></table></div></div><h2>Chapter Goals</h2>
+<p>After this chapter, you can:</p>
+<ol>
+<li>Store many pieces of data in a list.</li>
+<li>Access, add, change, and remove list items.</li>
+<li>Process lists with loops and built-in functions (len, sum, max, min, sorted).</li>
+<li>Write your own functions with def, parameters, and return.</li>
+<li>Write neat, reusable code.</li>
+</ol>
+<div class="box"><div class="t">In the workplace</div>Real-world data almost always comes in collections: lists of santri, transactions, grades. Functions let a big program be split into small parts that are easy to test, the way every professional programmer works.</div><h2>1. Lists</h2>
+<div class="two"><div><pre class="code">santri = ["Ahmad", "Umar", "Zaid"]
+scores = [80, 75, 92]
+print(santri[0])      # Ahmad (indexes start at 0)
+print(santri[-1])     # Zaid (the last)
+print(len(santri))    # 3
+santri.append("Ali")  # add at the end
+scores[1] = 78        # change an item
+santri.remove("Umar") # remove</pre>
+</div><div><div class="scroll"><table>
+<tr>
+<th>Function/method</th>
+<th>Use</th>
+</tr>
+<tr>
+<td><code>len(L)</code></td>
+<td>number of items</td>
+</tr>
+<tr>
+<td><code>sum(L)</code></td>
+<td>total</td>
+</tr>
+<tr>
+<td><code>max(L)</code> <code>min(L)</code></td>
+<td>largest / smallest</td>
+</tr>
+<tr>
+<td><code>sorted(L)</code></td>
+<td>a new sorted list</td>
+</tr>
+<tr>
+<td><code>L.append(x)</code></td>
+<td>add at the end</td>
+</tr>
+<tr>
+<td><code>x in L</code></td>
+<td>check whether present</td>
+</tr>
+</table></div>
+</div></div><h2>2. Looping over a List</h2>
+<pre class="code">scores = [80, 75, 92, 68]
+for s in scores:
+    print(s)
+passed = [s for s in scores if s &gt;= 75]      # a new list of scores ≥ 75
+average = sum(scores) / len(scores)</pre>
+<h2>3. Functions</h2>
+<div class="two"><div><pre class="code">def square_area(side):
+    """Calculate the area of a square."""
+    return side * side
+
+def greet(name, time="morning"):
+    print(f"Good {time}, {name}")
+
+print(square_area(5))    # 25
+greet("Ahmad")           # Good morning, Ahmad
+greet("Umar", "evening")</pre>
+</div><div><ul>
+<li><b>def</b> name(parameters): creates a function.</li>
+<li><b>return</b> gives back a result. Without return, a function only "does" something.</li>
+<li>Parameters may have default values.</li>
+<li>Write a <i>docstring</i> (""" … """) to explain the function.</li>
+<li>One function, one job.</li>
+</ul>
+</div></div><h2>Manual Way vs AI Way</h2>
+<div class="two"><div><div class="box"><div class="t">Manual way (must be mastered)</div>Write functions yourself, give them clear names, and test them with several inputs.</div></div><div><div class="box"><div class="t">AI way</div>Example prompt:<br><i>"Explain the difference between print() and return in a Python function with a simple example for a junior high student."</i></div></div></div><p><b>Check before using an AI answer:</b></p>
+<ol>
+<li>Try the example in Thonny.</li>
+<li>Make sure you can explain it again in your own words.</li>
+<li>Do not copy an AI function for an assignment without understanding it.</li>
+</ol>
+<h2>Adab: Binding Knowledge with Writing</h2>
+<div class="box adab"><div class="t">Binding Knowledge with Writing</div><div class="arab">قَيِّدُوا الْعِلْمَ بِالْكِتَابِ</div><p class="small" style="text-align:center"><i>"Bind knowledge with writing."</i> (Narrated as a saying of the Prophet ﷺ by Al-Hakim and others; graded sahih by Al-Albani in Silsilah As-Sahihah no. 2026)</p><p>Writing notes and documentation (docstrings, comments) in code is a way of binding knowledge, so that you and others can understand it again easily.</p>
+</div><h2>Summary</h2>
+<ul>
+<li>A list stores many items; indexes start at 0.</li>
+<li>append, remove, len, sum, max, min, sorted, in.</li>
+<li>for item in list to process every item.</li>
+<li>def creates a function, return gives back a result.</li>
+<li>Use clear names and docstrings.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/en/grade-09/s1-ch-01.md">Edit this page</a><a class="button" href="../../../pdf/ict-module-en-grade-09.pdf" download>Download PDF Grade 9</a></div><div class="pager"><a class="button outline next" href="../s1-ch-02/">Next →</a></div></main><footer>Edition 1 · 2026 · Compiled by <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python Lanjut: Dictionary dan File - Modul TIK Kelas 10 SMA</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="Modul TIK Kelas 10, Bab 8. Menyimpan data berpasangan dengan dictionary. Mengolah list berisi dictionary. Membaca dan menulis file teks. Membaca dan menulis…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-08/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-08/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-10/s1-ch-08/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Python Lanjut: Dictionary dan File - Modul TIK Kelas 10 SMA">
+<meta property="og:description" content="Modul TIK Kelas 10, Bab 8. Menyimpan data berpasangan dengan dictionary. Mengolah list berisi dictionary. Membaca dan menulis file teks. Membaca dan menulis…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-08/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-id.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-08/", "url": "https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-08/", "name": "Python Lanjut: Dictionary dan File - Modul TIK Kelas 10 SMA", "description": "Modul TIK Kelas 10, Bab 8. Menyimpan data berpasangan dengan dictionary. Mengolah list berisi dictionary. Membaca dan menulis file teks. Membaca dan menulis…", "inLanguage": "id", "image": "https://creatorbe.github.io/modules/ict/assets/cover-id.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/id/", "name": "Modul TIK Santri"}, "educationalLevel": "Kelas 10, SMA", "teaches": "Python Lanjut: Dictionary dan File"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Modul TIK Santri", "item": "https://creatorbe.github.io/modules/ict/id/"}, {"@type": "ListItem", "position": 2, "name": "Kelas 10", "item": "https://creatorbe.github.io/modules/ict/id/grade-10/"}, {"@type": "ListItem", "position": 3, "name": "Python Lanjut: Dictionary dan File - Modul TIK Kelas 10 SMA", "item": "https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-08/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">Modul TIK Santri</a><a href="../">Kelas 10</a><a class="language" lang="en" href="../../../en/grade-10/s1-ch-08/">English</a></nav></header><main><div class="head"><div class="kicker">Buku Materi · Kelas 10 · Semester 1 · Bab 8</div><h1>Python Lanjut: Dictionary dan File</h1><div class="badges"><span>☆ Pengayaan</span><span>Pilar: Algoritma dan Pemrograman</span></div><div class="scroll"><table class="alok"><tr><td><b>Teori (40')</b></td><td>5' pembuka · 25' materi · 10' kuis kilat</td></tr><tr><td><b>Praktikum (40')</b></td><td>5' mengetik · 30' lembar praktikum · 5' simpan &amp; cek lisan</td></tr></table></div></div><h2>Target Bab</h2>
+<p>Setelah bab ini, kamu bisa:</p>
+<ol>
+<li>Menyimpan data berpasangan dengan dictionary.</li>
+<li>Mengolah list berisi dictionary.</li>
+<li>Membaca dan menulis file teks.</li>
+<li>Membaca dan menulis file CSV.</li>
+<li>Menangani error file dengan try/except.</li>
+</ol>
+<div class="box"><div class="t">Di dunia kerja</div>Program nyata menyimpan data ke file atau database agar tidak hilang saat program ditutup. Membaca CSV adalah tugas harian analis data dan otomasi kantor.</div><h2>1. Dictionary</h2>
+<div class="two"><div><pre class="code">santri = {"nama": "Ahmad", "kelas": "10A", "setoran": 12}
+print(santri["nama"])          # Ahmad
+santri["setoran"] += 3         # ubah
+santri["kamar"] = "Ali"        # tambah kunci baru
+for kunci, nilai in santri.items():
+    print(kunci, nilai)</pre>
+</div><div><ul>
+<li>Data berpasangan <b>kunci: nilai</b>.</li>
+<li>Akses dengan kunci, bukan indeks.</li>
+<li><code>.get("x", 0)</code> aman bila kunci tidak ada.</li>
+<li><code>.keys()</code>, <code>.values()</code>, <code>.items()</code>.</li>
+</ul>
+</div></div><pre class="code">data = [{"nama": "Ahmad", "setoran": 12}, {"nama": "Umar", "setoran": 7}]
+terbanyak = max(data, key=lambda s: s["setoran"])
+print(terbanyak["nama"])</pre>
+<h2>2. File Teks</h2>
+<pre class="code">with open("catatan.txt", "w", encoding="utf-8") as f:   # w = tulis (menimpa)
+    f.write("Bismillah\n")
+with open("catatan.txt", "a", encoding="utf-8") as f:   # a = tambah
+    f.write("Baris kedua\n")
+with open("catatan.txt", encoding="utf-8") as f:        # baca
+    for baris in f:
+        print(baris.strip())</pre>
+<h2>3. File CSV</h2>
+<pre class="code">import csv
+with open("santri.csv", encoding="utf-8") as f:
+    for baris in csv.DictReader(f):          # baris = dictionary
+        print(baris["nama"], int(baris["setoran"]))
+
+with open("hasil.csv", "w", newline="", encoding="utf-8") as f:
+    w = csv.writer(f)
+    w.writerow(["nama", "status"])
+    w.writerow(["Ahmad", "Lancar"])</pre>
+<h2>4. Menangani Error</h2>
+<pre class="code">try:
+    with open("tidak_ada.csv") as f:
+        isi = f.read()
+except FileNotFoundError:
+    print("File tidak ditemukan. Periksa nama dan foldernya.")</pre>
+<h2>Cara Manual vs Cara dengan AI</h2>
+<div class="two"><div><div class="box"><div class="t">Cara manual (wajib dikuasai)</div>Buat file CSV kecil sendiri di Calc (Save As → CSV), lalu baca dengan Python.</div></div><div><div class="box"><div class="t">Cara dengan AI</div>Contoh prompt:<br><i>"Program Python saya error UnicodeDecodeError saat membaca CSV dari Excel. Apa penyebab dan solusinya?"</i></div></div></div><p><b>Cek sebelum memakai jawaban AI:</b></p>
+<ol>
+<li>Coba solusi encoding (utf-8 atau utf-8-sig) satu per satu.</li>
+<li>Jangan memakai data pribadi asli santri untuk latihan.</li>
+<li>Pahami arti setiap parameter open().</li>
+</ol>
+<h2>Adab: Perintah Menulis</h2>
+<div class="box adab"><div class="t">Perintah Menulis</div><div class="arab">اكْتُبْ، فَوَالَّذِي نَفْسِي بِيَدِهِ مَا يَخْرُجُ مِنْهُ إِلَّا حَقٌّ</div><p class="small" style="text-align:center"><i>"Tulislah! Demi Dzat yang jiwaku berada di tangan-Nya, tidaklah keluar darinya (lisanku) kecuali kebenaran."</i> (HR. Abu Dawud no. 3646; dinilai shahih oleh Al-Albani)</p><p>Nabi ﷺ memerintahkan Abdullah bin 'Amr untuk menulis hadits yang ia dengar. Menyimpan data dengan rapi dan benar adalah bagian dari menjaga ilmu dan amanah.</p>
+</div><h2>Ringkasan</h2>
+<ul>
+<li>Dictionary: {"kunci": nilai}, akses d["kunci"], .get, .items.</li>
+<li>List berisi dictionary untuk data tabel.</li>
+<li>open(…, "w"/"a"/baca, encoding="utf-8") dengan with.</li>
+<li>csv.DictReader dan csv.writer.</li>
+<li>try/except FileNotFoundError.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/id/grade-10/s1-ch-08.md">Edit halaman ini</a><a class="button" href="../../../pdf/ict-module-id-grade-10.pdf" download>Unduh PDF Kelas 10</a></div><div class="pager"><a class="button outline" href="../s1-ch-07/">← Sebelumnya</a><a class="button outline next" href="../s1-ch-09/">Berikutnya →</a></div></main><footer>Edisi 1 · 2026 · Disusun oleh <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

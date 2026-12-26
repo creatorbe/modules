@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simple Mobile Apps with MIT App Inventor - ICT Module Grade 11 Senior High</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="ICT Module Grade 11, Chapter 9. Get to know block-based Android app development. Design the interface in the Designer. Program behaviour with Blocks. Store…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/en/grade-11/s2-ch-09/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-11/s2-ch-09/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-11/s2-ch-09/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Simple Mobile Apps with MIT App Inventor - ICT Module Grade 11 Senior High">
+<meta property="og:description" content="ICT Module Grade 11, Chapter 9. Get to know block-based Android app development. Design the interface in the Designer. Program behaviour with Blocks. Store…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/en/grade-11/s2-ch-09/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/en/grade-11/s2-ch-09/", "url": "https://creatorbe.github.io/modules/ict/en/grade-11/s2-ch-09/", "name": "Simple Mobile Apps with MIT App Inventor - ICT Module Grade 11 Senior High", "description": "ICT Module Grade 11, Chapter 9. Get to know block-based Android app development. Design the interface in the Designer. Program behaviour with Blocks. Store…", "inLanguage": "en", "image": "https://creatorbe.github.io/modules/ict/assets/cover-en.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/en/", "name": "ICT Module for Santri"}, "educationalLevel": "Grade 11, Senior High", "teaches": "Simple Mobile Apps with MIT App Inventor"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ICT Module for Santri", "item": "https://creatorbe.github.io/modules/ict/en/"}, {"@type": "ListItem", "position": 2, "name": "Grade 11", "item": "https://creatorbe.github.io/modules/ict/en/grade-11/"}, {"@type": "ListItem", "position": 3, "name": "Simple Mobile Apps with MIT App Inventor - ICT Module Grade 11 Senior High", "item": "https://creatorbe.github.io/modules/ict/en/grade-11/s2-ch-09/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">ICT Module for Santri</a><a href="../">Grade 11</a><a class="language" lang="id" href="../../../id/grade-11/s2-ch-09/">Bahasa Indonesia</a></nav></header><main><div class="head"><div class="kicker">Learning Book · Grade 11 · Semester 2 · Chapter 9</div><h1>Simple Mobile Apps with MIT App Inventor</h1><div class="badges"><span>☆ Enrichment</span><span>Strand: Algorithms and Programming</span></div><div class="scroll"><table class="alok"><tr><td><b>Theory (40')</b></td><td>5' opening · 25' lesson · 10' quick quiz</td></tr><tr><td><b>Practicum (40')</b></td><td>5' typing · 30' building the app (internet and account from the teacher) · 5' testing on phone/emulator</td></tr></table></div></div><h2>Chapter Goals</h2>
+<p>After this chapter, you can:</p>
+<ol>
+<li>Get to know block-based Android app development.</li>
+<li>Design the interface in the Designer.</li>
+<li>Program behaviour with Blocks.</li>
+<li>Store simple data on the device (TinyDB).</li>
+<li>Test and share the app (APK).</li>
+</ol>
+<div class="box"><div class="t">In the workplace</div>Mobile apps are used by billions of people. App Inventor is a gateway before learning professional mobile development (Kotlin, Flutter), which industry seeks.</div><h2>1. Getting to Know App Inventor</h2>
+<p>MIT App Inventor (ai2.appinventor.mit.edu) builds Android apps by arranging blocks, much like Scratch. It needs the internet and an account (prepared by the teacher). Test on a phone with the <b>MIT AI2 Companion</b> app or an emulator.</p>
+<div class="two"><div><div class="box"><div class="t">Designer</div>Lays out the interface: Button, Label, TextBox, Image, ListView, plus invisible components such as TinyDB, Clock, TextToSpeech.</div></div><div><div class="box"><div class="t">Blocks</div>Programs behaviour: when Button1.Click do …, variables, if, loops, procedures.</div></div></div><h2>2. Example: A Tasbih Counter</h2>
+<pre class="code">Designer : Label1 (number 0), Button1 ("+1"), Button2 ("Reset")
+Blocks   :
+  initialize global count to 0
+  when Button1.Click → set global count to (global count + 1)
+                        set Label1.Text to global count
+                        if global count = 33 → call Notifier1.ShowAlert "33"
+  when Button2.Click → set global count to 0 ; set Label1.Text to 0</pre>
+<h2>3. Storing Data with TinyDB</h2>
+<ul>
+<li><code>call TinyDB1.StoreValue tag "count" valueToStore global count</code> saves.</li>
+<li><code>call TinyDB1.GetValue tag "count" valueIfTagNotThere 0</code> loads when the app opens (Screen1.Initialize).</li>
+<li>The data is stored on that phone only, like localStorage on the web.</li>
+</ul>
+<h2>4. Sharing the App</h2>
+<ul>
+<li><b>Build → Android App (.apk)</b> produces an installable file.</li>
+<li>Share it only with permitted users, and explain how to install apps from outside the Play Store safely.</li>
+<li>Do not request unnecessary permissions, e.g. contacts or location.</li>
+</ul>
+<h2>Manual Way vs AI Way</h2>
+<div class="two"><div><div class="box"><div class="t">Manual way (must be mastered)</div>Arrange the blocks yourself and test on the phone each time you add a feature.</div></div><div><div class="box"><div class="t">AI way</div>Example prompt:<br><i>"In MIT App Inventor, how do I store a counter so it is not lost when the app closes? Explain the blocks used."</i></div></div></div><p><b>Check before using an AI answer:</b></p>
+<ol>
+<li>Block names may differ slightly. Look in the matching palette.</li>
+<li>Test by closing and reopening the app.</li>
+<li>Do not install APK apps from unknown sources.</li>
+</ol>
+<h2>Adab: Knowledge Raises Rank</h2>
+<div class="box adab"><div class="t">Knowledge Raises Rank</div><div class="arab">يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ</div><p class="small" style="text-align:center"><i>"Allah will raise those who have believed among you and those who were given knowledge by degrees."</i> (Qur'an, Al-Mujadilah: 11)</p><p>Faith and knowledge together raise one's rank. The knowledge of building apps should go with faith: apps that are beneficial, not distracting, and that guard users' privacy.</p>
+</div><h2>Summary</h2>
+<ul>
+<li>App Inventor: the Designer for the interface, Blocks for behaviour.</li>
+<li>Test with MIT AI2 Companion or an emulator.</li>
+<li>TinyDB: StoreValue and GetValue to store data.</li>
+<li>Build an APK to share. Request only needed permissions.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/en/grade-11/s2-ch-09.md">Edit this page</a><a class="button" href="../../../pdf/ict-module-en-grade-11.pdf" download>Download PDF Grade 11</a></div><div class="pager"><a class="button outline" href="../s2-ch-08/">← Previous</a><a class="button outline next" href="../deepening-01/">Next →</a></div></main><footer>Edition 1 · 2026 · Compiled by <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project: A Duty Roster or Memorisation Log Web App - ICT Module Grade 10 Senior High</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="ICT Module Grade 10, Chapter 8. Design a small web application from users&#x27; needs. Combine HTML, responsive CSS, and JavaScript. Store data in the browser…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/en/grade-10/s2-ch-08/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-10/s2-ch-08/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-10/s2-ch-08/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Project: A Duty Roster or Memorisation Log Web App - ICT Module Grade 10 Senior High">
+<meta property="og:description" content="ICT Module Grade 10, Chapter 8. Design a small web application from users&#x27; needs. Combine HTML, responsive CSS, and JavaScript. Store data in the browser…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/en/grade-10/s2-ch-08/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/en/grade-10/s2-ch-08/", "url": "https://creatorbe.github.io/modules/ict/en/grade-10/s2-ch-08/", "name": "Project: A Duty Roster or Memorisation Log Web App - ICT Module Grade 10 Senior High", "description": "ICT Module Grade 10, Chapter 8. Design a small web application from users' needs. Combine HTML, responsive CSS, and JavaScript. Store data in the browser…", "inLanguage": "en", "image": "https://creatorbe.github.io/modules/ict/assets/cover-en.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/en/", "name": "ICT Module for Santri"}, "educationalLevel": "Grade 10, Senior High", "teaches": "Project: A Duty Roster or Memorisation Log Web App"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ICT Module for Santri", "item": "https://creatorbe.github.io/modules/ict/en/"}, {"@type": "ListItem", "position": 2, "name": "Grade 10", "item": "https://creatorbe.github.io/modules/ict/en/grade-10/"}, {"@type": "ListItem", "position": 3, "name": "Project: A Duty Roster or Memorisation Log Web App - ICT Module Grade 10 Senior High", "item": "https://creatorbe.github.io/modules/ict/en/grade-10/s2-ch-08/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">ICT Module for Santri</a><a href="../">Grade 10</a><a class="language" lang="id" href="../../../id/grade-10/s2-ch-08/">Bahasa Indonesia</a></nav></header><main><div class="head"><div class="kicker">Learning Book · Grade 10 · Semester 2 · Chapter 8</div><h1>Project: A Duty Roster or Memorisation Log Web App</h1><div class="badges"><span>★ Core</span><span>Strand: Cross-Disciplinary Project</span></div><div class="scroll"><table class="alok"><tr><td><b>Theory (40')</b></td><td>5' opening · 20' brief and localStorage example · 15' interface design</td></tr><tr><td><b>Practicum (40')</b></td><td>40' work (2–3 meetings) + presentation</td></tr></table></div></div><h2>Chapter Goals</h2>
+<p>After this chapter, you can:</p>
+<ol>
+<li>Design a small web application from users' needs.</li>
+<li>Combine HTML, responsive CSS, and JavaScript.</li>
+<li>Store data in the browser with localStorage.</li>
+<li>Test the application with real users.</li>
+<li>Present the application and its documentation.</li>
+</ol>
+<div class="box"><div class="t">In the workplace</div>Many simple web applications are built for organisations' internal needs. This project imitates how developers work: understand users, build, test, and improve.</div><h2>1. Application Options</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:30%">Application</th>
+<th>Minimum features</th>
+</tr>
+<tr>
+<td>Room duty roster</td>
+<td>Add names, an automatic 7-day rotating schedule, mark as done, save</td>
+</tr>
+<tr>
+<td>Memorisation recital log</td>
+<td>Input date and pages, total, chart/progress bar, save</td>
+</tr>
+</table></div>
+<h2>2. Storing Data with localStorage</h2>
+<pre class="code">// save
+const data = [{date: "2027-07-08", pages: 3}];
+localStorage.setItem("recitals", JSON.stringify(data));
+
+// load (when the page opens)
+const saved = JSON.parse(localStorage.getItem("recitals")) || [];</pre>
+<p class="small">localStorage stores data only in that device's browser (it is not sent to a server). The data is lost if the browser history is cleared.</p><h2>3. Displaying a List from Data</h2>
+<pre class="code">function show(list) {
+  const ul = document.getElementById("list");
+  ul.innerHTML = "";
+  list.forEach((s, i) =&gt; {
+    const li = document.createElement("li");
+    li.textContent = `${s.date}: ${s.pages} pages`;
+    ul.appendChild(li);
+  });
+}</pre>
+<h2>4. Project Workflow</h2>
+<div class="flow"><div class="fbox">Interview 2 users</div><div class="farrow">→</div><div class="fbox">Sketch the interface</div><div class="farrow">→</div><div class="fbox">Version 1</div><div class="farrow">→</div><div class="fbox">User testing</div><div class="farrow">→</div><div class="fbox">Version 2</div><div class="farrow">→</div><div class="fbox">Presentation</div></div><h2>Manual Way vs AI Way</h2>
+<div class="two"><div><div class="box"><div class="t">Manual way (must be mastered)</div>Design the features and interface yourself from the user interviews.</div></div><div><div class="box"><div class="t">AI way</div>Example prompt:<br><i>"My JavaScript function for saving to localStorage does not save the latest data. Here is the code: [code]. Where is the problem?"</i></div></div></div><p><b>Check before using an AI answer:</b></p>
+<ol>
+<li>Test the fix by reloading the page.</li>
+<li>Record AI help in the project documentation.</li>
+<li>Make sure you can explain all the code.</li>
+</ol>
+<h2>Adab: Helping One's Brother</h2>
+<div class="box adab"><div class="t">Helping One's Brother</div><div class="arab">وَاللَّهُ فِي عَوْنِ الْعَبْدِ مَا كَانَ الْعَبْدُ فِي عَوْنِ أَخِيهِ</div><p class="small" style="text-align:center"><i>"Allah helps His servant as long as the servant helps his brother."</i> (Narrated by Muslim no. 2699)</p><p>An application that makes it easier for friends to organise duties or memorisation is a way of helping one's brother. Build it earnestly and listen to its users' needs.</p>
+</div><h2>Summary</h2>
+<ul>
+<li>Choose a duty roster or a recital log.</li>
+<li>localStorage.setItem/getItem with JSON.stringify/parse.</li>
+<li>Display data with createElement and appendChild.</li>
+<li>Workflow: interview → sketch → v1 → test → v2 → presentation.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/en/grade-10/s2-ch-08.md">Edit this page</a><a class="button" href="../../../pdf/ict-module-en-grade-10.pdf" download>Download PDF Grade 10</a></div><div class="pager"><a class="button outline" href="../s2-ch-07/">← Previous</a><a class="button outline next" href="../s2-ch-09/">Next →</a></div></main><footer>Edition 1 · 2026 · Compiled by <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scratch II: Perulangan, Percabangan, dan Variabel - Modul TIK Kelas 7 SMP</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="Modul TIK Kelas 7, Bab 6. Meringkas perintah berulang dengan repeat dan forever. Membuat keputusan dengan if … then dan if … then … else. Memakai sensing…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/id/grade-07/s2-ch-06/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-07/s2-ch-06/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-07/s2-ch-06/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Scratch II: Perulangan, Percabangan, dan Variabel - Modul TIK Kelas 7 SMP">
+<meta property="og:description" content="Modul TIK Kelas 7, Bab 6. Meringkas perintah berulang dengan repeat dan forever. Membuat keputusan dengan if … then dan if … then … else. Memakai sensing…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/id/grade-07/s2-ch-06/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-id.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/id/grade-07/s2-ch-06/", "url": "https://creatorbe.github.io/modules/ict/id/grade-07/s2-ch-06/", "name": "Scratch II: Perulangan, Percabangan, dan Variabel - Modul TIK Kelas 7 SMP", "description": "Modul TIK Kelas 7, Bab 6. Meringkas perintah berulang dengan repeat dan forever. Membuat keputusan dengan if … then dan if … then … else. Memakai sensing…", "inLanguage": "id", "image": "https://creatorbe.github.io/modules/ict/assets/cover-id.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/id/", "name": "Modul TIK Santri"}, "educationalLevel": "Kelas 7, SMP", "teaches": "Scratch II: Perulangan, Percabangan, dan Variabel"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Modul TIK Santri", "item": "https://creatorbe.github.io/modules/ict/id/"}, {"@type": "ListItem", "position": 2, "name": "Kelas 7", "item": "https://creatorbe.github.io/modules/ict/id/grade-07/"}, {"@type": "ListItem", "position": 3, "name": "Scratch II: Perulangan, Percabangan, dan Variabel - Modul TIK Kelas 7 SMP", "item": "https://creatorbe.github.io/modules/ict/id/grade-07/s2-ch-06/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">Modul TIK Santri</a><a href="../">Kelas 7</a><a class="language" lang="en" href="../../../en/grade-07/s2-ch-06/">English</a></nav></header><main><div class="head"><div class="kicker">Buku Materi · Kelas 7 · Semester 2 · Bab 6</div><h1>Scratch II: Perulangan, Percabangan, dan Variabel</h1><div class="badges"><span>★ Inti</span><span>Pilar: Algoritma dan Pemrograman</span></div><div class="scroll"><table class="alok"><tr><td><b>Teori (40')</b></td><td>5' pembuka · 25' materi · 10' kuis kilat</td></tr><tr><td><b>Praktikum (40')</b></td><td>5' mengetik · 30' lembar praktikum · 5' simpan &amp; cek lisan</td></tr></table></div></div><h2>Target Bab</h2>
+<p>Setelah bab ini, kamu bisa:</p>
+<ol>
+<li>Meringkas perintah berulang dengan <i>repeat</i> dan <i>forever</i>.</li>
+<li>Membuat keputusan dengan <i>if … then</i> dan <i>if … then … else</i>.</li>
+<li>Memakai sensing: tombol ditekan dan bersentuhan.</li>
+<li>Membuat dan mengubah variabel (misal skor).</li>
+<li>Membuat game sederhana.</li>
+</ol>
+<div class="box"><div class="t">Di dunia kerja</div>Perulangan, percabangan, dan variabel adalah tiga konsep inti di <b>semua</b> bahasa pemrograman. Kalau paham di Scratch, kamu akan lebih mudah belajar Python, JavaScript, dan lainnya.</div><h2>1. Perulangan (Loop)</h2>
+<div class="two"><div><div class="scroll"><table><tr><th>Blok</th><th>Fungsi</th></tr><tr><td><i>repeat (10)</i></td><td>Mengulang isi sebanyak n kali</td></tr><tr><td><i>forever</i></td><td>Mengulang terus sampai program dihentikan</td></tr><tr><td><i>repeat until &lt;…&gt;</i></td><td>Mengulang sampai syarat terpenuhi</td></tr></table></div></div><div><div class="box"><div class="t">Persegi dengan repeat</div>pen down<br><b>repeat (4)</b><br> move (100) steps<br> turn ↻ (90) degrees</div></div></div><p><b>Rumus poligon beraturan:</b> sudut belok = <b>360 ÷ jumlah sisi</b>. Segilima: 360 ÷ 5 = 72°. Segienam: 60°. Segidelapan: 45°.</p>
+<h2>2. Percabangan (Keputusan)</h2>
+<div class="scroll"><table><tr><th style="width:40%">Blok</th><th>Arti</th></tr><tr><td><i>if &lt;syarat&gt; then</i></td><td>Jika syarat benar, kerjakan isinya</td></tr><tr><td><i>if &lt;syarat&gt; then … else …</i></td><td>Jika benar kerjakan A, jika salah kerjakan B</td></tr></table></div>
+<p>Syarat (blok berbentuk segi enam) diambil dari kategori <b>Sensing</b> dan <b>Operators</b>:</p>
+<ul>
+<li><i>key (space) pressed?</i>: apakah tombol ditekan</li>
+<li><i>touching (edge / Sprite2)?</i>: apakah menyentuh tepi atau sprite lain</li>
+<li><i>( ) = ( )</i>, <i>( ) &gt; ( )</i>: membandingkan angka</li>
+<li><i>pick random (1) to (10)</i>: angka acak</li>
+</ul>
+<h2>3. Variabel</h2>
+<p>Variabel adalah <b>wadah untuk menyimpan nilai</b> yang bisa berubah, misalnya skor atau nyawa. Buat di kategori <b>Variables → Make a Variable</b>.</p>
+<div class="scroll"><table>
+<tr>
+<th style="width:40%">Blok</th>
+<th>Fungsi</th>
+</tr>
+<tr>
+<td><i>set [skor] to (0)</i></td>
+<td>Mengatur nilai awal</td>
+</tr>
+<tr>
+<td><i>change [skor] by (1)</i></td>
+<td>Menambah nilai</td>
+</tr>
+<tr>
+<td><i>show variable [skor]</i></td>
+<td>Menampilkan nilai di panggung</td>
+</tr>
+</table></div>
+<h2>4. Contoh Pola Game</h2>
+<div class="two"><div><div class="box"><div class="t">Sprite pemain</div>when green flag clicked<br>set skor to 0<br><b>forever</b><br> <b>if</b> key (right arrow) pressed? <b>then</b><br> change x by 10<br> <b>if</b> key (left arrow) pressed? <b>then</b><br> change x by −10</div></div><div><div class="box"><div class="t">Sprite benda</div>when green flag clicked<br><b>forever</b><br> <b>if</b> touching (Pemain)? <b>then</b><br> change skor by 1<br> go to x: (pick random −200 to 200) y: (pick random −150 to 150)</div></div></div><p class="small"><b>Debugging:</b> kalau program tidak berjalan sesuai harapan, klik satu blok untuk mengujinya sendiri, periksa urutan, dan cek apakah syaratnya sudah benar.</p><h2>Cara Manual vs Cara dengan AI</h2>
+<div class="two"><div><div class="box"><div class="t">Cara manual (wajib dikuasai)</div>Rancang dulu di kertas: apa yang diulang, kapan berhenti, keputusan apa saja. Baru susun blok.</div></div><div><div class="box"><div class="t">Cara dengan AI</div>Contoh prompt:<br><i>"Program Scratch saya: sprite harus berkata 'Selesai' saat skor mencapai 7, tetapi tidak pernah berkata. Ini bloknya: [tulis blok]. Di mana salahnya?"</i></div></div></div><p><b>Cek sebelum memakai jawaban AI:</b></p>
+<ol>
+<li>AI hanya melihat yang kamu tulis. Tulis blokmu dengan lengkap dan urut.</li>
+<li>Coba saran AI satu per satu, lalu jalankan.</li>
+<li>Pahami <b>kenapa</b> saran itu benar. Jangan hanya menyalin.</li>
+</ol>
+<h2>Adab: Rutin Walau Sedikit</h2>
+<div class="box adab"><div class="t">Rutin Walau Sedikit</div><div class="arab">أَحَبُّ الْأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ</div><p class="small" style="text-align:center"><i>"Amalan yang paling dicintai Allah adalah yang paling terus-menerus dikerjakan, walaupun sedikit."</i> (HR. Al-Bukhari no. 6464 dan Muslim no. 783)</p><p>Hadits ini berbicara tentang amal ibadah. Kita belajar darinya bahwa kebaikan yang dikerjakan rutin lebih utama daripada yang banyak tetapi sesekali. Jadikan belajar dan latihan sebagai kebiasaan harian yang diniatkan ibadah.</p>
+</div><h2>Ringkasan</h2>
+<ul>
+<li>repeat (n) mengulang n kali, forever mengulang terus.</li>
+<li>Sudut belok poligon = 360 ÷ jumlah sisi.</li>
+<li>if … then (… else) membuat keputusan berdasarkan syarat.</li>
+<li>Sensing: key pressed?, touching? Operators: =, &gt;, pick random.</li>
+<li>Variabel menyimpan nilai yang berubah: set, change, show.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/id/grade-07/s2-ch-06.md">Edit halaman ini</a><a class="button" href="../../../pdf/ict-module-id-grade-07.pdf" download>Unduh PDF Kelas 7</a></div><div class="pager"><a class="button outline" href="../s2-ch-05/">← Sebelumnya</a><a class="button outline next" href="../s2-ch-07/">Berikutnya →</a></div></main><footer>Edisi 1 · 2026 · Disusun oleh <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

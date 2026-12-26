@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desain Basis Data dan Normalisasi - Modul TIK Kelas 11 SMA</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="Modul TIK Kelas 11, Bab 9. Mengenali masalah tabel yang tidak dinormalisasi (redundansi dan anomali). Menggambar diagram relasi entitas (ERD) sederhana…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-09/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-09/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-09/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Desain Basis Data dan Normalisasi - Modul TIK Kelas 11 SMA">
+<meta property="og:description" content="Modul TIK Kelas 11, Bab 9. Mengenali masalah tabel yang tidak dinormalisasi (redundansi dan anomali). Menggambar diagram relasi entitas (ERD) sederhana…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-09/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-id.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-09/", "url": "https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-09/", "name": "Desain Basis Data dan Normalisasi - Modul TIK Kelas 11 SMA", "description": "Modul TIK Kelas 11, Bab 9. Mengenali masalah tabel yang tidak dinormalisasi (redundansi dan anomali). Menggambar diagram relasi entitas (ERD) sederhana…", "inLanguage": "id", "image": "https://creatorbe.github.io/modules/ict/assets/cover-id.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/id/", "name": "Modul TIK Santri"}, "educationalLevel": "Kelas 11, SMA", "teaches": "Desain Basis Data dan Normalisasi"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Modul TIK Santri", "item": "https://creatorbe.github.io/modules/ict/id/"}, {"@type": "ListItem", "position": 2, "name": "Kelas 11", "item": "https://creatorbe.github.io/modules/ict/id/grade-11/"}, {"@type": "ListItem", "position": 3, "name": "Desain Basis Data dan Normalisasi - Modul TIK Kelas 11 SMA", "item": "https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-09/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">Modul TIK Santri</a><a href="../">Kelas 11</a><a class="language" lang="en" href="../../../en/grade-11/s1-ch-09/">English</a></nav></header><main><div class="head"><div class="kicker">Buku Materi · Kelas 11 · Semester 1 · Bab 9</div><h1>Desain Basis Data dan Normalisasi</h1><div class="badges"><span>☆ Pengayaan</span><span>Pilar: Analisis Data</span></div><div class="scroll"><table class="alok"><tr><td><b>Teori (40')</b></td><td>5' pembuka · 25' materi · 10' kuis kilat</td></tr><tr><td><b>Praktikum (40')</b></td><td>5' mengetik · 30' lembar praktikum · 5' simpan &amp; cek lisan</td></tr></table></div></div><h2>Target Bab</h2>
+<p>Setelah bab ini, kamu bisa:</p>
+<ol>
+<li>Mengenali masalah tabel yang tidak dinormalisasi (redundansi dan anomali).</li>
+<li>Menggambar diagram relasi entitas (ERD) sederhana.</li>
+<li>Menerapkan normalisasi bentuk 1, 2, dan 3 secara sederhana.</li>
+<li>Merancang relasi satu-ke-banyak dan banyak-ke-banyak.</li>
+<li>Menulis skema SQL dari rancangan.</li>
+</ol>
+<div class="box"><div class="t">Di dunia kerja</div>Desain basis data yang buruk membuat aplikasi lambat dan datanya kacau. Database designer dan backend developer merancang skema sebelum menulis kode.</div><h2>1. Masalah Tabel "Gemuk"</h2>
+<div class="scroll"><table class="mini"><tr><th>nis</th><th>nama</th><th>kelas</th><th>wali_kelas</th><th>kitab_dipinjam</th></tr><tr><td>S001</td><td>Ahmad</td><td>11A</td><td>Ust. Hasan</td><td>Safinah, Jurumiyah</td></tr><tr><td>S002</td><td>Umar</td><td>11A</td><td>Ust. Hasan</td><td>Arbain</td></tr><tr><td>S003</td><td>Zaid</td><td>11B</td><td>Ust. Ali</td><td>–</td></tr></table></div>
+<ul>
+<li><b>Redundansi</b>: nama wali kelas ditulis berulang.</li>
+<li><b>Anomali ubah</b>: wali kelas 11A berganti, semua baris harus diubah (rawan terlewat).</li>
+<li><b>Anomali hapus</b>: menghapus Zaid menghilangkan informasi bahwa wali 11B adalah Ust. Ali.</li>
+<li>Satu sel berisi beberapa nilai ("Safinah, Jurumiyah").</li>
+</ul>
+<h2>2. Normalisasi Sederhana</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:10%">Bentuk</th>
+<th style="width:40%">Aturan</th>
+<th>Perbaikan pada contoh</th>
+</tr>
+<tr>
+<td>1NF</td>
+<td>Setiap sel satu nilai, tidak ada kelompok berulang</td>
+<td>Peminjaman dipisah: satu baris per kitab</td>
+</tr>
+<tr>
+<td>2NF</td>
+<td>Setiap kolom bergantung pada seluruh kunci</td>
+<td>Data kitab dipisah ke tabel kitab</td>
+</tr>
+<tr>
+<td>3NF</td>
+<td>Tidak ada kolom yang bergantung pada kolom bukan kunci</td>
+<td>wali_kelas bergantung pada kelas → tabel kelas tersendiri</td>
+</tr>
+</table></div>
+<h2>3. ERD dan Relasi</h2>
+<pre class="code">KELAS (kode_kelas PK, wali_kelas)
+   1 ──&lt; SANTRI (nis PK, nama, kode_kelas FK)
+               1 ──&lt; PEMINJAMAN (id PK, nis FK, kode_kitab FK, tanggal) &gt;── 1 KITAB (kode_kitab PK, judul)</pre>
+<ul>
+<li><b>Satu-ke-banyak</b> (1:N): satu kelas punya banyak santri → FK di tabel santri.</li>
+<li><b>Banyak-ke-banyak</b> (N:M): santri meminjam banyak kitab, kitab dipinjam banyak santri → tabel penghubung (peminjaman).</li>
+</ul>
+<h2>4. Skema SQL</h2>
+<pre class="code">CREATE TABLE kelas (kode_kelas TEXT PRIMARY KEY, wali_kelas TEXT);
+CREATE TABLE santri (nis TEXT PRIMARY KEY, nama TEXT NOT NULL,
+                     kode_kelas TEXT REFERENCES kelas(kode_kelas));
+CREATE TABLE kitab (kode_kitab TEXT PRIMARY KEY, judul TEXT NOT NULL);
+CREATE TABLE peminjaman (id INTEGER PRIMARY KEY AUTOINCREMENT,
+  nis TEXT REFERENCES santri(nis), kode_kitab TEXT REFERENCES kitab(kode_kitab),
+  tanggal TEXT);</pre>
+<h2>Cara Manual vs Cara dengan AI</h2>
+<div class="two"><div><div class="box"><div class="t">Cara manual (wajib dikuasai)</div>Gambar ERD sendiri di kertas, lalu periksa satu per satu apakah ada data yang ditulis berulang.</div></div><div><div class="box"><div class="t">Cara dengan AI</div>Contoh prompt:<br><i>"Periksa rancangan tabel saya: apakah sudah memenuhi 3NF? Tunjukkan kolom yang menyebabkan redundansi, tanpa membuatkan rancangan baru: [rancangan]."</i></div></div></div><p><b>Cek sebelum memakai jawaban AI:</b></p>
+<ol>
+<li>Uji rancangan dengan skenario ubah dan hapus data.</li>
+<li>Rancangan akhir dibuat sendiri.</li>
+<li>Cocokkan istilah dengan materi.</li>
+</ol>
+<h2>Adab: Kejujuran Membawa kepada Kebaikan</h2>
+<div class="box adab"><div class="t">Kejujuran Membawa kepada Kebaikan</div><div class="arab">إِنَّ الصِّدْقَ يَهْدِي إِلَى الْبِرِّ، وَإِنَّ الْبِرَّ يَهْدِي إِلَى الْجَنَّةِ</div><p class="small" style="text-align:center"><i>"Sesungguhnya kejujuran membawa kepada kebaikan, dan kebaikan membawa ke surga."</i> (HR. Al-Bukhari no. 6094 dan Muslim no. 2607)</p><p>Data yang ditulis berulang di banyak tempat mudah saling bertentangan, sehingga sistem "berkata" hal yang tidak benar. Desain yang rapi menjaga data tetap konsisten dan jujur.</p>
+</div><h2>Ringkasan</h2>
+<ul>
+<li>Tabel gemuk: redundansi, anomali ubah dan hapus.</li>
+<li>1NF satu nilai per sel, 2NF bergantung pada seluruh kunci, 3NF tanpa ketergantungan transitif.</li>
+<li>1:N dengan foreign key, N:M dengan tabel penghubung.</li>
+<li>ERD dulu, baru skema SQL.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/id/grade-11/s1-ch-09.md">Edit halaman ini</a><a class="button" href="../../../pdf/ict-module-id-grade-11.pdf" download>Unduh PDF Kelas 11</a></div><div class="pager"><a class="button outline" href="../s1-ch-08/">← Sebelumnya</a><a class="button outline next" href="../s2-ch-01/">Berikutnya →</a></div></main><footer>Edisi 1 · 2026 · Disusun oleh <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

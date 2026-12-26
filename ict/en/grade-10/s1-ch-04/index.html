@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Responsive HTML and CSS - ICT Module Grade 10 Senior High</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="ICT Module Grade 10, Chapter 4. Understand the importance of responsive, mobile-first design. Use the viewport meta tag and relative units (%, rem, vw). Lay…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/en/grade-10/s1-ch-04/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-10/s1-ch-04/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-04/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Responsive HTML and CSS - ICT Module Grade 10 Senior High">
+<meta property="og:description" content="ICT Module Grade 10, Chapter 4. Understand the importance of responsive, mobile-first design. Use the viewport meta tag and relative units (%, rem, vw). Lay…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/en/grade-10/s1-ch-04/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/en/grade-10/s1-ch-04/", "url": "https://creatorbe.github.io/modules/ict/en/grade-10/s1-ch-04/", "name": "Responsive HTML and CSS - ICT Module Grade 10 Senior High", "description": "ICT Module Grade 10, Chapter 4. Understand the importance of responsive, mobile-first design. Use the viewport meta tag and relative units (%, rem, vw). Lay…", "inLanguage": "en", "image": "https://creatorbe.github.io/modules/ict/assets/cover-en.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/en/", "name": "ICT Module for Santri"}, "educationalLevel": "Grade 10, Senior High", "teaches": "Responsive HTML and CSS"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ICT Module for Santri", "item": "https://creatorbe.github.io/modules/ict/en/"}, {"@type": "ListItem", "position": 2, "name": "Grade 10", "item": "https://creatorbe.github.io/modules/ict/en/grade-10/"}, {"@type": "ListItem", "position": 3, "name": "Responsive HTML and CSS - ICT Module Grade 10 Senior High", "item": "https://creatorbe.github.io/modules/ict/en/grade-10/s1-ch-04/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">ICT Module for Santri</a><a href="../">Grade 10</a><a class="language" lang="id" href="../../../id/grade-10/s1-ch-04/">Bahasa Indonesia</a></nav></header><main><div class="head"><div class="kicker">Learning Book · Grade 10 · Semester 1 · Chapter 4</div><h1>Responsive HTML and CSS</h1><div class="badges"><span>★ Core</span><span>⇄ May be combined with Chapter 5</span><span>Strand: Web Development</span></div><div class="scroll"><table class="alok"><tr><td><b>Theory (40')</b></td><td>5' opening · 25' lesson · 10' quick quiz</td></tr><tr><td><b>Practicum (40')</b></td><td>5' typing · 30' practicum sheet · 5' save &amp; oral check</td></tr></table></div></div><h2>Chapter Goals</h2>
+<p>After this chapter, you can:</p>
+<ol>
+<li>Understand the importance of responsive, mobile-first design.</li>
+<li>Use the viewport meta tag and relative units (%, rem, vw).</li>
+<li>Lay out with Flexbox and CSS Grid.</li>
+<li>Adapt the display with media queries.</li>
+<li>Test the display at various screen sizes.</li>
+</ol>
+<div class="box"><div class="t">In the workplace</div>More than half of site visitors use phones. Sites that are not responsive are abandoned by visitors and ranked lower by search engines.</div><h2>1. Responsive Basics</h2>
+<pre class="code">&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+
+img { max-width: 100%; height: auto; }   /* images never exceed the screen */
+html { font-size: 16px; }
+h1 { font-size: 2rem; }                  /* 2 × the base size */
+.container { width: 90%; max-width: 1000px; margin: auto; }</pre>
+<div class="scroll"><table>
+<tr>
+<th style="width:20%">Unit</th>
+<th>Meaning</th>
+</tr>
+<tr>
+<td><code>px</code></td>
+<td>Fixed (pixels)</td>
+</tr>
+<tr>
+<td><code>%</code></td>
+<td>Percentage of the parent</td>
+</tr>
+<tr>
+<td><code>rem</code></td>
+<td>Multiple of the base font size</td>
+</tr>
+<tr>
+<td><code>vw / vh</code></td>
+<td>Percentage of screen width/height</td>
+</tr>
+</table></div>
+<h2>2. Flexbox and Grid</h2>
+<div class="two"><div><pre class="code">.row {
+  display: flex;
+  flex-wrap: wrap;        /* wrap when narrow */
+  gap: 16px;
+}
+.row &gt; * { flex: 1 1 250px; }</pre>
+</div><div><pre class="code">.gallery {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}</pre>
+</div></div><p class="small">Flexbox suits one direction (menu bars, rows of cards). Grid suits two directions (galleries, page layouts).</p><h2>3. Media Queries and Mobile-First</h2>
+<pre class="code">/* base styles for phones */
+nav ul { display: flex; flex-direction: column; }
+
+/* screens ≥ 768px (tablet/laptop) */
+@media (min-width: 768px) {
+  nav ul { flex-direction: row; }
+  .two-col { display: grid; grid-template-columns: 2fr 1fr; }
+}</pre>
+<h2>4. Testing</h2>
+<p>In the browser press <b>F12</b> → the device icon (<b>Ctrl+Shift+M</b>) to see phone, tablet, and laptop views. Test at least at widths of 360 px, 768 px, and 1280 px.</p>
+<h2>Manual Way vs AI Way</h2>
+<div class="two"><div><div class="box"><div class="t">Manual way (must be mastered)</div>Resize the screen bit by bit and watch for the parts that break, then fix them yourself.</div></div><div><div class="box"><div class="t">AI way</div>Example prompt:<br><i>"The cards on my page overflow the screen on phones. Here is the CSS: [css]. Explain the cause and the concept of the fix."</i></div></div></div><p><b>Check before using an AI answer:</b></p>
+<ol>
+<li>Test the fix in the browser's device mode.</li>
+<li>Understand every new property from the AI.</li>
+<li>Avoid copying large CSS frameworks you do not understand.</li>
+</ol>
+<h2>Adab: Loving for Others</h2>
+<div class="box adab"><div class="t">Loving for Others</div><div class="arab">لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ</div><p class="small" style="text-align:center"><i>"None of you truly believes until he loves for his brother what he loves for himself."</i> (Narrated by Al-Bukhari no. 13 and Muslim no. 45)</p><p>Responsive design means thinking of other users on different devices: cheap phones, small screens, or weak eyesight. Make sites comfortable for everyone, as we would want for ourselves.</p>
+</div><h2>Summary</h2>
+<ul>
+<li>The viewport meta tag is required. Images max-width: 100%.</li>
+<li>Relative units: %, rem, vw.</li>
+<li>Flexbox (one direction, flex-wrap) and Grid (two directions, auto-fit/minmax).</li>
+<li>Mobile-first: base styles for phones, @media (min-width) for large screens.</li>
+<li>Test with Ctrl+Shift+M in F12.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/en/grade-10/s1-ch-04.md">Edit this page</a><a class="button" href="../../../pdf/ict-module-en-grade-10.pdf" download>Download PDF Grade 10</a></div><div class="pager"><a class="button outline" href="../s1-ch-03/">← Previous</a><a class="button outline next" href="../s1-ch-05/">Next →</a></div></main><footer>Edition 1 · 2026 · Compiled by <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

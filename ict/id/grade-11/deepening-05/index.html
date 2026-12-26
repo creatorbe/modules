@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pemodelan dan Simulasi - Modul TIK Kelas 11 SMA</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="Modul TIK Kelas 11, Pendalaman 5. Menjelaskan model sebagai penyederhanaan kenyataan. Menentukan variabel, aturan, dan asumsi model. Membuat simulasi…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/id/grade-11/deepening-05/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-11/deepening-05/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-11/deepening-05/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Pemodelan dan Simulasi - Modul TIK Kelas 11 SMA">
+<meta property="og:description" content="Modul TIK Kelas 11, Pendalaman 5. Menjelaskan model sebagai penyederhanaan kenyataan. Menentukan variabel, aturan, dan asumsi model. Membuat simulasi…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/id/grade-11/deepening-05/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-id.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/id/grade-11/deepening-05/", "url": "https://creatorbe.github.io/modules/ict/id/grade-11/deepening-05/", "name": "Pemodelan dan Simulasi - Modul TIK Kelas 11 SMA", "description": "Modul TIK Kelas 11, Pendalaman 5. Menjelaskan model sebagai penyederhanaan kenyataan. Menentukan variabel, aturan, dan asumsi model. Membuat simulasi…", "inLanguage": "id", "image": "https://creatorbe.github.io/modules/ict/assets/cover-id.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/id/", "name": "Modul TIK Santri"}, "educationalLevel": "Kelas 11, SMA", "teaches": "Pemodelan dan Simulasi"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Modul TIK Santri", "item": "https://creatorbe.github.io/modules/ict/id/"}, {"@type": "ListItem", "position": 2, "name": "Kelas 11", "item": "https://creatorbe.github.io/modules/ict/id/grade-11/"}, {"@type": "ListItem", "position": 3, "name": "Pemodelan dan Simulasi - Modul TIK Kelas 11 SMA", "item": "https://creatorbe.github.io/modules/ict/id/grade-11/deepening-05/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">Modul TIK Santri</a><a href="../">Kelas 11</a><a class="language" lang="en" href="../../../en/grade-11/deepening-05/">English</a></nav></header><main><div class="head"><div class="kicker">Buku Materi · Kelas 11 · Pendalaman 5</div><h1>Pemodelan dan Simulasi</h1><div class="badges"><span>◆ Pendalaman (pilihan guru / belajar mandiri)</span><span>Pilar: Berpikir Komputasional</span></div><div class="scroll"><table class="alok"><tr><td><b>Teori (40')</b></td><td>Di kelas: 5' pembuka · 25' materi · 10' kuis kilat. Mandiri: ± 60' membaca contoh + latihan mandiri</td></tr><tr><td><b>Praktikum (40')</b></td><td>Di kelas: lembar praktikum (Bank Soal). Mandiri: kerjakan Level 1–2 lembar praktikum bila diberikan guru</td></tr><tr><td><b>Prasyarat</b></td><td>Buku ini Kelas 10: Pendalaman Statistika dan Struktur Data (queue).</td></tr></table></div></div><h2>Target Bab</h2>
+<p>Setelah bab ini, kamu bisa:</p>
+<ol>
+<li>Menjelaskan model sebagai penyederhanaan kenyataan.</li>
+<li>Menentukan variabel, aturan, dan asumsi model.</li>
+<li>Membuat simulasi antrean dengan Python.</li>
+<li>Menguji skenario "bagaimana jika".</li>
+<li>Memvalidasi model dengan data nyata.</li>
+</ol>
+<div class="box"><div class="t">Di dunia kerja</div>Simulasi dipakai untuk merancang bandara, rumah sakit, lalu lintas, pabrik, hingga keuangan. Dengan simulasi, keputusan diuji di komputer sebelum menghabiskan biaya di dunia nyata.</div><h2>1. Apa Itu Model?</h2>
+<p>Model adalah <b>penyederhanaan</b> kenyataan untuk menjawab satu pertanyaan. Peta adalah model kota. Rumus antrean adalah model tempat wudhu. Model selalu memiliki <b>asumsi</b>, misalnya semua santri wudhu tepat 2 menit.</p>
+<div class="scroll"><table>
+<tr>
+<th style="width:22%">Unsur</th>
+<th>Contoh antrean wudhu</th>
+</tr>
+<tr>
+<td>Pertanyaan</td>
+<td>Berapa kran agar semua selesai sebelum iqamah?</td>
+</tr>
+<tr>
+<td>Variabel</td>
+<td>Jumlah santri, jumlah kran, lama wudhu, jarak kedatangan</td>
+</tr>
+<tr>
+<td>Aturan</td>
+<td>Santri memakai kran yang paling cepat kosong</td>
+</tr>
+<tr>
+<td>Asumsi</td>
+<td>Lama wudhu sama, tidak ada yang menyerobot</td>
+</tr>
+</table></div>
+<h2>2. Simulasi Sederhana</h2>
+<pre class="code">import math
+def semua_datang_bersama(n, k, durasi):
+    selesai = math.ceil(n / k) * durasi
+    tunggu = sum((i // k) * durasi for i in range(n)) / n
+    return selesai, tunggu
+
+def datang_bertahap(n, k, durasi, jeda):
+    kosong = [0.0] * k          # kapan setiap kran kosong
+    tunggu = []
+    for i in range(n):
+        tiba = i * jeda
+        j = kosong.index(min(kosong))
+        mulai = max(tiba, kosong[j])
+        tunggu.append(mulai - tiba)
+        kosong[j] = mulai + durasi
+    return max(kosong), sum(tunggu) / n
+
+print(semua_datang_bersama(40, 6, 2))     # (14, ...)</pre>
+<h2>3. Skenario "Bagaimana Jika"</h2>
+<ul>
+<li>Bagaimana jika kran ditambah 2?</li>
+<li>Bagaimana jika santri datang bertahap, bukan bersamaan?</li>
+<li>Bagaimana jika lama wudhu acak antara 1,5–3 menit? (pakai <code>random</code> dengan <code>random.seed()</code> agar bisa diulang)</li>
+</ul>
+<h2>4. Validasi</h2>
+<p>Bandingkan hasil model dengan pengamatan nyata: catat waktu antrean sebenarnya. Bila jauh berbeda, perbaiki asumsi. Model yang belum divalidasi jangan dijadikan satu-satunya dasar keputusan.</p>
+<h2>Cara Manual vs Cara dengan AI</h2>
+<div class="two"><div><div class="box"><div class="t">Cara manual (wajib dikuasai)</div>Tentukan sendiri variabel dan asumsi model dari pengamatan langsung di lokasi.</div></div><div><div class="box"><div class="t">Cara dengan AI</div>Contoh prompt:<br><i>"Saya memodelkan antrean wudhu dengan asumsi [asumsi]. Asumsi mana yang paling mungkin tidak sesuai kenyataan dan bagaimana mengujinya?"</i></div></div></div><p><b>Cek sebelum memakai jawaban AI:</b></p>
+<ol>
+<li>Uji kode simulasi dengan kasus kecil yang bisa dihitung manual.</li>
+<li>Validasi dengan data pengamatan.</li>
+<li>Sebutkan asumsi dalam laporan.</li>
+</ol>
+<h2>Adab: Merenungkan Ciptaan dan Tidak Menganggapnya Sia-Sia</h2>
+<div class="box adab"><div class="t">Merenungkan Ciptaan dan Tidak Menganggapnya Sia-Sia</div><div class="arab">وَيَتَفَكَّرُونَ فِي خَلْقِ السَّمَاوَاتِ وَالْأَرْضِ رَبَّنَا مَا خَلَقْتَ هَٰذَا بَاطِلًا سُبْحَانَكَ فَقِنَا عَذَابَ النَّارِ</div><p class="small" style="text-align:center"><i>"…dan mereka memikirkan tentang penciptaan langit dan bumi (seraya berkata), "Ya Tuhan kami, tidaklah Engkau menciptakan semua ini sia-sia. Mahasuci Engkau, lindungilah kami dari azab neraka.""</i> (QS. Ali 'Imran: 191)</p><p>Memodelkan alam dan kehidupan adalah bagian dari tafakkur. Semakin kita mencoba memodelkan sesuatu, semakin terasa betapa rumit dan teraturnya ciptaan Allah, dan betapa sederhananya model buatan manusia.</p>
+</div><h2>Ringkasan</h2>
+<ul>
+<li>Model = penyederhanaan untuk satu pertanyaan, dengan asumsi.</li>
+<li>Unsur: pertanyaan, variabel, aturan, asumsi.</li>
+<li>Simulasi antrean: kran paling cepat kosong.</li>
+<li>Skenario bagaimana jika; random dengan seed.</li>
+<li>Validasi dengan data nyata.</li>
+</ul>
+<h2>Latihan Mandiri</h2>
+<ol>
+<li>40 santri datang bersamaan, 5 kran, 2 menit. Kapan semua selesai?</li>
+<li>Apa itu asumsi model?</li>
+<li>Kenapa memakai random.seed?</li>
+<li>Langkah setelah membuat model?</li>
+</ol>
+<div class="lmk"><b>Kunci latihan mandiri</b> (cocokkan setelah mengerjakan): <b>1.</b> 16 menit · <b>2.</b> Anggapan penyederhanaan, misal lama wudhu selalu sama. · <b>3.</b> Agar hasil acak bisa diulang persis. · <b>4.</b> Validasi dengan data nyata.</div><div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/id/grade-11/deepening-05.md">Edit halaman ini</a><a class="button" href="../../../pdf/ict-module-id-grade-11.pdf" download>Unduh PDF Kelas 11</a></div><div class="pager"><a class="button outline" href="../deepening-04/">← Sebelumnya</a></div></main><footer>Edisi 1 · 2026 · Disusun oleh <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

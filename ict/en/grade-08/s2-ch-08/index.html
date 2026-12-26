@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project: A Zakat Calculator in Python - ICT Module Grade 8 Junior High</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="ICT Module Grade 8, Chapter 8. Understand the basic rules of zakat al-fitr and zakat on wealth (gold/savings). Design a program from fiqh rules to an…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/en/grade-08/s2-ch-08/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-08/s2-ch-08/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-08/s2-ch-08/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Project: A Zakat Calculator in Python - ICT Module Grade 8 Junior High">
+<meta property="og:description" content="ICT Module Grade 8, Chapter 8. Understand the basic rules of zakat al-fitr and zakat on wealth (gold/savings). Design a program from fiqh rules to an…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/en/grade-08/s2-ch-08/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/en/grade-08/s2-ch-08/", "url": "https://creatorbe.github.io/modules/ict/en/grade-08/s2-ch-08/", "name": "Project: A Zakat Calculator in Python - ICT Module Grade 8 Junior High", "description": "ICT Module Grade 8, Chapter 8. Understand the basic rules of zakat al-fitr and zakat on wealth (gold/savings). Design a program from fiqh rules to an…", "inLanguage": "en", "image": "https://creatorbe.github.io/modules/ict/assets/cover-en.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/en/", "name": "ICT Module for Santri"}, "educationalLevel": "Grade 8, Junior High", "teaches": "Project: A Zakat Calculator in Python"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ICT Module for Santri", "item": "https://creatorbe.github.io/modules/ict/en/"}, {"@type": "ListItem", "position": 2, "name": "Grade 8", "item": "https://creatorbe.github.io/modules/ict/en/grade-08/"}, {"@type": "ListItem", "position": 3, "name": "Project: A Zakat Calculator in Python - ICT Module Grade 8 Junior High", "item": "https://creatorbe.github.io/modules/ict/en/grade-08/s2-ch-08/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">ICT Module for Santri</a><a href="../">Grade 8</a><a class="language" lang="id" href="../../../id/grade-08/s2-ch-08/">Bahasa Indonesia</a></nav></header><main><div class="head"><div class="kicker">Learning Book · Grade 8 · Semester 2 · Chapter 8</div><h1>Project: A Zakat Calculator in Python</h1><div class="badges"><span>★ Core</span><span>Strand: Cross-Disciplinary Project</span></div><div class="scroll"><table class="alok"><tr><td><b>Theory (40')</b></td><td>5' opening · 20' brief fiqh of zakat (with an ustadz if possible) · 15' program design</td></tr><tr><td><b>Practicum (40')</b></td><td>40' building and testing the program (2 lessons allowed)</td></tr></table></div></div><h2>Chapter Goals</h2>
+<p>After this chapter, you can:</p>
+<ol>
+<li>Understand the basic rules of zakat al-fitr and zakat on wealth (gold/savings).</li>
+<li>Design a program from fiqh rules to an algorithm.</li>
+<li>Combine input, decisions, loops, and calculation.</li>
+<li>Test the program with several cases.</li>
+<li>Present how the program works.</li>
+</ol>
+<div class="box"><div class="t">In the workplace</div>Zakat institutions use apps to calculate and record zakat. Programmers who understand the fiqh of transactions are much needed to build Islamic finance applications.</div><h2>1. Basic Rules</h2>
+<div class="box warn"><div class="t">Note</div>This summary is for programming practice. The details of zakat fiqh are studied with an ustadz, and official figures (rice price, gold price, nisab) follow the local zakat institution's rulings.</div><div class="scroll"><table>
+<tr>
+<th style="width:14%"></th>
+<th style="width:43%">Zakat al-fitr</th>
+<th>Zakat on wealth (gold/savings)</th>
+</tr>
+<tr>
+<td>Obligatory on</td>
+<td>Every Muslim with surplus food on the night and day of Eid, including dependants</td>
+<td>A Muslim whose wealth reaches the nisab and has been owned for 1 year (haul)</td>
+</tr>
+<tr>
+<td>Amount</td>
+<td>1 sa' of staple food. In Indonesia usually set at 2.5 kg of rice per person (or its money value as locally set)</td>
+<td>2.5% of the wealth</td>
+</tr>
+<tr>
+<td>Nisab</td>
+<td>–</td>
+<td>Equivalent to 85 grams of gold</td>
+</tr>
+<tr>
+<td>Time</td>
+<td>Ramadan, at the latest before the Eid prayer</td>
+<td>Each time the haul is reached</td>
+</tr>
+</table></div>
+<h2>2. From Fiqh to Algorithm</h2>
+<div class="two"><div><pre class="code">INPUT people, rice_price
+fitr ← people × 2.5 × rice_price
+DISPLAY fitr
+
+INPUT gold_price, wealth, haul_passed
+nisab ← 85 × gold_price
+IF wealth &gt;= nisab AND haul_passed THEN
+   zakat ← wealth × 2.5 / 100
+ELSE
+   zakat ← 0</pre>
+</div><div><ul>
+<li>A menu: 1 = zakat al-fitr, 2 = zakat on wealth, 0 = exit (use while).</li>
+<li>Display numbers in rupiah format: <code>f"Rp{x:,.0f}"</code></li>
+<li>Test cases: wealth below the nisab, exactly the nisab, above the nisab, haul not yet passed.</li>
+</ul>
+</div></div><h2>3. Sample Output Format</h2>
+<pre class="code">=== ZAKAT CALCULATOR ===
+1. Zakat al-fitr   2. Zakat on wealth   0. Exit
+Choose: 2
+Gold price per gram: 1500000
+Total wealth (Rp): 150000000
+Owned for 1 year? (y/n): y
+Nisab: Rp127,500,000
+Zakat due: Rp3,750,000</pre>
+<h2>Manual Way vs AI Way</h2>
+<div class="two"><div><div class="box"><div class="t">Manual way (must be mastered)</div>Design the algorithm and write the program yourself. This is an assessed project.</div></div><div><div class="box"><div class="t">AI way</div>Example prompt:<br><i>"My Python zakat calculator has an error in the while menu. Here is the snippet: [code]. Show the wrong line and why, without rewriting the whole program."</i></div></div></div><p><b>Check before using an AI answer:</b></p>
+<ol>
+<li><b>Fiqh rules are not taken from AI.</b> Refer to fiqh books and the ustadz.</li>
+<li>Test the fix with nisab boundary cases.</li>
+<li>Note in your report if you used AI help and what for.</li>
+</ol>
+<h2>Adab: Zakat Purifies Wealth</h2>
+<div class="box adab"><div class="t">Zakat Purifies Wealth</div><div class="arab">خُذْ مِنْ أَمْوَالِهِمْ صَدَقَةً تُطَهِّرُهُمْ وَتُزَكِّيهِم بِهَا</div><p class="small" style="text-align:center"><i>"Take from their wealth a charity by which you purify them and cause them increase."</i> (Qur'an, At-Tawbah: 103)</p><div class="arab">بُنِيَ الْإِسْلَامُ عَلَى خَمْسٍ: شَهَادَةِ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَأَنَّ مُحَمَّدًا رَسُولُ اللَّهِ، وَإِقَامِ الصَّلَاةِ، وَإِيتَاءِ الزَّكَاةِ، وَالْحَجِّ، وَصَوْمِ رَمَضَانَ</div><p class="small" style="text-align:center"><i>"Islam is built on five: testifying that there is no god but Allah and that Muhammad is the Messenger of Allah, establishing prayer, giving zakat, Hajj, and fasting Ramadan."</i> (Narrated by Al-Bukhari no. 8 and Muslim no. 16)</p><p>Zakat is a pillar of Islam. A program that calculates zakat must be correct and careful, because it concerns the rights of those entitled to receive it.</p>
+</div><h2>Summary</h2>
+<ul>
+<li>Zakat al-fitr: per person, usually 2.5 kg of rice in Indonesia (follow local rulings).</li>
+<li>Zakat on wealth: 2.5% when the nisab (85 g gold) and haul are reached.</li>
+<li>Program: while menu, nisab and haul decisions, calculation, rupiah format.</li>
+<li>Test boundary cases. Fiqh rules are referred to the ustadz and fiqh books.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/en/grade-08/s2-ch-08.md">Edit this page</a><a class="button" href="../../../pdf/ict-module-en-grade-08.pdf" download>Download PDF Grade 8</a></div><div class="pager"><a class="button outline" href="../s2-ch-07/">← Previous</a><a class="button outline next" href="../s2-ch-09/">Next →</a></div></main><footer>Edition 1 · 2026 · Compiled by <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

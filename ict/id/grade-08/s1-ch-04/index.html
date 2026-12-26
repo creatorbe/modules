@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LibreOffice Calc I: Rumus, SUM, dan AVERAGE - Modul TIK Kelas 8 SMP</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="Modul TIK Kelas 8, Bab 4. Menyebut bagian layar Calc dan membaca alamat sel. Menulis rumus hitungan yang diawali tanda =. Memakai SUM, AVERAGE, MIN, MAX…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/id/grade-08/s1-ch-04/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-08/s1-ch-04/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-08/s1-ch-04/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LibreOffice Calc I: Rumus, SUM, dan AVERAGE - Modul TIK Kelas 8 SMP">
+<meta property="og:description" content="Modul TIK Kelas 8, Bab 4. Menyebut bagian layar Calc dan membaca alamat sel. Menulis rumus hitungan yang diawali tanda =. Memakai SUM, AVERAGE, MIN, MAX…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/id/grade-08/s1-ch-04/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-id.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/id/grade-08/s1-ch-04/", "url": "https://creatorbe.github.io/modules/ict/id/grade-08/s1-ch-04/", "name": "LibreOffice Calc I: Rumus, SUM, dan AVERAGE - Modul TIK Kelas 8 SMP", "description": "Modul TIK Kelas 8, Bab 4. Menyebut bagian layar Calc dan membaca alamat sel. Menulis rumus hitungan yang diawali tanda =. Memakai SUM, AVERAGE, MIN, MAX…", "inLanguage": "id", "image": "https://creatorbe.github.io/modules/ict/assets/cover-id.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/id/", "name": "Modul TIK Santri"}, "educationalLevel": "Kelas 8, SMP", "teaches": "LibreOffice Calc I: Rumus, SUM, dan AVERAGE"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Modul TIK Santri", "item": "https://creatorbe.github.io/modules/ict/id/"}, {"@type": "ListItem", "position": 2, "name": "Kelas 8", "item": "https://creatorbe.github.io/modules/ict/id/grade-08/"}, {"@type": "ListItem", "position": 3, "name": "LibreOffice Calc I: Rumus, SUM, dan AVERAGE - Modul TIK Kelas 8 SMP", "item": "https://creatorbe.github.io/modules/ict/id/grade-08/s1-ch-04/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">Modul TIK Santri</a><a href="../">Kelas 8</a><a class="language" lang="en" href="../../../en/grade-08/s1-ch-04/">English</a></nav></header><main><div class="head"><div class="kicker">Buku Materi · Kelas 8 · Semester 1 · Bab 4</div><h1>LibreOffice Calc I: Rumus, SUM, dan AVERAGE</h1><div class="badges"><span>★ Inti</span><span>⇄ Boleh digabung dengan Bab 5</span><span>Pilar: Aplikasi Perkantoran</span></div><div class="scroll"><table class="alok"><tr><td><b>Teori (40')</b></td><td>5' pembuka · 25' materi · 10' kuis kilat</td></tr><tr><td><b>Praktikum (40')</b></td><td>5' mengetik · 30' lembar praktikum · 5' simpan &amp; cek lisan</td></tr></table></div></div><h2>Target Bab</h2>
+<p>Setelah bab ini, kamu bisa:</p>
+<ol>
+<li>Menyebut bagian layar Calc dan membaca alamat sel.</li>
+<li>Menulis rumus hitungan yang diawali tanda =.</li>
+<li>Memakai SUM, AVERAGE, MIN, MAX, dan COUNT.</li>
+<li>Menyalin rumus dengan autofill dan mengunci sel dengan $.</li>
+<li>Memeriksa rumus buatan AI sebelum dipakai.</li>
+</ol>
+<div class="box"><div class="t">Di dunia kerja</div>Admin keuangan, kasir, staf gudang, bendahara panitia, dan pemilik usaha kecil memakai rumus-rumus ini setiap hari. Ini salah satu keterampilan komputer yang paling sering dicari di lowongan kerja kantor.</div><h2>1. Mengenal Layar Calc</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:22%">Bagian</th>
+<th>Fungsi</th>
+</tr>
+<tr>
+<td><b>Name Box</b></td>
+<td>Menunjukkan alamat sel terpilih. Bisa diketik untuk melompat, misal E100</td>
+</tr>
+<tr>
+<td><b>Formula Bar</b></td>
+<td>Menampilkan isi asli sel. Sel tampil Rp60.000 tetapi isinya <code>=C2*D2</code></td>
+</tr>
+<tr>
+<td><b>Sel</b></td>
+<td>Pertemuan kolom (huruf) dan baris (angka): <code>E2</code></td>
+</tr>
+<tr>
+<td><b>Range</b></td>
+<td><code>C2:C6</code> artinya C2 sampai C6</td>
+</tr>
+<tr>
+<td><b>Sheet</b></td>
+<td>Lembar kerja. Tab-nya di bawah</td>
+</tr>
+</table></div>
+<div class="shot">[Screenshot: jendela LibreOffice Calc dengan Name Box, Formula Bar, dan tab Sheet ditandai]</div><h2>2. Rumus Dasar</h2>
+<div class="two"><div><div class="scroll"><table>
+<tr>
+<th>Operasi</th>
+<th>Tanda</th>
+<th>Contoh</th>
+</tr>
+<tr>
+<td>Tambah</td>
+<td>+</td>
+<td><code>=A1+B1</code></td>
+</tr>
+<tr>
+<td>Kurang</td>
+<td>-</td>
+<td><code>=A1-B1</code></td>
+</tr>
+<tr>
+<td>Kali</td>
+<td>*</td>
+<td><code>=C2*D2</code></td>
+</tr>
+<tr>
+<td>Bagi</td>
+<td>/</td>
+<td><code>=E7/5</code></td>
+</tr>
+<tr>
+<td>Pangkat</td>
+<td>^</td>
+<td><code>=2^3</code> → 8</td>
+</tr>
+</table></div>
+</div><div><p><b>Setiap rumus diawali</b> <code>=</code>.</p>
+<p>Urutan hitung: kurung → pangkat → kali/bagi → tambah/kurang.</p>
+<p><code>=2+3*4</code> → 14 · <code>=(2+3)*4</code> → 20</p>
+<div class="box warn"><div class="t">Pakai alamat sel</div><code>=C2*D2</code> ✔ bukan <code>=12000*5</code> ✘. Rumus dengan alamat sel ikut menghitung ulang bila datanya berubah.</div></div></div><h2>3. Fungsi</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:22%">Fungsi</th>
+<th style="width:35%">Kegunaan</th>
+<th>Contoh</th>
+</tr>
+<tr>
+<td><code>SUM</code></td>
+<td>Menjumlahkan</td>
+<td><code>=SUM(E2:E6)</code></td>
+</tr>
+<tr>
+<td><code>AVERAGE</code></td>
+<td>Rata-rata</td>
+<td><code>=AVERAGE(C2:C6)</code></td>
+</tr>
+<tr>
+<td><code>MAX</code> / <code>MIN</code></td>
+<td>Terbesar / terkecil</td>
+<td><code>=MAX(D2:D6)</code></td>
+</tr>
+<tr>
+<td><code>COUNT</code></td>
+<td>Menghitung sel berisi angka</td>
+<td><code>=COUNT(C2:C6)</code></td>
+</tr>
+</table></div>
+<p>Pemisah antar-nilai: titik koma <code>;</code>, misal <code>=SUM(A1;C1;E1)</code>. Tombol <b>Σ</b> di Formula Bar = AutoSum.</p>
+<h2>4. Menyalin Rumus dan Tanda $</h2>
+<p>Seret kotak kecil di pojok kanan bawah sel (autofill): <code>=C2*D2</code> menjadi <code>=C3*D3</code> (alamat relatif). Untuk sel yang harus tetap, kunci dengan <code>$</code>: <code>=E2*$B$1</code>. Tekan <b>Shift+F4</b> saat mengetik untuk menambah $.</p>
+<h2>5. Format Angka dan Pesan Error</h2>
+<div class="two"><div><ul>
+<li><b>Ctrl+1</b> → Numbers → Currency → <i>Rp Indonesian</i></li>
+<li>Persen: Category Percent atau tombol %</li>
+<li>Ketik angka murni (12000), bukan "Rp12.000"</li>
+</ul>
+</div><div><div class="scroll"><table>
+<tr>
+<th>Error</th>
+<th>Arti</th>
+</tr>
+<tr>
+<td><code>###</code></td>
+<td>Kolom terlalu sempit</td>
+</tr>
+<tr>
+<td><code>#NAME?</code></td>
+<td>Nama fungsi salah</td>
+</tr>
+<tr>
+<td><code>#DIV/0!</code></td>
+<td>Dibagi nol/sel kosong</td>
+</tr>
+<tr>
+<td><code>#VALUE!</code></td>
+<td>Menghitung teks</td>
+</tr>
+<tr>
+<td><code>Err:508</code></td>
+<td>Kurung tidak berpasangan</td>
+</tr>
+</table></div>
+</div></div><h2>Cara Manual vs Cara dengan AI</h2>
+<div class="two"><div><div class="box"><div class="t">Cara manual (wajib dikuasai)</div>Tentukan dulu apa yang dihitung, tulis rumus sendiri, lalu uji dengan angka mudah. Di ujian praktik, AI tidak boleh dipakai.</div></div><div><div class="box"><div class="t">Cara dengan AI</div>Contoh prompt:<br><i>"Saya memakai LibreOffice Calc. Harga ada di C8:C12, jumlah di D8:D12. Buatkan rumus total per baris di E8 dan total semua di E13. Jelaskan singkat."</i></div></div></div><p><b>Cek sebelum memakai jawaban AI:</b></p>
+<ol>
+<li>Rumus untuk LibreOffice, bukan Excel/Google Sheets.</li>
+<li>Pemisah: ganti koma menjadi titik koma bila error.</li>
+<li>Alamat sel sesuai lembarmu.</li>
+<li>Uji dengan angka mudah dan cocokkan dengan hitungan manual.</li>
+</ol>
+<h2>Adab: Amanah dalam Angka</h2>
+<div class="box adab"><div class="t">Amanah dalam Angka</div><div class="arab">يَا أَيُّهَا الَّذِينَ آمَنُوا إِذَا تَدَايَنتُم بِدَيْنٍ إِلَىٰ أَجَلٍ مُّسَمًّى فَاكْتُبُوهُ</div><p class="small" style="text-align:center"><i>"Wahai orang-orang yang beriman, apabila kalian bermuamalah secara tidak tunai untuk waktu yang ditentukan, maka tuliskanlah."</i> (QS. Al-Baqarah: 282)</p><p>Islam memerintahkan pencatatan dalam muamalah. Spreadsheet adalah alat pencatatan modern, dan angka di dalamnya adalah amanah: catat apa adanya, jangan diubah untuk menutupi kesalahan.</p>
+</div><h2>Ringkasan</h2>
+<ul>
+<li>Rumus diawali = dan memakai alamat sel.</li>
+<li>SUM, AVERAGE, MAX, MIN, COUNT.</li>
+<li>Autofill menyalin rumus. $ mengunci sel (Shift+F4).</li>
+<li>Ketik angka murni, biarkan format menambahkan Rp dan %.</li>
+<li>Rumus dari AI wajib dicek.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/id/grade-08/s1-ch-04.md">Edit halaman ini</a><a class="button" href="../../../pdf/ict-module-id-grade-08.pdf" download>Unduh PDF Kelas 8</a></div><div class="pager"><a class="button outline" href="../s1-ch-03/">← Sebelumnya</a><a class="button outline next" href="../s1-ch-05/">Berikutnya →</a></div></main><footer>Edisi 1 · 2026 · Disusun oleh <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

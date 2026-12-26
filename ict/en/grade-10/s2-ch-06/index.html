@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI as a Coding Assistant and Its Limits - ICT Module Grade 10 Senior High</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="ICT Module Grade 10, Chapter 6. Apply a responsible coding workflow with AI. Break big tasks into small requests. Review and test AI-made code. Recognise…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/en/grade-10/s2-ch-06/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-10/s2-ch-06/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-10/s2-ch-06/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI as a Coding Assistant and Its Limits - ICT Module Grade 10 Senior High">
+<meta property="og:description" content="ICT Module Grade 10, Chapter 6. Apply a responsible coding workflow with AI. Break big tasks into small requests. Review and test AI-made code. Recognise…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/en/grade-10/s2-ch-06/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/en/grade-10/s2-ch-06/", "url": "https://creatorbe.github.io/modules/ict/en/grade-10/s2-ch-06/", "name": "AI as a Coding Assistant and Its Limits - ICT Module Grade 10 Senior High", "description": "ICT Module Grade 10, Chapter 6. Apply a responsible coding workflow with AI. Break big tasks into small requests. Review and test AI-made code. Recognise…", "inLanguage": "en", "image": "https://creatorbe.github.io/modules/ict/assets/cover-en.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/en/", "name": "ICT Module for Santri"}, "educationalLevel": "Grade 10, Senior High", "teaches": "AI as a Coding Assistant and Its Limits"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ICT Module for Santri", "item": "https://creatorbe.github.io/modules/ict/en/"}, {"@type": "ListItem", "position": 2, "name": "Grade 10", "item": "https://creatorbe.github.io/modules/ict/en/grade-10/"}, {"@type": "ListItem", "position": 3, "name": "AI as a Coding Assistant and Its Limits - ICT Module Grade 10 Senior High", "item": "https://creatorbe.github.io/modules/ict/en/grade-10/s2-ch-06/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">ICT Module for Santri</a><a href="../">Grade 10</a><a class="language" lang="id" href="../../../id/grade-10/s2-ch-06/">Bahasa Indonesia</a></nav></header><main><div class="head"><div class="kicker">Learning Book · Grade 10 · Semester 2 · Chapter 6</div><h1>AI as a Coding Assistant and Its Limits</h1><div class="badges"><span>★ Core</span><span>Strand: Artificial Intelligence</span></div><div class="scroll"><table class="alok"><tr><td><b>Theory (40')</b></td><td>5' opening · 25' lesson · 10' quick quiz</td></tr><tr><td><b>Practicum (40')</b></td><td>5' typing · 30' practicum sheet · 5' save &amp; oral check</td></tr></table></div></div><h2>Chapter Goals</h2>
+<p>After this chapter, you can:</p>
+<ol>
+<li>Apply a responsible coding workflow with AI.</li>
+<li>Break big tasks into small requests.</li>
+<li>Review and test AI-made code.</li>
+<li>Recognise the risks: wrong, outdated, insecure code, and licence issues.</li>
+<li>Explain every line of code you use.</li>
+</ol>
+<div class="box"><div class="t">In the workplace</div>Many professional programmers now use AI assistants. Companies still demand full understanding: shipped code is the programmer's responsibility, not the AI's.</div><h2>1. A Responsible Workflow</h2>
+<div class="flow"><div class="fbox">Understand the problem and design it yourself</div><div class="farrow">→</div><div class="fbox">Ask for a small part</div><div class="farrow">→</div><div class="fbox">Read and understand</div><div class="farrow">→</div><div class="fbox">Test (normal, boundary, odd)</div><div class="farrow">→</div><div class="fbox">Fix and document</div></div><h2>2. A Good Coding Prompt</h2>
+<pre class="code">Language: Python 3, no extra libraries.
+Context : I have a list of dicts holding names and recitals.
+Task    : Write ONE function named summary(data) that returns
+          a dict {"total":…, "average":…, "top": name}.
+Rules   : Handle an empty list (return None). Add a docstring.
+          Explain how it works in 3 sentences.</pre>
+<h2>3. Risks of AI-Made Code</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:16%">Risk</th>
+<th style="width:40%">Example</th>
+<th>How to handle it</th>
+</tr>
+<tr>
+<td>Wrong logic</td>
+<td>An average divided by the wrong number</td>
+<td>Test with data whose result is known</td>
+</tr>
+<tr>
+<td>Outdated</td>
+<td>Uses a function from an old library version</td>
+<td>Check the official documentation</td>
+</tr>
+<tr>
+<td>Insecure</td>
+<td>Stores passwords as plain text, SQL queries assembled from input</td>
+<td>Security review, use parameterised queries</td>
+</tr>
+<tr>
+<td>Hallucination</td>
+<td>Calls a library/function that does not exist</td>
+<td>Run it and read the error</td>
+</tr>
+<tr>
+<td>Licence</td>
+<td>Copies long code resembling a licensed project</td>
+<td>Understand, rewrite, cite the source if needed</td>
+</tr>
+</table></div>
+<h2>4. Code Review Checklist</h2>
+<ul>
+<li>Can I explain every line?</li>
+<li>Are the variable names clear?</li>
+<li>Has it been tested with boundary cases?</li>
+<li>Is there sensitive data (passwords, API keys) in the code?</li>
+<li>Does it follow the assignment rules (AI allowed or not)?</li>
+</ul>
+<p class="small">In the lab, a coding assistant can run on Ollama with a small code model, so code is not sent to the internet.</p><h2>Manual Way vs AI Way</h2>
+<div class="two"><div><div class="box"><div class="t">Manual way (must be mastered)</div>Design the solution yourself (pseudocode) before asking AI, so you can judge its answer.</div></div><div><div class="box"><div class="t">AI way</div>Example prompt:<br><i>"Review this Python function: find bugs, unhandled boundary cases, and security issues. Do not rewrite it, just list the findings: [code]."</i></div></div></div><p><b>Check before using an AI answer:</b></p>
+<ol>
+<li>Prove each AI finding by testing.</li>
+<li>Fix it yourself.</li>
+<li>Record AI help in a comment or report if the teacher asks.</li>
+</ol>
+<h2>Adab: Every Soul Is Responsible</h2>
+<div class="box adab"><div class="t">Every Soul Is Responsible</div><div class="arab">كُلُّ نَفْسٍ بِمَا كَسَبَتْ رَهِينَةٌ</div><p class="small" style="text-align:center"><i>"Every soul, for what it has earned, will be retained."</i> (Qur'an, Al-Muddaththir: 38)</p><p>The code you submit or use is your responsibility, even if AI helped. So understand it, test it, and make sure it is correct and harms no one.</p>
+</div><h2>Summary</h2>
+<ul>
+<li>Design yourself, ask for small parts, understand, test, document.</li>
+<li>Coding prompt: language, context, task, rules, ask for an explanation.</li>
+<li>Risks: wrong logic, outdated, insecure, hallucination, licence.</li>
+<li>Review: can explain every line, tested, no sensitive data.</li>
+<li>You are responsible for the code.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/en/grade-10/s2-ch-06.md">Edit this page</a><a class="button" href="../../../pdf/ict-module-en-grade-10.pdf" download>Download PDF Grade 10</a></div><div class="pager"><a class="button outline" href="../s2-ch-05/">← Previous</a><a class="button outline next" href="../s2-ch-07/">Next →</a></div></main><footer>Edition 1 · 2026 · Compiled by <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

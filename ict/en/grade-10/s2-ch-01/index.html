@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Databases and Basic SQL - ICT Module Grade 10 Senior High</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="ICT Module Grade 10, Chapter 1. Explain relational database concepts: tables, rows, columns, keys. Tell spreadsheets from databases. Create tables with…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/en/grade-10/s2-ch-01/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-10/s2-ch-01/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-10/s2-ch-01/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Databases and Basic SQL - ICT Module Grade 10 Senior High">
+<meta property="og:description" content="ICT Module Grade 10, Chapter 1. Explain relational database concepts: tables, rows, columns, keys. Tell spreadsheets from databases. Create tables with…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/en/grade-10/s2-ch-01/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/en/grade-10/s2-ch-01/", "url": "https://creatorbe.github.io/modules/ict/en/grade-10/s2-ch-01/", "name": "Databases and Basic SQL - ICT Module Grade 10 Senior High", "description": "ICT Module Grade 10, Chapter 1. Explain relational database concepts: tables, rows, columns, keys. Tell spreadsheets from databases. Create tables with…", "inLanguage": "en", "image": "https://creatorbe.github.io/modules/ict/assets/cover-en.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/en/", "name": "ICT Module for Santri"}, "educationalLevel": "Grade 10, Senior High", "teaches": "Databases and Basic SQL"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ICT Module for Santri", "item": "https://creatorbe.github.io/modules/ict/en/"}, {"@type": "ListItem", "position": 2, "name": "Grade 10", "item": "https://creatorbe.github.io/modules/ict/en/grade-10/"}, {"@type": "ListItem", "position": 3, "name": "Databases and Basic SQL - ICT Module Grade 10 Senior High", "item": "https://creatorbe.github.io/modules/ict/en/grade-10/s2-ch-01/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">ICT Module for Santri</a><a href="../">Grade 10</a><a class="language" lang="id" href="../../../id/grade-10/s2-ch-01/">Bahasa Indonesia</a></nav></header><main><div class="head"><div class="kicker">Learning Book · Grade 10 · Semester 2 · Chapter 1</div><h1>Databases and Basic SQL</h1><div class="badges"><span>★ Core</span><span>⇄ May be combined with Chapter 2</span><span>Strand: Data Analysis</span></div><div class="scroll"><table class="alok"><tr><td><b>Theory (40')</b></td><td>5' opening · 25' lesson · 10' quick quiz</td></tr><tr><td><b>Practicum (40')</b></td><td>5' typing · 30' practicum sheet · 5' save &amp; oral check</td></tr></table></div></div><h2>Chapter Goals</h2>
+<p>After this chapter, you can:</p>
+<ol>
+<li>Explain relational database concepts: tables, rows, columns, keys.</li>
+<li>Tell spreadsheets from databases.</li>
+<li>Create tables with suitable data types.</li>
+<li>Insert, update, and delete data with SQL.</li>
+<li>Use DB Browser for SQLite.</li>
+</ol>
+<div class="box"><div class="t">In the workplace</div>Every application (banks, online shops, school systems) stores data in a database. SQL is one of the most requested languages in IT job vacancies.</div><h2>1. Basic Concepts</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:22%">Term</th>
+<th style="width:38%">Meaning</th>
+<th>Example</th>
+</tr>
+<tr>
+<td>Table</td>
+<td>A collection of similar data</td>
+<td>santri</td>
+</tr>
+<tr>
+<td>Row (record)</td>
+<td>One item of data</td>
+<td>one santri</td>
+</tr>
+<tr>
+<td>Column (field)</td>
+<td>One type of information</td>
+<td>name, class</td>
+</tr>
+<tr>
+<td>Primary key</td>
+<td>A unique column marking each row</td>
+<td>nis (student number)</td>
+</tr>
+<tr>
+<td>Foreign key</td>
+<td>A column referring to another table</td>
+<td>recital.nis → santri.nis</td>
+</tr>
+</table></div>
+<div class="two"><div><div class="box"><div class="t">Spreadsheet</div>Suits small data, calculated by hand, opened by one person.</div></div><div><div class="box"><div class="t">Database</div>For large data, used by many people/applications at once, strict data rules, linked between tables.</div></div></div><h2>2. DB Browser for SQLite</h2>
+<p>A free application for creating and managing SQLite databases (a single <code>.db</code> file). <b>New Database</b> → save the file → the <b>Execute SQL</b> tab to run commands, the <b>Browse Data</b> tab to see contents. Click <b>Write Changes</b> (Ctrl+S) to save.</p>
+<h2>3. Creating a Table</h2>
+<pre class="code">CREATE TABLE santri (
+  nis      TEXT PRIMARY KEY,
+  name     TEXT NOT NULL,
+  class    TEXT,
+  recitals INTEGER DEFAULT 0
+);</pre>
+<div class="scroll"><table>
+<tr>
+<th style="width:25%">SQLite type</th>
+<th>For</th>
+</tr>
+<tr>
+<td><code>INTEGER</code></td>
+<td>Whole numbers</td>
+</tr>
+<tr>
+<td><code>REAL</code></td>
+<td>Decimals</td>
+</tr>
+<tr>
+<td><code>TEXT</code></td>
+<td>Text</td>
+</tr>
+<tr>
+<td><code>NOT NULL</code></td>
+<td>Required</td>
+</tr>
+<tr>
+<td><code>DEFAULT</code></td>
+<td>Default value</td>
+</tr>
+</table></div>
+<h2>4. Managing Data</h2>
+<pre class="code">INSERT INTO santri (nis, name, class, recitals)
+VALUES ('S001', 'Ahmad', '10A', 12), ('S002', 'Umar', '10B', 7);
+
+UPDATE santri SET recitals = recitals + 3 WHERE nis = 'S002';
+
+DELETE FROM santri WHERE nis = 'S009';
+
+SELECT * FROM santri;</pre>
+<div class="box warn"><div class="t">Beware</div>UPDATE and DELETE <b>without WHERE</b> change/delete <b>every</b> row. Always write WHERE and check first with SELECT.</div><h2>Manual Way vs AI Way</h2>
+<div class="two"><div><div class="box"><div class="t">Manual way (must be mastered)</div>Design the table on paper (columns, types, keys), then write the SQL yourself.</div></div><div><div class="box"><div class="t">AI way</div>Example prompt:<br><i>"I get the error 'UNIQUE constraint failed: santri.nis' in SQLite. What does it mean and how do I fix it?"</i></div></div></div><p><b>Check before using an AI answer:</b></p>
+<ol>
+<li>Understand the cause (a duplicate student number), then fix the data.</li>
+<li>Do not run DELETE/UPDATE from AI without a correct WHERE.</li>
+<li>Use fictional data for practice.</li>
+</ol>
+<h2>Adab: Recorded in a Clear Register</h2>
+<div class="box adab"><div class="t">Recorded in a Clear Register</div><div class="arab">وَكُلَّ شَيْءٍ أَحْصَيْنَاهُ فِي إِمَامٍ مُّبِينٍ</div><p class="small" style="text-align:center"><i>"And We have enumerated everything in a clear register."</i> (Qur'an, Yasin: 12)</p><p>Allah records everything perfectly. Humans build databases to record their affairs. Make sure those records are correct, complete, and never used for injustice.</p>
+</div><h2>Summary</h2>
+<ul>
+<li>Tables, rows, columns, primary key, foreign key.</li>
+<li>CREATE TABLE with types INTEGER, REAL, TEXT, NOT NULL, DEFAULT.</li>
+<li>INSERT, UPDATE … WHERE, DELETE … WHERE, SELECT.</li>
+<li>UPDATE/DELETE without WHERE affect every row.</li>
+<li>DB Browser for SQLite: Execute SQL, Browse Data, Write Changes.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/en/grade-10/s2-ch-01.md">Edit this page</a><a class="button" href="../../../pdf/ict-module-en-grade-10.pdf" download>Download PDF Grade 10</a></div><div class="pager"><a class="button outline" href="../s1-ch-09/">← Previous</a><a class="button outline next" href="../s2-ch-02/">Next →</a></div></main><footer>Edition 1 · 2026 · Compiled by <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

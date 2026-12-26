@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python IV: List dan Fungsi - Modul TIK Kelas 9 SMP</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="Modul TIK Kelas 9, Bab 1. Menyimpan banyak data dalam list. Mengakses, menambah, mengubah, dan menghapus isi list. Mengolah list dengan perulangan dan…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/id/grade-09/s1-ch-01/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-09/s1-ch-01/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-09/s1-ch-01/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Python IV: List dan Fungsi - Modul TIK Kelas 9 SMP">
+<meta property="og:description" content="Modul TIK Kelas 9, Bab 1. Menyimpan banyak data dalam list. Mengakses, menambah, mengubah, dan menghapus isi list. Mengolah list dengan perulangan dan…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/id/grade-09/s1-ch-01/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-id.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/id/grade-09/s1-ch-01/", "url": "https://creatorbe.github.io/modules/ict/id/grade-09/s1-ch-01/", "name": "Python IV: List dan Fungsi - Modul TIK Kelas 9 SMP", "description": "Modul TIK Kelas 9, Bab 1. Menyimpan banyak data dalam list. Mengakses, menambah, mengubah, dan menghapus isi list. Mengolah list dengan perulangan dan…", "inLanguage": "id", "image": "https://creatorbe.github.io/modules/ict/assets/cover-id.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/id/", "name": "Modul TIK Santri"}, "educationalLevel": "Kelas 9, SMP", "teaches": "Python IV: List dan Fungsi"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Modul TIK Santri", "item": "https://creatorbe.github.io/modules/ict/id/"}, {"@type": "ListItem", "position": 2, "name": "Kelas 9", "item": "https://creatorbe.github.io/modules/ict/id/grade-09/"}, {"@type": "ListItem", "position": 3, "name": "Python IV: List dan Fungsi - Modul TIK Kelas 9 SMP", "item": "https://creatorbe.github.io/modules/ict/id/grade-09/s1-ch-01/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">Modul TIK Santri</a><a href="../">Kelas 9</a><a class="language" lang="en" href="../../../en/grade-09/s1-ch-01/">English</a></nav></header><main><div class="head"><div class="kicker">Buku Materi · Kelas 9 · Semester 1 · Bab 1</div><h1>Python IV: List dan Fungsi</h1><div class="badges"><span>★ Inti</span><span>⇄ Boleh digabung dengan Bab 2</span><span>Pilar: Algoritma dan Pemrograman</span></div><div class="scroll"><table class="alok"><tr><td><b>Teori (40')</b></td><td>5' pembuka · 25' materi · 10' kuis kilat</td></tr><tr><td><b>Praktikum (40')</b></td><td>5' mengetik · 30' lembar praktikum · 5' simpan &amp; cek lisan</td></tr></table></div></div><h2>Target Bab</h2>
+<p>Setelah bab ini, kamu bisa:</p>
+<ol>
+<li>Menyimpan banyak data dalam list.</li>
+<li>Mengakses, menambah, mengubah, dan menghapus isi list.</li>
+<li>Mengolah list dengan perulangan dan fungsi bawaan (len, sum, max, min, sorted).</li>
+<li>Membuat fungsi sendiri dengan def, parameter, dan return.</li>
+<li>Menulis kode yang rapi dan bisa dipakai ulang.</li>
+</ol>
+<div class="box"><div class="t">Di dunia kerja</div>Data di dunia nyata hampir selalu berupa kumpulan: daftar santri, daftar transaksi, daftar nilai. Fungsi membuat program besar bisa dipecah menjadi bagian kecil yang mudah diuji, cara kerja semua programmer profesional.</div><h2>1. List</h2>
+<div class="two"><div><pre class="code">santri = ["Ahmad", "Umar", "Zaid"]
+nilai = [80, 75, 92]
+print(santri[0])      # Ahmad (indeks mulai 0)
+print(santri[-1])     # Zaid (terakhir)
+print(len(santri))    # 3
+santri.append("Ali")  # tambah di akhir
+nilai[1] = 78         # ubah isi
+santri.remove("Umar") # hapus</pre>
+</div><div><div class="scroll"><table>
+<tr>
+<th>Fungsi/metode</th>
+<th>Kegunaan</th>
+</tr>
+<tr>
+<td><code>len(L)</code></td>
+<td>banyak isi</td>
+</tr>
+<tr>
+<td><code>sum(L)</code></td>
+<td>jumlah</td>
+</tr>
+<tr>
+<td><code>max(L)</code> <code>min(L)</code></td>
+<td>terbesar / terkecil</td>
+</tr>
+<tr>
+<td><code>sorted(L)</code></td>
+<td>list baru yang terurut</td>
+</tr>
+<tr>
+<td><code>L.append(x)</code></td>
+<td>tambah di akhir</td>
+</tr>
+<tr>
+<td><code>x in L</code></td>
+<td>cek ada atau tidak</td>
+</tr>
+</table></div>
+</div></div><h2>2. Perulangan pada List</h2>
+<pre class="code">nilai = [80, 75, 92, 68]
+for n in nilai:
+    print(n)
+lulus = [n for n in nilai if n &gt;= 75]      # list baru yang ≥ 75
+rata = sum(nilai) / len(nilai)</pre>
+<h2>3. Fungsi</h2>
+<div class="two"><div><pre class="code">def luas_persegi(sisi):
+    """Menghitung luas persegi."""
+    return sisi * sisi
+
+def sapa(nama, waktu="pagi"):
+    print(f"Selamat {waktu}, {nama}")
+
+print(luas_persegi(5))   # 25
+sapa("Ahmad")            # Selamat pagi, Ahmad
+sapa("Umar", "sore")</pre>
+</div><div><ul>
+<li><b>def</b> nama(parameter): membuat fungsi.</li>
+<li><b>return</b> mengembalikan hasil. Tanpa return, fungsi hanya "mengerjakan".</li>
+<li>Parameter boleh punya nilai bawaan (default).</li>
+<li>Tulis <i>docstring</i> (""" … """) untuk menjelaskan fungsi.</li>
+<li>Satu fungsi, satu tugas.</li>
+</ul>
+</div></div><h2>Cara Manual vs Cara dengan AI</h2>
+<div class="two"><div><div class="box"><div class="t">Cara manual (wajib dikuasai)</div>Tulis fungsi sendiri, beri nama yang jelas, dan uji dengan beberapa masukan.</div></div><div><div class="box"><div class="t">Cara dengan AI</div>Contoh prompt:<br><i>"Jelaskan beda print() dan return dalam fungsi Python dengan contoh sederhana untuk pelajar SMP."</i></div></div></div><p><b>Cek sebelum memakai jawaban AI:</b></p>
+<ol>
+<li>Coba contohnya di Thonny.</li>
+<li>Pastikan kamu bisa menjelaskan ulang dengan kata-katamu sendiri.</li>
+<li>Jangan menyalin fungsi AI untuk tugas tanpa memahaminya.</li>
+</ol>
+<h2>Adab: Mengikat Ilmu dengan Tulisan</h2>
+<div class="box adab"><div class="t">Mengikat Ilmu dengan Tulisan</div><div class="arab">قَيِّدُوا الْعِلْمَ بِالْكِتَابِ</div><p class="small" style="text-align:center"><i>"Ikatlah ilmu dengan tulisan."</i> (Diriwayatkan secara marfu' oleh Al-Hakim dan lainnya; dinilai shahih oleh Al-Albani dalam Silsilah Ash-Shahihah no. 2026)</p><p>Menulis catatan dan dokumentasi (docstring, komentar) pada kode adalah cara mengikat ilmu, agar mudah dipahami kembali oleh diri sendiri dan orang lain.</p>
+</div><h2>Ringkasan</h2>
+<ul>
+<li>List menyimpan banyak data, indeks mulai 0.</li>
+<li>append, remove, len, sum, max, min, sorted, in.</li>
+<li>for n in list untuk mengolah semua isi.</li>
+<li>def membuat fungsi, return mengembalikan hasil.</li>
+<li>Beri nama jelas dan docstring.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/id/grade-09/s1-ch-01.md">Edit halaman ini</a><a class="button" href="../../../pdf/ict-module-id-grade-09.pdf" download>Unduh PDF Kelas 9</a></div><div class="pager"><a class="button outline next" href="../s1-ch-02/">Berikutnya →</a></div></main><footer>Edisi 1 · 2026 · Disusun oleh <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

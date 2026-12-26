@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basis Data dan SQL Dasar - Modul TIK Kelas 10 SMA</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="Modul TIK Kelas 10, Bab 1. Menjelaskan konsep basis data relasional: tabel, baris, kolom, kunci. Membedakan spreadsheet dan basis data. Membuat tabel dengan…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/id/grade-10/s2-ch-01/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-10/s2-ch-01/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-10/s2-ch-01/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Basis Data dan SQL Dasar - Modul TIK Kelas 10 SMA">
+<meta property="og:description" content="Modul TIK Kelas 10, Bab 1. Menjelaskan konsep basis data relasional: tabel, baris, kolom, kunci. Membedakan spreadsheet dan basis data. Membuat tabel dengan…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/id/grade-10/s2-ch-01/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-id.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/id/grade-10/s2-ch-01/", "url": "https://creatorbe.github.io/modules/ict/id/grade-10/s2-ch-01/", "name": "Basis Data dan SQL Dasar - Modul TIK Kelas 10 SMA", "description": "Modul TIK Kelas 10, Bab 1. Menjelaskan konsep basis data relasional: tabel, baris, kolom, kunci. Membedakan spreadsheet dan basis data. Membuat tabel dengan…", "inLanguage": "id", "image": "https://creatorbe.github.io/modules/ict/assets/cover-id.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/id/", "name": "Modul TIK Santri"}, "educationalLevel": "Kelas 10, SMA", "teaches": "Basis Data dan SQL Dasar"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Modul TIK Santri", "item": "https://creatorbe.github.io/modules/ict/id/"}, {"@type": "ListItem", "position": 2, "name": "Kelas 10", "item": "https://creatorbe.github.io/modules/ict/id/grade-10/"}, {"@type": "ListItem", "position": 3, "name": "Basis Data dan SQL Dasar - Modul TIK Kelas 10 SMA", "item": "https://creatorbe.github.io/modules/ict/id/grade-10/s2-ch-01/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">Modul TIK Santri</a><a href="../">Kelas 10</a><a class="language" lang="en" href="../../../en/grade-10/s2-ch-01/">English</a></nav></header><main><div class="head"><div class="kicker">Buku Materi · Kelas 10 · Semester 2 · Bab 1</div><h1>Basis Data dan SQL Dasar</h1><div class="badges"><span>★ Inti</span><span>⇄ Boleh digabung dengan Bab 2</span><span>Pilar: Analisis Data</span></div><div class="scroll"><table class="alok"><tr><td><b>Teori (40')</b></td><td>5' pembuka · 25' materi · 10' kuis kilat</td></tr><tr><td><b>Praktikum (40')</b></td><td>5' mengetik · 30' lembar praktikum · 5' simpan &amp; cek lisan</td></tr></table></div></div><h2>Target Bab</h2>
+<p>Setelah bab ini, kamu bisa:</p>
+<ol>
+<li>Menjelaskan konsep basis data relasional: tabel, baris, kolom, kunci.</li>
+<li>Membedakan spreadsheet dan basis data.</li>
+<li>Membuat tabel dengan tipe data yang tepat.</li>
+<li>Menambah, mengubah, dan menghapus data dengan SQL.</li>
+<li>Memakai DB Browser for SQLite.</li>
+</ol>
+<div class="box"><div class="t">Di dunia kerja</div>Setiap aplikasi (bank, toko online, sistem sekolah) menyimpan data di basis data. SQL adalah salah satu bahasa yang paling banyak diminta di lowongan kerja IT.</div><h2>1. Konsep Dasar</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:22%">Istilah</th>
+<th style="width:38%">Arti</th>
+<th>Contoh</th>
+</tr>
+<tr>
+<td>Tabel</td>
+<td>Kumpulan data sejenis</td>
+<td>santri</td>
+</tr>
+<tr>
+<td>Baris (record)</td>
+<td>Satu data</td>
+<td>satu santri</td>
+</tr>
+<tr>
+<td>Kolom (field)</td>
+<td>Satu jenis informasi</td>
+<td>nama, kelas</td>
+</tr>
+<tr>
+<td>Primary key</td>
+<td>Kolom unik penanda tiap baris</td>
+<td>nis</td>
+</tr>
+<tr>
+<td>Foreign key</td>
+<td>Kolom yang merujuk ke tabel lain</td>
+<td>setoran.nis → santri.nis</td>
+</tr>
+</table></div>
+<div class="two"><div><div class="box"><div class="t">Spreadsheet</div>Cocok untuk data kecil, dihitung manual, dibuka satu orang.</div></div><div><div class="box"><div class="t">Basis data</div>Untuk data besar, dipakai banyak orang/aplikasi sekaligus, aturan data ketat, dihubungkan antar-tabel.</div></div></div><h2>2. DB Browser for SQLite</h2>
+<p>Aplikasi gratis untuk membuat dan mengelola basis data SQLite (satu file <code>.db</code>). <b>New Database</b> → simpan file → tab <b>Execute SQL</b> untuk menjalankan perintah, tab <b>Browse Data</b> untuk melihat isi. Klik <b>Write Changes</b> (Ctrl+S) untuk menyimpan.</p>
+<h2>3. Membuat Tabel</h2>
+<pre class="code">CREATE TABLE santri (
+  nis     TEXT PRIMARY KEY,
+  nama    TEXT NOT NULL,
+  kelas   TEXT,
+  setoran INTEGER DEFAULT 0
+);</pre>
+<div class="scroll"><table>
+<tr>
+<th style="width:25%">Tipe SQLite</th>
+<th>Untuk</th>
+</tr>
+<tr>
+<td><code>INTEGER</code></td>
+<td>Bilangan bulat</td>
+</tr>
+<tr>
+<td><code>REAL</code></td>
+<td>Desimal</td>
+</tr>
+<tr>
+<td><code>TEXT</code></td>
+<td>Teks</td>
+</tr>
+<tr>
+<td><code>NOT NULL</code></td>
+<td>Wajib diisi</td>
+</tr>
+<tr>
+<td><code>DEFAULT</code></td>
+<td>Nilai bawaan</td>
+</tr>
+</table></div>
+<h2>4. Mengelola Data</h2>
+<pre class="code">INSERT INTO santri (nis, nama, kelas, setoran)
+VALUES ('S001', 'Ahmad', '10A', 12), ('S002', 'Umar', '10B', 7);
+
+UPDATE santri SET setoran = setoran + 3 WHERE nis = 'S002';
+
+DELETE FROM santri WHERE nis = 'S009';
+
+SELECT * FROM santri;</pre>
+<div class="box warn"><div class="t">Awas</div>UPDATE dan DELETE <b>tanpa WHERE</b> akan mengubah/menghapus <b>semua</b> baris. Selalu tulis WHERE dan cek dulu dengan SELECT.</div><h2>Cara Manual vs Cara dengan AI</h2>
+<div class="two"><div><div class="box"><div class="t">Cara manual (wajib dikuasai)</div>Rancang tabel di kertas (kolom, tipe, kunci), lalu tulis SQL sendiri.</div></div><div><div class="box"><div class="t">Cara dengan AI</div>Contoh prompt:<br><i>"Saya mendapat error 'UNIQUE constraint failed: santri.nis' di SQLite. Apa artinya dan bagaimana memperbaikinya?"</i></div></div></div><p><b>Cek sebelum memakai jawaban AI:</b></p>
+<ol>
+<li>Pahami penyebabnya (NIS kembar), lalu perbaiki datanya.</li>
+<li>Jangan menjalankan DELETE/UPDATE dari AI tanpa WHERE yang benar.</li>
+<li>Pakai data fiktif untuk latihan.</li>
+</ol>
+<h2>Adab: Tercatat dalam Kitab yang Nyata</h2>
+<div class="box adab"><div class="t">Tercatat dalam Kitab yang Nyata</div><div class="arab">وَكُلَّ شَيْءٍ أَحْصَيْنَاهُ فِي إِمَامٍ مُّبِينٍ</div><p class="small" style="text-align:center"><i>"Dan segala sesuatu Kami kumpulkan dalam kitab induk yang nyata (Lauh Mahfuzh)."</i> (QS. Yasin: 12)</p><p>Allah mencatat segala sesuatu dengan sempurna. Manusia membuat basis data untuk mencatat urusannya. Jagalah agar catatan itu benar, lengkap, dan tidak dipakai untuk kezaliman.</p>
+</div><h2>Ringkasan</h2>
+<ul>
+<li>Tabel, baris, kolom, primary key, foreign key.</li>
+<li>CREATE TABLE dengan tipe INTEGER, REAL, TEXT, NOT NULL, DEFAULT.</li>
+<li>INSERT, UPDATE … WHERE, DELETE … WHERE, SELECT.</li>
+<li>UPDATE/DELETE tanpa WHERE mengenai semua baris.</li>
+<li>DB Browser for SQLite: Execute SQL, Browse Data, Write Changes.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/id/grade-10/s2-ch-01.md">Edit halaman ini</a><a class="button" href="../../../pdf/ict-module-id-grade-10.pdf" download>Unduh PDF Kelas 10</a></div><div class="pager"><a class="button outline" href="../s1-ch-09/">← Sebelumnya</a><a class="button outline next" href="../s2-ch-02/">Berikutnya →</a></div></main><footer>Edisi 1 · 2026 · Disusun oleh <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

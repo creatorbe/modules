@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cara Kerja Machine Learning (Teachable Machine) - Modul TIK Kelas 10 SMA</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="Modul TIK Kelas 10, Bab 6. Menjelaskan beda pemrograman biasa dan machine learning. Memahami data latih, label, model, dan pengujian. Melatih model…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-06/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-06/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-10/s1-ch-06/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cara Kerja Machine Learning (Teachable Machine) - Modul TIK Kelas 10 SMA">
+<meta property="og:description" content="Modul TIK Kelas 10, Bab 6. Menjelaskan beda pemrograman biasa dan machine learning. Memahami data latih, label, model, dan pengujian. Melatih model…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-06/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-id.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-06/", "url": "https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-06/", "name": "Cara Kerja Machine Learning (Teachable Machine) - Modul TIK Kelas 10 SMA", "description": "Modul TIK Kelas 10, Bab 6. Menjelaskan beda pemrograman biasa dan machine learning. Memahami data latih, label, model, dan pengujian. Melatih model…", "inLanguage": "id", "image": "https://creatorbe.github.io/modules/ict/assets/cover-id.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/id/", "name": "Modul TIK Santri"}, "educationalLevel": "Kelas 10, SMA", "teaches": "Cara Kerja Machine Learning (Teachable Machine)"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Modul TIK Santri", "item": "https://creatorbe.github.io/modules/ict/id/"}, {"@type": "ListItem", "position": 2, "name": "Kelas 10", "item": "https://creatorbe.github.io/modules/ict/id/grade-10/"}, {"@type": "ListItem", "position": 3, "name": "Cara Kerja Machine Learning (Teachable Machine) - Modul TIK Kelas 10 SMA", "item": "https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-06/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">Modul TIK Santri</a><a href="../">Kelas 10</a><a class="language" lang="en" href="../../../en/grade-10/s1-ch-06/">English</a></nav></header><main><div class="head"><div class="kicker">Buku Materi · Kelas 10 · Semester 1 · Bab 6</div><h1>Cara Kerja Machine Learning (Teachable Machine)</h1><div class="badges"><span>★ Inti</span><span>Pilar: Kecerdasan Artifisial</span></div><div class="scroll"><table class="alok"><tr><td><b>Teori (40')</b></td><td>5' pembuka · 25' materi · 10' kuis kilat</td></tr><tr><td><b>Praktikum (40')</b></td><td>5' mengetik · 30' lembar praktikum · 5' simpan &amp; cek lisan</td></tr></table></div></div><h2>Target Bab</h2>
+<p>Setelah bab ini, kamu bisa:</p>
+<ol>
+<li>Menjelaskan beda pemrograman biasa dan machine learning.</li>
+<li>Memahami data latih, label, model, dan pengujian.</li>
+<li>Melatih model klasifikasi gambar sederhana.</li>
+<li>Mengukur akurasi dan menemukan kesalahan model.</li>
+<li>Menjelaskan bias data dan cara menguranginya.</li>
+</ol>
+<div class="box"><div class="t">Di dunia kerja</div>Machine learning dipakai untuk mendeteksi penyakit dari foto, menyaring spam, mengenali suara, dan merekomendasikan produk. Ilmuwan data dan insinyur ML termasuk profesi dengan permintaan tinggi.</div><h2>1. Pemrograman Biasa vs Machine Learning</h2>
+<div class="two"><div><div class="box"><div class="t">Pemrograman biasa</div>Manusia menulis <b>aturan</b>.<br>Data + Aturan → Jawaban<br><i>Jika ada kata "hadiah" dan link → spam.</i></div></div><div><div class="box"><div class="t">Machine learning</div>Komputer menemukan aturan dari <b>contoh</b>.<br>Data + Jawaban (label) → Aturan (model)<br><i>Diberi 10.000 email berlabel spam/bukan → menemukan polanya sendiri.</i></div></div></div><h2>2. Istilah Penting</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:22%">Istilah</th>
+<th>Arti</th>
+</tr>
+<tr>
+<td>Data latih</td>
+<td>Contoh yang dipakai untuk belajar</td>
+</tr>
+<tr>
+<td>Label/kelas</td>
+<td>Jawaban benar untuk tiap contoh (misal "botol", "buku")</td>
+</tr>
+<tr>
+<td>Model</td>
+<td>Hasil belajar: "aturan" yang ditemukan komputer</td>
+</tr>
+<tr>
+<td>Data uji</td>
+<td>Contoh baru yang belum pernah dilihat model, untuk menguji</td>
+</tr>
+<tr>
+<td>Akurasi</td>
+<td>Persentase tebakan yang benar pada data uji</td>
+</tr>
+<tr>
+<td>Bias data</td>
+<td>Data latih tidak beragam sehingga model berat sebelah</td>
+</tr>
+</table></div>
+<h2>3. Teachable Machine</h2>
+<p><b>Teachable Machine</b> adalah alat gratis dari Google untuk melatih model gambar, suara, atau pose langsung di browser (butuh internet dan webcam).</p>
+<ol>
+<li>Buka teachablemachine.withgoogle.com → Get Started → <b>Image Project</b> → Standard.</li>
+<li>Ganti nama kelas (Class 1, Class 2…) sesuai benda yang dikenali.</li>
+<li>Ambil 30–100 gambar per kelas dengan webcam (berbagai sudut, jarak, cahaya).</li>
+<li>Klik <b>Train Model</b>, tunggu selesai.</li>
+<li>Uji di panel Preview dengan benda baru. Lihat persentase keyakinan.</li>
+</ol>
+<h2>4. Bias dan Cara Menguranginya</h2>
+<ul>
+<li>Bila semua foto "buku" diambil di meja putih, model mungkin belajar "meja putih", bukan "buku".</li>
+<li>Kurangi bias: data beragam (latar, cahaya, sudut, warna), jumlah per kelas seimbang, uji dengan data yang benar-benar baru.</li>
+<li>Model tidak "paham". Ia hanya mengenali pola dari data yang diberikan.</li>
+</ul>
+<h2>Cara Manual vs Cara dengan AI</h2>
+<div class="two"><div><div class="box"><div class="t">Cara manual (wajib dikuasai)</div>Latih model sendiri dan amati kapan model salah. Pengalaman ini mengajarkan keterbatasan AI lebih baik daripada teori.</div></div><div><div class="box"><div class="t">Cara dengan AI</div>Contoh prompt:<br><i>"Model Teachable Machine saya bisa membedakan botol dan buku di meja, tetapi selalu salah di lantai. Apa kemungkinan penyebabnya dan cara memperbaikinya?"</i></div></div></div><p><b>Cek sebelum memakai jawaban AI:</b></p>
+<ol>
+<li>Uji saran AI dengan menambah data yang beragam.</li>
+<li>Catat akurasi sebelum dan sesudah perbaikan.</li>
+<li>Jangan mengambil foto teman tanpa izin untuk data latih.</li>
+</ol>
+<h2>Adab: Manusia Belajar dengan Nikmat dari Allah</h2>
+<div class="box adab"><div class="t">Manusia Belajar dengan Nikmat dari Allah</div><div class="arab">وَاللَّهُ أَخْرَجَكُم مِّن بُطُونِ أُمَّهَاتِكُمْ لَا تَعْلَمُونَ شَيْئًا وَجَعَلَ لَكُمُ السَّمْعَ وَالْأَبْصَارَ وَالْأَفْئِدَةَ ۙ لَعَلَّكُمْ تَشْكُرُونَ</div><p class="small" style="text-align:center"><i>"Dan Allah mengeluarkan kamu dari perut ibumu dalam keadaan tidak mengetahui sesuatu pun, dan Dia memberimu pendengaran, penglihatan, dan hati nurani, agar kamu bersyukur."</i> (QS. An-Nahl: 78)</p><p>Manusia belajar dengan pendengaran, penglihatan, dan hati yang Allah berikan. Mesin hanya meniru sebagian kecil proses belajar dari data. Kemampuan ini nikmat yang harus disyukuri dan dipakai untuk kebaikan.</p>
+</div><h2>Ringkasan</h2>
+<ul>
+<li>Pemrograman biasa: manusia menulis aturan. ML: komputer menemukan aturan dari contoh berlabel.</li>
+<li>Data latih, label, model, data uji, akurasi.</li>
+<li>Teachable Machine: kelas → ambil gambar → Train → uji.</li>
+<li>Bias data membuat model berat sebelah. Data harus beragam dan seimbang.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/id/grade-10/s1-ch-06.md">Edit halaman ini</a><a class="button" href="../../../pdf/ict-module-id-grade-10.pdf" download>Unduh PDF Kelas 10</a></div><div class="pager"><a class="button outline" href="../s1-ch-05/">← Sebelumnya</a><a class="button outline next" href="../s1-ch-07/">Berikutnya →</a></div></main><footer>Edisi 1 · 2026 · Disusun oleh <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

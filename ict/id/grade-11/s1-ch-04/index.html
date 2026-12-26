@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menghubungkan Web dan Basis Data - Modul TIK Kelas 11 SMA</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="Modul TIK Kelas 11, Bab 4. Menghubungkan Flask dengan SQLite. Menampilkan data dari basis data ke halaman. Menambah, mengubah, dan menghapus data lewat…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-04/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-04/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-04/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Menghubungkan Web dan Basis Data - Modul TIK Kelas 11 SMA">
+<meta property="og:description" content="Modul TIK Kelas 11, Bab 4. Menghubungkan Flask dengan SQLite. Menampilkan data dari basis data ke halaman. Menambah, mengubah, dan menghapus data lewat…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-04/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-id.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-04/", "url": "https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-04/", "name": "Menghubungkan Web dan Basis Data - Modul TIK Kelas 11 SMA", "description": "Modul TIK Kelas 11, Bab 4. Menghubungkan Flask dengan SQLite. Menampilkan data dari basis data ke halaman. Menambah, mengubah, dan menghapus data lewat…", "inLanguage": "id", "image": "https://creatorbe.github.io/modules/ict/assets/cover-id.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/id/", "name": "Modul TIK Santri"}, "educationalLevel": "Kelas 11, SMA", "teaches": "Menghubungkan Web dan Basis Data"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Modul TIK Santri", "item": "https://creatorbe.github.io/modules/ict/id/"}, {"@type": "ListItem", "position": 2, "name": "Kelas 11", "item": "https://creatorbe.github.io/modules/ict/id/grade-11/"}, {"@type": "ListItem", "position": 3, "name": "Menghubungkan Web dan Basis Data - Modul TIK Kelas 11 SMA", "item": "https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-04/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">Modul TIK Santri</a><a href="../">Kelas 11</a><a class="language" lang="en" href="../../../en/grade-11/s1-ch-04/">English</a></nav></header><main><div class="head"><div class="kicker">Buku Materi · Kelas 11 · Semester 1 · Bab 4</div><h1>Menghubungkan Web dan Basis Data</h1><div class="badges"><span>★ Inti</span><span>Pilar: Pengembangan Web</span></div><div class="scroll"><table class="alok"><tr><td><b>Teori (40')</b></td><td>5' pembuka · 25' materi · 10' kuis kilat</td></tr><tr><td><b>Praktikum (40')</b></td><td>5' mengetik · 30' lembar praktikum · 5' simpan &amp; cek lisan</td></tr></table></div></div><h2>Target Bab</h2>
+<p>Setelah bab ini, kamu bisa:</p>
+<ol>
+<li>Menghubungkan Flask dengan SQLite.</li>
+<li>Menampilkan data dari basis data ke halaman.</li>
+<li>Menambah, mengubah, dan menghapus data lewat formulir (CRUD).</li>
+<li>Mencegah SQL injection dengan query berparameter.</li>
+<li>Memvalidasi masukan pengguna.</li>
+</ol>
+<div class="box"><div class="t">Di dunia kerja</div>Hampir setiap aplikasi web adalah aplikasi CRUD (Create, Read, Update, Delete). Menguasai pola ini berarti bisa membangun sistem inventaris, pendaftaran, atau absensi sendiri.</div><h2>1. Pola CRUD</h2>
+<div class="scroll"><table><tr><th style="width:18%">Operasi</th><th style="width:20%">SQL</th><th>Route contoh</th></tr><tr><td>Create</td><td>INSERT</td><td>/tambah (POST)</td></tr><tr><td>Read</td><td>SELECT</td><td>/ dan /santri/&lt;id&gt;</td></tr><tr><td>Update</td><td>UPDATE</td><td>/ubah/&lt;id&gt; (POST)</td></tr><tr><td>Delete</td><td>DELETE</td><td>/hapus/&lt;id&gt; (POST)</td></tr></table></div>
+<h2>2. Flask + SQLite</h2>
+<pre class="code">import sqlite3
+from flask import Flask, render_template, request, redirect
+
+app = Flask(__name__)
+DB = "data.db"
+
+def query(sql, args=(), satu=False):
+    with sqlite3.connect(DB) as con:
+        con.row_factory = sqlite3.Row
+        cur = con.execute(sql, args)
+        con.commit()
+        hasil = cur.fetchall()
+    return (hasil[0] if hasil else None) if satu else hasil
+
+@app.route("/")
+def index():
+    santri = query("SELECT * FROM santri ORDER BY nama")
+    return render_template("index.html", santri=santri)
+
+@app.route("/tambah", methods=["POST"])
+def tambah():
+    nama = request.form["nama"].strip()
+    hal = int(request.form["setoran"])
+    if nama and hal &gt;= 0:
+        query("INSERT INTO santri (nama, setoran) VALUES (?, ?)", (nama, hal))
+    return redirect("/")</pre>
+<h2>3. Bahaya SQL Injection</h2>
+<div class="two"><div><div class="box warn"><div class="t">✘ Berbahaya</div><code>f"SELECT * FROM santri WHERE nama='{nama}'"</code><br>Bila pengguna mengetik <code>' OR '1'='1</code>, semua data bisa terbaca atau terhapus.</div></div><div><div class="box"><div class="t">✔ Aman</div><code>query("SELECT * FROM santri WHERE nama=?", (nama,))</code><br>Tanda <code>?</code> membuat masukan diperlakukan sebagai data, bukan perintah.</div></div></div><h2>4. Validasi</h2>
+<ul>
+<li>Validasi di HTML (<code>required</code>, <code>min</code>) membantu pengguna, tetapi <b>bisa diakali</b>.</li>
+<li>Validasi di server (Python) <b>wajib</b>: cek kosong, tipe, rentang nilai.</li>
+<li>Hapus dan ubah data memakai POST (bukan tautan GET) dan sebaiknya ada konfirmasi.</li>
+</ul>
+<h2>Cara Manual vs Cara dengan AI</h2>
+<div class="two"><div><div class="box"><div class="t">Cara manual (wajib dikuasai)</div>Tulis fungsi query dan route CRUD sendiri, satu per satu, lalu uji.</div></div><div><div class="box"><div class="t">Cara dengan AI</div>Contoh prompt:<br><i>"Periksa kode Flask saya: apakah ada celah SQL injection atau validasi yang kurang? Tunjukkan barisnya: [kode]."</i></div></div></div><p><b>Cek sebelum memakai jawaban AI:</b></p>
+<ol>
+<li>Perbaiki sendiri, lalu coba serang aplikasi sendiri dengan input aneh.</li>
+<li>Jangan memakai data santri asli untuk latihan.</li>
+<li>Pahami setiap perbaikan.</li>
+</ol>
+<h2>Adab: Jangan Mengkhianati Amanah</h2>
+<div class="box adab"><div class="t">Jangan Mengkhianati Amanah</div><div class="arab">آيَةُ الْمُنَافِقِ ثَلَاثٌ: إِذَا حَدَّثَ كَذَبَ، وَإِذَا وَعَدَ أَخْلَفَ، وَإِذَا اؤْتُمِنَ خَانَ</div><p class="small" style="text-align:center"><i>"Tanda orang munafik ada tiga: apabila berbicara ia berdusta, apabila berjanji ia mengingkari, dan apabila diberi amanah ia berkhianat."</i> (HR. Al-Bukhari no. 33 dan Muslim no. 59)</p><p>Data yang dimasukkan pengguna ke aplikasi kita adalah amanah. Aplikasi yang mudah dibobol karena kelalaian berarti tidak menjaga amanah itu.</p>
+</div><h2>Ringkasan</h2>
+<ul>
+<li>CRUD: INSERT, SELECT, UPDATE, DELETE.</li>
+<li>sqlite3.connect, execute, commit, fetchall, row_factory.</li>
+<li>Selalu pakai query berparameter (?). Jangan merangkai SQL dari input.</li>
+<li>Validasi di server wajib. Hapus/ubah memakai POST.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/id/grade-11/s1-ch-04.md">Edit halaman ini</a><a class="button" href="../../../pdf/ict-module-id-grade-11.pdf" download>Unduh PDF Kelas 11</a></div><div class="pager"><a class="button outline" href="../s1-ch-03/">← Sebelumnya</a><a class="button outline next" href="../s1-ch-05/">Berikutnya →</a></div></main><footer>Edisi 1 · 2026 · Disusun oleh <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

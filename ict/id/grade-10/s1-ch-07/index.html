@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git Dasar: Mencatat Riwayat Perubahan Kode - Modul TIK Kelas 10 SMA</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="Modul TIK Kelas 10, Bab 7. Menjelaskan fungsi version control. Membuat repositori dan menyimpan perubahan (commit). Melihat riwayat dan perbedaan perubahan…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-07/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-07/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-10/s1-ch-07/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Git Dasar: Mencatat Riwayat Perubahan Kode - Modul TIK Kelas 10 SMA">
+<meta property="og:description" content="Modul TIK Kelas 10, Bab 7. Menjelaskan fungsi version control. Membuat repositori dan menyimpan perubahan (commit). Melihat riwayat dan perbedaan perubahan…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-07/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-id.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-07/", "url": "https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-07/", "name": "Git Dasar: Mencatat Riwayat Perubahan Kode - Modul TIK Kelas 10 SMA", "description": "Modul TIK Kelas 10, Bab 7. Menjelaskan fungsi version control. Membuat repositori dan menyimpan perubahan (commit). Melihat riwayat dan perbedaan perubahan…", "inLanguage": "id", "image": "https://creatorbe.github.io/modules/ict/assets/cover-id.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/id/", "name": "Modul TIK Santri"}, "educationalLevel": "Kelas 10, SMA", "teaches": "Git Dasar: Mencatat Riwayat Perubahan Kode"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Modul TIK Santri", "item": "https://creatorbe.github.io/modules/ict/id/"}, {"@type": "ListItem", "position": 2, "name": "Kelas 10", "item": "https://creatorbe.github.io/modules/ict/id/grade-10/"}, {"@type": "ListItem", "position": 3, "name": "Git Dasar: Mencatat Riwayat Perubahan Kode - Modul TIK Kelas 10 SMA", "item": "https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-07/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">Modul TIK Santri</a><a href="../">Kelas 10</a><a class="language" lang="en" href="../../../en/grade-10/s1-ch-07/">English</a></nav></header><main><div class="head"><div class="kicker">Buku Materi · Kelas 10 · Semester 1 · Bab 7</div><h1>Git Dasar: Mencatat Riwayat Perubahan Kode</h1><div class="badges"><span>☆ Pengayaan</span><span>Pilar: Algoritma dan Pemrograman</span></div><div class="scroll"><table class="alok"><tr><td><b>Teori (40')</b></td><td>5' pembuka · 25' materi · 10' kuis kilat</td></tr><tr><td><b>Praktikum (40')</b></td><td>5' mengetik · 30' lembar praktikum · 5' simpan &amp; cek lisan</td></tr></table></div></div><h2>Target Bab</h2>
+<p>Setelah bab ini, kamu bisa:</p>
+<ol>
+<li>Menjelaskan fungsi version control.</li>
+<li>Membuat repositori dan menyimpan perubahan (commit).</li>
+<li>Melihat riwayat dan perbedaan perubahan.</li>
+<li>Membuat cabang (branch) dan menggabungkannya (merge).</li>
+<li>Menulis pesan commit yang baik.</li>
+</ol>
+<div class="box"><div class="t">Di dunia kerja</div>Hampir semua tim programmer di dunia memakai Git. Riwayat Git juga menjadi portofolio yang dilihat perusahaan saat merekrut.</div><h2>1. Kenapa Version Control?</h2>
+<p>Tanpa Git: <code>tugas_final.py</code>, <code>tugas_final2.py</code>, <code>tugas_final_benar.py</code> … membingungkan. Dengan Git: satu file, setiap perubahan tercatat lengkap dengan waktu, pembuat, dan alasannya, serta bisa dikembalikan kapan saja.</p>
+<h2>2. Perintah Dasar (Git Bash)</h2>
+<pre class="code">git config --global user.name "Ahmad Fauzi"
+git config --global user.email "ahmad@contoh.id"
+
+git init                  # mulai repositori di folder ini
+git status                # lihat file yang berubah
+git add app.py            # siapkan file (atau: git add .)
+git commit -m "Tambah fungsi predikat"
+git log --oneline         # riwayat singkat
+git diff                  # perbedaan yang belum di-commit</pre>
+<div class="flow"><div class="fbox">Ubah file<br><span class="small">working directory</span></div><div class="farrow">→</div><div class="fbox"><b>git add</b><br><span class="small">staging</span></div><div class="farrow">→</div><div class="fbox"><b>git commit</b><br><span class="small">riwayat</span></div></div><h2>3. Branch dan Merge</h2>
+<pre class="code">git branch fitur-warna      # buat cabang
+git switch fitur-warna      # pindah ke cabang
+# ... ubah file, add, commit ...
+git switch main             # kembali ke cabang utama
+git merge fitur-warna       # gabungkan</pre>
+<p class="small">Branch memungkinkan mencoba fitur baru tanpa merusak versi utama. Bila ada <b>konflik</b> (baris yang sama diubah di dua cabang), Git meminta kita memilih secara manual.</p><h2>4. Pesan Commit yang Baik</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:40%">✘ Buruk</th>
+<th>✔ Baik</th>
+</tr>
+<tr>
+<td>update</td>
+<td>Tambah validasi input negatif</td>
+</tr>
+<tr>
+<td>fix</td>
+<td>Perbaiki rumus rata-rata yang membagi dengan nol</td>
+</tr>
+<tr>
+<td>asdf</td>
+<td>Ubah warna tombol menjadi hijau</td>
+</tr>
+</table></div>
+<p class="small">GitHub/GitLab adalah layanan untuk menyimpan repositori Git secara online dan bekerja sama (<code>git push</code>, <code>git pull</code>), dibahas di kelas 11.</p><h2>Cara Manual vs Cara dengan AI</h2>
+<div class="two"><div><div class="box"><div class="t">Cara manual (wajib dikuasai)</div>Lakukan setiap perintah sendiri dan lihat efeknya dengan git status dan git log.</div></div><div><div class="box "><div class="t">Cara dengan AI</div>Contoh prompt:<br><i>"Saya mengalami merge conflict di Git. Jelaskan arti tanda &lt;&lt;&lt;&lt;&lt;&lt;&lt;, =======, &gt;&gt;&gt;&gt;&gt;&gt;&gt; dan cara menyelesaikannya."</i></div></div></div><p><b>Cek sebelum memakai jawaban AI:</b></p>
+<ol>
+<li>Jangan menjalankan <code>git reset --hard</code> atau <code>git push --force</code> tanpa paham, karena bisa menghapus pekerjaan.</li>
+<li>Latihan di repositori percobaan.</li>
+<li>Pesan commit ditulis sendiri sesuai perubahan.</li>
+</ol>
+<h2>Adab: Semua Tercatat</h2>
+<div class="box adab"><div class="t">Semua Tercatat</div><div class="arab">مَالِ هَٰذَا الْكِتَابِ لَا يُغَادِرُ صَغِيرَةً وَلَا كَبِيرَةً إِلَّا أَحْصَاهَا</div><p class="small" style="text-align:center"><i>"Kitab apakah ini, yang tidak meninggalkan yang kecil dan tidak (pula) yang besar, melainkan mencatat semuanya?"</i> (QS. Al-Kahf: 49)</p><p>Ayat ini menggambarkan catatan amal di hari kiamat yang tidak melewatkan apa pun. Riwayat Git yang mencatat setiap perubahan mengingatkan kita bahwa setiap perbuatan juga tercatat. Tulis pesan commit yang jujur.</p>
+</div><h2>Ringkasan</h2>
+<ul>
+<li>Git mencatat setiap perubahan dan bisa mengembalikannya.</li>
+<li>init, status, add, commit -m, log, diff.</li>
+<li>branch, switch, merge untuk mencoba fitur dengan aman.</li>
+<li>Pesan commit jelas: kata kerja + apa yang diubah.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/id/grade-10/s1-ch-07.md">Edit halaman ini</a><a class="button" href="../../../pdf/ict-module-id-grade-10.pdf" download>Unduh PDF Kelas 10</a></div><div class="pager"><a class="button outline" href="../s1-ch-06/">← Sebelumnya</a><a class="button outline next" href="../s1-ch-08/">Berikutnya →</a></div></main><footer>Edisi 1 · 2026 · Disusun oleh <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

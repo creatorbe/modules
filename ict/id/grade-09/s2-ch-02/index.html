@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSS Dasar: Mempercantik Halaman Web - Modul TIK Kelas 9 SMP</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="Modul TIK Kelas 9, Bab 2. Menghubungkan CSS ke HTML dengan file terpisah. Memakai selector elemen, class, dan id. Mengatur warna, huruf, ukuran, dan…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/id/grade-09/s2-ch-02/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-09/s2-ch-02/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-09/s2-ch-02/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CSS Dasar: Mempercantik Halaman Web - Modul TIK Kelas 9 SMP">
+<meta property="og:description" content="Modul TIK Kelas 9, Bab 2. Menghubungkan CSS ke HTML dengan file terpisah. Memakai selector elemen, class, dan id. Mengatur warna, huruf, ukuran, dan…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/id/grade-09/s2-ch-02/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-id.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/id/grade-09/s2-ch-02/", "url": "https://creatorbe.github.io/modules/ict/id/grade-09/s2-ch-02/", "name": "CSS Dasar: Mempercantik Halaman Web - Modul TIK Kelas 9 SMP", "description": "Modul TIK Kelas 9, Bab 2. Menghubungkan CSS ke HTML dengan file terpisah. Memakai selector elemen, class, dan id. Mengatur warna, huruf, ukuran, dan…", "inLanguage": "id", "image": "https://creatorbe.github.io/modules/ict/assets/cover-id.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/id/", "name": "Modul TIK Santri"}, "educationalLevel": "Kelas 9, SMP", "teaches": "CSS Dasar: Mempercantik Halaman Web"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Modul TIK Santri", "item": "https://creatorbe.github.io/modules/ict/id/"}, {"@type": "ListItem", "position": 2, "name": "Kelas 9", "item": "https://creatorbe.github.io/modules/ict/id/grade-09/"}, {"@type": "ListItem", "position": 3, "name": "CSS Dasar: Mempercantik Halaman Web - Modul TIK Kelas 9 SMP", "item": "https://creatorbe.github.io/modules/ict/id/grade-09/s2-ch-02/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">Modul TIK Santri</a><a href="../">Kelas 9</a><a class="language" lang="en" href="../../../en/grade-09/s2-ch-02/">English</a></nav></header><main><div class="head"><div class="kicker">Buku Materi · Kelas 9 · Semester 2 · Bab 2</div><h1>CSS Dasar: Mempercantik Halaman Web</h1><div class="badges"><span>★ Inti</span><span>Pilar: Pengembangan Web</span></div><div class="scroll"><table class="alok"><tr><td><b>Teori (40')</b></td><td>5' pembuka · 25' materi · 10' kuis kilat</td></tr><tr><td><b>Praktikum (40')</b></td><td>5' mengetik · 30' lembar praktikum · 5' simpan &amp; cek lisan</td></tr></table></div></div><h2>Target Bab</h2>
+<p>Setelah bab ini, kamu bisa:</p>
+<ol>
+<li>Menghubungkan CSS ke HTML dengan file terpisah.</li>
+<li>Memakai selector elemen, class, dan id.</li>
+<li>Mengatur warna, huruf, ukuran, dan perataan teks.</li>
+<li>Memahami box model: margin, border, padding.</li>
+<li>Membuat tata letak sederhana dengan Flexbox.</li>
+</ol>
+<div class="box"><div class="t">Di dunia kerja</div>Desain web yang rapi dan nyaman dibaca membuat pengunjung betah. Front-end developer menguasai CSS untuk mewujudkan desain menjadi halaman yang berfungsi di semua perangkat.</div><h2>1. Menghubungkan CSS</h2>
+<div class="two"><div><pre class="code">&lt;!-- di dalam &lt;head&gt; index.html --&gt;
+&lt;link rel="stylesheet" href="style.css"&gt;</pre>
+</div><div><pre class="code">/* style.css */
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f7f6;
+  color: #222;
+}
+h1 { color: #1d6b57; text-align: center; }</pre>
+</div></div><h2>2. Selector</h2>
+<div class="scroll"><table><tr><th style="width:18%">Selector</th><th style="width:32%">Contoh CSS</th><th>Mengenai</th></tr><tr><td>Elemen</td><td><code>p { … }</code></td><td>Semua &lt;p&gt;</td></tr><tr><td>Class</td><td><code>.kartu { … }</code></td><td>Elemen dengan class="kartu" (boleh banyak)</td></tr><tr><td>Id</td><td><code>#menu { … }</code></td><td>Satu elemen dengan id="menu"</td></tr><tr><td>Turunan</td><td><code>nav a { … }</code></td><td>&lt;a&gt; di dalam &lt;nav&gt;</td></tr></table></div>
+<h2>3. Properti Penting</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:22%">Properti</th>
+<th style="width:35%">Contoh</th>
+<th>Fungsi</th>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td><code>color: #1d6b57;</code></td>
+<td>Warna teks</td>
+</tr>
+<tr>
+<td><code>background</code></td>
+<td><code>background: #fff;</code></td>
+<td>Warna latar</td>
+</tr>
+<tr>
+<td><code>font-size</code></td>
+<td><code>font-size: 18px;</code></td>
+<td>Ukuran huruf</td>
+</tr>
+<tr>
+<td><code>text-align</code></td>
+<td><code>text-align: center;</code></td>
+<td>Perataan</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td><code>width: 80%;</code></td>
+<td>Lebar</td>
+</tr>
+<tr>
+<td><code>border-radius</code></td>
+<td><code>border-radius: 8px;</code></td>
+<td>Sudut membulat</td>
+</tr>
+</table></div>
+<h2>4. Box Model</h2>
+<div class="two"><div><pre class="code">.kartu {
+  border: 1px solid #ccc;   /* garis tepi */
+  padding: 16px;            /* jarak isi ke garis */
+  margin: 10px;             /* jarak ke elemen lain */
+  border-radius: 8px;
+}</pre>
+</div><div><p>Setiap elemen adalah kotak: <b>isi</b> → <b>padding</b> → <b>border</b> → <b>margin</b>. Klik kanan elemen di browser → <b>Inspect</b> untuk melihat kotaknya.</p>
+</div></div><h2>5. Flexbox untuk Tata Letak</h2>
+<pre class="code">.baris { display: flex; gap: 12px; }
+.baris .kartu { flex: 1; }        /* kartu berjajar sama lebar */
+nav { display: flex; justify-content: center; gap: 20px; }</pre>
+<h2>Cara Manual vs Cara dengan AI</h2>
+<div class="two"><div><div class="box"><div class="t">Cara manual (wajib dikuasai)</div>Ubah satu properti, simpan, muat ulang, dan amati hasilnya. Begitulah memahami CSS.</div></div><div><div class="box"><div class="t">Cara dengan AI</div>Contoh prompt:<br><i>"Saya ingin 3 kartu berjajar rapi di HTML/CSS dan menjadi bertumpuk di layar HP. Jelaskan konsepnya, lalu beri contoh singkat."</i></div></div></div><p><b>Cek sebelum memakai jawaban AI:</b></p>
+<ol>
+<li>Coba di browser, ubah ukuran jendela untuk melihat hasilnya.</li>
+<li>Pahami setiap properti yang dipakai AI.</li>
+<li>Jangan menyalin seluruh desain dari AI untuk tugas.</li>
+</ol>
+<h2>Adab: Keserasian Tanpa Cacat</h2>
+<div class="box adab"><div class="t">Keserasian Tanpa Cacat</div><div class="arab">مَّا تَرَىٰ فِي خَلْقِ الرَّحْمَٰنِ مِن تَفَاوُتٍ ۖ فَارْجِعِ الْبَصَرَ هَلْ تَرَىٰ مِن فُطُورٍ</div><p class="small" style="text-align:center"><i>"Tidak akan kamu lihat sesuatu yang tidak seimbang pada ciptaan Tuhan Yang Maha Pengasih. Maka lihatlah sekali lagi, adakah kamu lihat sesuatu yang cacat?"</i> (QS. Al-Mulk: 3)</p><p>Ciptaan Allah serasi dan seimbang. Ini menjadi inspirasi untuk membuat karya yang rapi dan konsisten, sekaligus mengingatkan bahwa karya manusia tidak akan pernah sesempurna ciptaan-Nya.</p>
+</div><h2>Ringkasan</h2>
+<ul><li>CSS di file terpisah, dihubungkan dengan &lt;link&gt;.</li><li>Selector: elemen, .class, #id.</li><li>color, background, font-size, text-align, width, border-radius.</li><li>Box model: isi, padding, border, margin.</li><li>display: flex untuk menjajarkan elemen.</li></ul><div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/id/grade-09/s2-ch-02.md">Edit halaman ini</a><a class="button" href="../../../pdf/ict-module-id-grade-09.pdf" download>Unduh PDF Kelas 9</a></div><div class="pager"><a class="button outline" href="../s2-ch-01/">← Sebelumnya</a><a class="button outline next" href="../s2-ch-03/">Berikutnya →</a></div></main><footer>Edisi 1 · 2026 · Disusun oleh <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

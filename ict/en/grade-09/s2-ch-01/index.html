@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basic HTML: Building a Web Page - ICT Module Grade 9 Junior High</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="ICT Module Grade 9, Chapter 1. Understand how web pages work: HTML, CSS, JavaScript. Write a correct HTML document structure. Use heading, paragraph, list…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/en/grade-09/s2-ch-01/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-09/s2-ch-01/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-09/s2-ch-01/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Basic HTML: Building a Web Page - ICT Module Grade 9 Junior High">
+<meta property="og:description" content="ICT Module Grade 9, Chapter 1. Understand how web pages work: HTML, CSS, JavaScript. Write a correct HTML document structure. Use heading, paragraph, list…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/en/grade-09/s2-ch-01/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/en/grade-09/s2-ch-01/", "url": "https://creatorbe.github.io/modules/ict/en/grade-09/s2-ch-01/", "name": "Basic HTML: Building a Web Page - ICT Module Grade 9 Junior High", "description": "ICT Module Grade 9, Chapter 1. Understand how web pages work: HTML, CSS, JavaScript. Write a correct HTML document structure. Use heading, paragraph, list…", "inLanguage": "en", "image": "https://creatorbe.github.io/modules/ict/assets/cover-en.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/en/", "name": "ICT Module for Santri"}, "educationalLevel": "Grade 9, Junior High", "teaches": "Basic HTML: Building a Web Page"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ICT Module for Santri", "item": "https://creatorbe.github.io/modules/ict/en/"}, {"@type": "ListItem", "position": 2, "name": "Grade 9", "item": "https://creatorbe.github.io/modules/ict/en/grade-09/"}, {"@type": "ListItem", "position": 3, "name": "Basic HTML: Building a Web Page - ICT Module Grade 9 Junior High", "item": "https://creatorbe.github.io/modules/ict/en/grade-09/s2-ch-01/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">ICT Module for Santri</a><a href="../">Grade 9</a><a class="language" lang="id" href="../../../id/grade-09/s2-ch-01/">Bahasa Indonesia</a></nav></header><main><div class="head"><div class="kicker">Learning Book · Grade 9 · Semester 2 · Chapter 1</div><h1>Basic HTML: Building a Web Page</h1><div class="badges"><span>★ Core</span><span>⇄ May be combined with Chapter 2</span><span>Strand: Web Development</span></div><div class="scroll"><table class="alok"><tr><td><b>Theory (40')</b></td><td>5' opening · 25' lesson · 10' quick quiz</td></tr><tr><td><b>Practicum (40')</b></td><td>5' typing · 30' practicum sheet · 5' save &amp; oral check</td></tr></table></div></div><h2>Chapter Goals</h2>
+<p>After this chapter, you can:</p>
+<ol>
+<li>Understand how web pages work: HTML, CSS, JavaScript.</li>
+<li>Write a correct HTML document structure.</li>
+<li>Use heading, paragraph, list, link, image, and table tags.</li>
+<li>Make several linked pages.</li>
+<li>Open and check pages in a browser.</li>
+</ol>
+<div class="box"><div class="t">In the workplace</div>Every site, from online shops to government sites, is built on HTML. Web developer is one of the most sought-after digital professions and can be done from anywhere.</div><h2>1. The Three Web Languages</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:18%">Language</th>
+<th style="width:30%">Role</th>
+<th>Analogy</th>
+</tr>
+<tr>
+<td>HTML</td>
+<td>Structure and content</td>
+<td>The frame and walls of a house</td>
+</tr>
+<tr>
+<td>CSS</td>
+<td>Appearance</td>
+<td>Paint, decoration, interior layout</td>
+</tr>
+<tr>
+<td>JavaScript</td>
+<td>Interaction</td>
+<td>Electricity: lights, doorbell, automatic doors</td>
+</tr>
+</table></div>
+<h2>2. Basic Structure</h2>
+<pre class="code">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Pesantren Profile&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Al-Hikmah Islamic Boarding School&lt;/h1&gt;
+  &lt;p&gt;Our pesantren was founded in 1990.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+<p class="small">Type it in <b>VS Code</b> or Notepad, save as <code>index.html</code>, then double-click to open it in the browser. After changing the code, save (Ctrl+S) and reload the browser (F5).</p><h2>3. Important Tags</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:26%">Tag</th>
+<th style="width:26%">Function</th>
+<th>Example</th>
+</tr>
+<tr>
+<td><code>&lt;h1&gt;…&lt;h6&gt;</code></td>
+<td>Headings (h1 largest)</td>
+<td><code>&lt;h2&gt;Programmes&lt;/h2&gt;</code></td>
+</tr>
+<tr>
+<td><code>&lt;p&gt;</code></td>
+<td>Paragraph</td>
+<td><code>&lt;p&gt;Text&lt;/p&gt;</code></td>
+</tr>
+<tr>
+<td><code>&lt;ul&gt;&lt;li&gt;</code> / <code>&lt;ol&gt;</code></td>
+<td>Bulleted / numbered list</td>
+<td><code>&lt;ul&gt;&lt;li&gt;Tahfidz&lt;/li&gt;&lt;/ul&gt;</code></td>
+</tr>
+<tr>
+<td><code>&lt;a href&gt;</code></td>
+<td>Link</td>
+<td><code>&lt;a href="contact.html"&gt;Contact&lt;/a&gt;</code></td>
+</tr>
+<tr>
+<td><code>&lt;img&gt;</code></td>
+<td>Image</td>
+<td><code>&lt;img src="mosque.jpg" alt="Mosque"&gt;</code></td>
+</tr>
+<tr>
+<td><code>&lt;table&gt;&lt;tr&gt;&lt;td&gt;</code></td>
+<td>Table</td>
+<td>see example</td>
+</tr>
+<tr>
+<td><code>&lt;strong&gt; &lt;em&gt;</code></td>
+<td>Bold / italic</td>
+<td><code>&lt;strong&gt;important&lt;/strong&gt;</code></td>
+</tr>
+</table></div>
+<div class="two"><div><pre class="code">&lt;table border="1"&gt;
+  &lt;tr&gt;&lt;th&gt;Day&lt;/th&gt;&lt;th&gt;Activity&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Monday&lt;/td&gt;&lt;td&gt;Public speaking&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</pre>
+</div><div><ul>
+<li>Tags usually come in pairs: opening <code>&lt;p&gt;</code> and closing <code>&lt;/p&gt;</code>.</li>
+<li><code>&lt;img&gt;</code> has no closing tag. The <code>alt</code> attribute must be filled (for blind users and when the image fails to load).</li>
+<li>Indent your code so it is easy to read.</li>
+</ul>
+</div></div><h2>Manual Way vs AI Way</h2>
+<div class="two"><div><div class="box"><div class="t">Manual way (must be mastered)</div>Type the tags yourself and watch for opening-closing pairs. Small HTML mistakes are easy to see in the browser.</div></div><div><div class="box"><div class="t">AI way</div>Example prompt:<br><i>"My HTML page looks messy: all the text after the heading is large. Here is the code: [code]. What is wrong?"</i></div></div></div><p><b>Check before using an AI answer:</b></p>
+<ol>
+<li>Usually a closing tag is missing. Look for it yourself first.</li>
+<li>Validate the code by opening it in the browser.</li>
+<li>Do not copy a whole AI-made page for an assignment.</li>
+</ol>
+<h2>Adab: Knowledge That Keeps Flowing</h2>
+<div class="box adab"><div class="t">Knowledge That Keeps Flowing</div><div class="arab">إِذَا مَاتَ الْإِنْسَانُ انْقَطَعَ عَنْهُ عَمَلُهُ إِلَّا مِنْ ثَلَاثَةٍ: إِلَّا مِنْ صَدَقَةٍ جَارِيَةٍ، أَوْ عِلْمٍ يُنْتَفَعُ بِهِ، أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ</div><p class="small" style="text-align:center"><i>"When a person dies, his deeds come to an end except for three: ongoing charity, beneficial knowledge, or a righteous child who prays for him."</i> (Narrated by Muslim no. 1631)</p><p>A site containing beneficial knowledge can keep being read. Intend every web page you make as a way of spreading good.</p>
+</div><h2>Summary</h2>
+<ul>
+<li>HTML structure, CSS appearance, JavaScript interaction.</li>
+<li>Skeleton: DOCTYPE, html, head (title), body.</li>
+<li>h1–h6, p, ul/ol/li, a href, img src alt, table/tr/th/td.</li>
+<li>Tags come in pairs, except img. alt is required.</li>
+<li>Save then reload the browser (F5).</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/en/grade-09/s2-ch-01.md">Edit this page</a><a class="button" href="../../../pdf/ict-module-en-grade-09.pdf" download>Download PDF Grade 9</a></div><div class="pager"><a class="button outline" href="../s1-ch-09/">← Previous</a><a class="button outline next" href="../s2-ch-02/">Next →</a></div></main><footer>Edition 1 · 2026 · Compiled by <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

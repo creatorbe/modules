@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keamanan: Enkripsi, Hash, dan Verifikasi Dua Langkah - Modul TIK Kelas 10 SMA</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="Modul TIK Kelas 10, Bab 7. Menjelaskan enkripsi simetris dan asimetris secara sederhana. Mempraktikkan sandi Caesar dan memahami kelemahannya. Menjelaskan…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/id/grade-10/s2-ch-07/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-10/s2-ch-07/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-10/s2-ch-07/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Keamanan: Enkripsi, Hash, dan Verifikasi Dua Langkah - Modul TIK Kelas 10 SMA">
+<meta property="og:description" content="Modul TIK Kelas 10, Bab 7. Menjelaskan enkripsi simetris dan asimetris secara sederhana. Mempraktikkan sandi Caesar dan memahami kelemahannya. Menjelaskan…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/id/grade-10/s2-ch-07/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-id.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/id/grade-10/s2-ch-07/", "url": "https://creatorbe.github.io/modules/ict/id/grade-10/s2-ch-07/", "name": "Keamanan: Enkripsi, Hash, dan Verifikasi Dua Langkah - Modul TIK Kelas 10 SMA", "description": "Modul TIK Kelas 10, Bab 7. Menjelaskan enkripsi simetris dan asimetris secara sederhana. Mempraktikkan sandi Caesar dan memahami kelemahannya. Menjelaskan…", "inLanguage": "id", "image": "https://creatorbe.github.io/modules/ict/assets/cover-id.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/id/", "name": "Modul TIK Santri"}, "educationalLevel": "Kelas 10, SMA", "teaches": "Keamanan: Enkripsi, Hash, dan Verifikasi Dua Langkah"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Modul TIK Santri", "item": "https://creatorbe.github.io/modules/ict/id/"}, {"@type": "ListItem", "position": 2, "name": "Kelas 10", "item": "https://creatorbe.github.io/modules/ict/id/grade-10/"}, {"@type": "ListItem", "position": 3, "name": "Keamanan: Enkripsi, Hash, dan Verifikasi Dua Langkah - Modul TIK Kelas 10 SMA", "item": "https://creatorbe.github.io/modules/ict/id/grade-10/s2-ch-07/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">Modul TIK Santri</a><a href="../">Kelas 10</a><a class="language" lang="en" href="../../../en/grade-10/s2-ch-07/">English</a></nav></header><main><div class="head"><div class="kicker">Buku Materi · Kelas 10 · Semester 2 · Bab 7</div><h1>Keamanan: Enkripsi, Hash, dan Verifikasi Dua Langkah</h1><div class="badges"><span>☆ Pengayaan</span><span>Pilar: Keamanan Digital</span></div><div class="scroll"><table class="alok"><tr><td><b>Teori (40')</b></td><td>5' pembuka · 25' materi · 10' kuis kilat</td></tr><tr><td><b>Praktikum (40')</b></td><td>5' mengetik · 30' lembar praktikum · 5' simpan &amp; cek lisan</td></tr></table></div></div><h2>Target Bab</h2>
+<p>Setelah bab ini, kamu bisa:</p>
+<ol>
+<li>Menjelaskan enkripsi simetris dan asimetris secara sederhana.</li>
+<li>Mempraktikkan sandi Caesar dan memahami kelemahannya.</li>
+<li>Menjelaskan fungsi hash dan kenapa password disimpan sebagai hash.</li>
+<li>Menjelaskan cara HTTPS melindungi data.</li>
+<li>Mengaktifkan dan memakai verifikasi dua langkah (2FA).</li>
+</ol>
+<div class="box"><div class="t">Di dunia kerja</div>Enkripsi melindungi transaksi bank, pesan chat, dan data kesehatan. Ahli kriptografi dan keamanan informasi sangat dibutuhkan di bank, pemerintah, dan perusahaan teknologi.</div><h2>1. Enkripsi</h2>
+<p><b>Enkripsi</b> mengubah pesan biasa (plaintext) menjadi pesan acak (ciphertext) dengan sebuah <b>kunci</b>. Hanya yang punya kunci bisa membukanya (dekripsi).</p>
+<div class="scroll"><table>
+<tr>
+<th style="width:16%">Jenis</th>
+<th style="width:45%">Cara kerja</th>
+<th>Contoh</th>
+</tr>
+<tr>
+<td>Simetris</td>
+<td>Satu kunci yang sama untuk mengunci dan membuka</td>
+<td>AES (dipakai untuk menyandikan file dan disk)</td>
+</tr>
+<tr>
+<td>Asimetris</td>
+<td>Sepasang kunci: publik (untuk mengunci) dan privat (untuk membuka)</td>
+<td>RSA, dipakai di HTTPS dan tanda tangan digital</td>
+</tr>
+</table></div>
+<h2>2. Sandi Caesar (Latihan)</h2>
+<div class="two"><div><pre class="code">def caesar(teks, k):
+    hasil = ""
+    for h in teks.upper():
+        if h.isalpha():
+            hasil += chr((ord(h) - 65 + k) % 26 + 65)
+        else:
+            hasil += h
+    return hasil
+
+print(caesar("ILMU", 3))   # LOPX</pre>
+</div><div><p>Setiap huruf digeser k posisi. Kelemahannya: hanya 25 kemungkinan kunci, sehingga bisa dipecahkan dengan mencoba semuanya (brute force) dalam hitungan detik. Enkripsi modern memakai kunci yang jauh lebih panjang.</p>
+</div></div><h2>3. Hash</h2>
+<ul>
+<li><b>Hash</b> mengubah data apa pun menjadi "sidik jari" berukuran tetap, dan <b>tidak bisa dikembalikan</b>.</li>
+<li>Perubahan 1 huruf menghasilkan hash yang sama sekali berbeda.</li>
+<li>Situs yang baik menyimpan <b>hash password</b> (dengan tambahan acak/salt), bukan password aslinya.</li>
+<li>Hash juga dipakai memeriksa keaslian file (checksum).</li>
+</ul>
+<pre class="code">import hashlib
+print(hashlib.sha256("bismillah".encode()).hexdigest())</pre>
+<h2>4. HTTPS dan 2FA</h2>
+<ul>
+<li><b>HTTPS</b>: browser dan server bertukar kunci dengan enkripsi asimetris, lalu memakai enkripsi simetris untuk data. Gembok menandakan koneksi terenkripsi, <b>bukan</b> jaminan situsnya jujur.</li>
+<li><b>2FA</b>: masuk akun membutuhkan password + kode dari HP. Aplikasi autentikator (kode berubah tiap 30 detik) lebih aman daripada SMS.</li>
+<li>Simpan kode cadangan (backup codes) 2FA di tempat aman.</li>
+</ul>
+<h2>Cara Manual vs Cara dengan AI</h2>
+<div class="two"><div><div class="box"><div class="t">Cara manual (wajib dikuasai)</div>Kerjakan sandi Caesar dengan tangan dulu, baru dengan program, agar paham cara kerjanya.</div></div><div><div class="box"><div class="t">Cara dengan AI</div>Contoh prompt:<br><i>"Jelaskan beda enkripsi dan hash dengan perumpamaan sehari-hari untuk siswa SMA."</i></div></div></div><p><b>Cek sebelum memakai jawaban AI:</b></p>
+<ol>
+<li>Uji pemahaman dengan menjalankan contoh hashlib sendiri.</li>
+<li>Jangan pernah menempel password asli ke AI untuk "dicek kekuatannya".</li>
+<li>Cocokkan dengan materi.</li>
+</ol>
+<h2>Adab: Rahasia adalah Amanah</h2>
+<div class="box adab"><div class="t">Rahasia adalah Amanah</div><div class="arab">إِذَا حَدَّثَ الرَّجُلُ بِالْحَدِيثِ ثُمَّ الْتَفَتَ فَهِيَ أَمَانَةٌ</div><p class="small" style="text-align:center"><i>"Apabila seseorang menyampaikan suatu pembicaraan lalu ia menoleh (khawatir didengar orang), maka pembicaraan itu adalah amanah."</i> (HR. Abu Dawud no. 4868 dan At-Tirmidzi no. 1959; At-Tirmidzi berkata: hasan)</p><p>Informasi yang dititipkan secara rahasia wajib dijaga. Enkripsi adalah alat untuk menjaga amanah itu di dunia digital. Jangan memakai pengetahuan ini untuk membobol rahasia orang lain.</p>
+</div><h2>Ringkasan</h2>
+<ul>
+<li>Enkripsi: plaintext → ciphertext dengan kunci. Simetris (1 kunci), asimetris (publik-privat).</li>
+<li>Caesar: geser huruf, mudah dipecahkan.</li>
+<li>Hash: sidik jari satu arah. Password disimpan sebagai hash.</li>
+<li>HTTPS menyandikan koneksi, bukan jaminan situs jujur.</li>
+<li>2FA dengan aplikasi autentikator lebih aman dari SMS.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/id/grade-10/s2-ch-07.md">Edit halaman ini</a><a class="button" href="../../../pdf/ict-module-id-grade-10.pdf" download>Unduh PDF Kelas 10</a></div><div class="pager"><a class="button outline" href="../s2-ch-06/">← Sebelumnya</a><a class="button outline next" href="../s2-ch-08/">Berikutnya →</a></div></main><footer>Edisi 1 · 2026 · Disusun oleh <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

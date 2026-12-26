@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program Arah Kiblat dan Waktu Zuhur - Modul TIK Kelas 11 SMA</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="Modul TIK Kelas 11, Pendalaman 3. Memahami koordinat lintang dan bujur. Menghitung arah kiblat dengan rumus trigonometri bola. Memahami perkiraan waktu…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/id/grade-11/deepening-03/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-11/deepening-03/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-11/deepening-03/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Program Arah Kiblat dan Waktu Zuhur - Modul TIK Kelas 11 SMA">
+<meta property="og:description" content="Modul TIK Kelas 11, Pendalaman 3. Memahami koordinat lintang dan bujur. Menghitung arah kiblat dengan rumus trigonometri bola. Memahami perkiraan waktu…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/id/grade-11/deepening-03/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-id.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/id/grade-11/deepening-03/", "url": "https://creatorbe.github.io/modules/ict/id/grade-11/deepening-03/", "name": "Program Arah Kiblat dan Waktu Zuhur - Modul TIK Kelas 11 SMA", "description": "Modul TIK Kelas 11, Pendalaman 3. Memahami koordinat lintang dan bujur. Menghitung arah kiblat dengan rumus trigonometri bola. Memahami perkiraan waktu…", "inLanguage": "id", "image": "https://creatorbe.github.io/modules/ict/assets/cover-id.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/id/", "name": "Modul TIK Santri"}, "educationalLevel": "Kelas 11, SMA", "teaches": "Program Arah Kiblat dan Waktu Zuhur"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Modul TIK Santri", "item": "https://creatorbe.github.io/modules/ict/id/"}, {"@type": "ListItem", "position": 2, "name": "Kelas 11", "item": "https://creatorbe.github.io/modules/ict/id/grade-11/"}, {"@type": "ListItem", "position": 3, "name": "Program Arah Kiblat dan Waktu Zuhur - Modul TIK Kelas 11 SMA", "item": "https://creatorbe.github.io/modules/ict/id/grade-11/deepening-03/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">Modul TIK Santri</a><a href="../">Kelas 11</a><a class="language" lang="en" href="../../../en/grade-11/deepening-03/">English</a></nav></header><main><div class="head"><div class="kicker">Buku Materi · Kelas 11 · Pendalaman 3</div><h1>Program Arah Kiblat dan Waktu Zuhur</h1><div class="badges"><span>◆ Pendalaman (pilihan guru / belajar mandiri)</span><span>Pilar: Pemrograman</span></div><div class="scroll"><table class="alok"><tr><td><b>Teori (40')</b></td><td>Di kelas: 5' pembuka · 25' materi · 10' kuis kilat. Mandiri: ± 60' membaca contoh + latihan mandiri</td></tr><tr><td><b>Praktikum (40')</b></td><td>Di kelas: lembar praktikum (Bank Soal). Mandiri: kerjakan Level 1–2 lembar praktikum bila diberikan guru</td></tr><tr><td><b>Prasyarat</b></td><td>Buku ini Kelas 11: Python lanjut (fungsi dan modul math).</td></tr></table></div></div><h2>Target Bab</h2>
+<p>Setelah bab ini, kamu bisa:</p>
+<ol>
+<li>Memahami koordinat lintang dan bujur.</li>
+<li>Menghitung arah kiblat dengan rumus trigonometri bola.</li>
+<li>Memahami perkiraan waktu zuhur dari bujur, zona waktu, dan perata waktu.</li>
+<li>Menulis program dan membandingkannya dengan data resmi.</li>
+<li>Menyadari batas program belajar dibanding penetapan resmi ahli falak.</li>
+</ol>
+<div class="box"><div class="t">Di dunia kerja</div>Aplikasi jadwal shalat dan penunjuk kiblat dipakai jutaan muslim. Di baliknya ada matematika, astronomi, dan pemrograman yang harus akurat. Contoh nyata pemrograman yang melayani ibadah.</div><h2>1. Koordinat</h2>
+<p>Lintang (φ): derajat utara (+) atau selatan (−) khatulistiwa. Bujur (λ): derajat timur (+) atau barat (−) Greenwich. Ka'bah berada di sekitar <b>21,4225° LU, 39,8262° BT</b>.</p>
+<h2>2. Rumus Arah Kiblat</h2>
+<pre class="code">q = atan2( sin(Δλ),  cos φ · tan φk − sin φ · cos Δλ )
+Δλ = λk − λ      (φk, λk = koordinat Ka'bah)
+Hasil dalam derajat, diukur dari arah UTARA searah jarum jam (0–360°)</pre>
+<pre class="code">import math
+KAABA = (21.4225, 39.8262)
+def kiblat(lat, lon):
+    p1, l1 = math.radians(lat), math.radians(lon)
+    p2, l2 = map(math.radians, KAABA)
+    dl = l2 - l1
+    q = math.atan2(math.sin(dl), math.cos(p1)*math.tan(p2) - math.sin(p1)*math.cos(dl))
+    return math.degrees(q) % 360
+
+print(round(kiblat(-6.2088, 106.8456), 2))   # Jakarta</pre>
+<p class="small">Untuk Jakarta hasilnya sekitar <b>295.15°</b>, yaitu sedikit ke utara dari arah barat. Arah ini mengikuti lingkaran besar (jalur terpendek di permukaan bumi), bukan garis lurus di peta datar.</p><h2>3. Perkiraan Waktu Zuhur</h2>
+<pre class="code">Zuhur ≈ 12.00 + (zona × 15 − bujur) × 4 menit − perata waktu + ihtiyath
+zona: WIB = 7, WITA = 8, WIT = 9 · perata waktu (equation of time) berubah setiap hari
+ihtiyath (kehati-hatian) misalnya +2 menit</pre>
+<p>Waktu shalat lain (Asar, Magrib, Isya, Subuh) memerlukan rumus ketinggian matahari yang lebih panjang. Itu bisa menjadi proyek lanjutan.</p>
+<h2>4. Memeriksa Hasil</h2>
+<ul>
+<li>Bandingkan jadwalmu dengan jadwal resmi Kementerian Agama untuk kota yang sama.</li>
+<li>Arah kiblat dapat dicek saat <b>Rashdul Qiblah</b>: dua kali setahun (sekitar 27–28 Mei dan 15–16 Juli) matahari tepat di atas Ka'bah. Di tempat yang saat itu masih melihat matahari, arah kiblat adalah arah dari ujung bayangan benda tegak menuju bendanya (menghadap matahari).</li>
+<li>Kompas dipengaruhi besi dan listrik di sekitarnya, jadi kalibrasi dan jauhkan dari logam.</li>
+</ul>
+<div class="box warn"><div class="t">Batas program ini</div>Program ini untuk belajar. Penetapan arah kiblat masjid dan jadwal resmi dilakukan oleh ahli falak dan Kementerian Agama. Bila hasilmu berbeda jauh, ikuti yang resmi dan tanyakan kepada ustadz.</div><h2>Cara Manual vs Cara dengan AI</h2>
+<div class="two"><div><div class="box"><div class="t">Cara manual (wajib dikuasai)</div>Hitung kiblat satu kota dengan kalkulator ilmiah mengikuti rumus, lalu bandingkan dengan program.</div></div><div><div class="box"><div class="t">Cara dengan AI</div>Contoh prompt:<br><i>"Jelaskan langkah demi langkah rumus arah kiblat atan2 untuk siswa SMA, termasuk kenapa hasilnya perlu di-mod 360."</i></div></div></div><p><b>Cek sebelum memakai jawaban AI:</b></p>
+<ol>
+<li>Cocokkan hasil program dengan sumber resmi.</li>
+<li>Periksa satuan: radian di dalam fungsi trigonometri.</li>
+<li>Jangan memakai program ini untuk menetapkan kiblat masjid.</li>
+</ol>
+<h2>Adab: Shalat Tepat Waktu dan Menghadap Kiblat</h2>
+<div class="box adab"><div class="t">Shalat Tepat Waktu dan Menghadap Kiblat</div><div class="arab">إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَّوْقُوتًا</div><p class="small" style="text-align:center"><i>"Sesungguhnya shalat itu adalah kewajiban yang ditentukan waktunya atas orang-orang yang beriman."</i> (QS. An-Nisa': 103)</p><div class="arab">فَوَلِّ وَجْهَكَ شَطْرَ الْمَسْجِدِ الْحَرَامِ ۚ وَحَيْثُ مَا كُنتُمْ فَوَلُّوا وُجُوهَكُمْ شَطْرَهُ</div><p class="small" style="text-align:center"><i>"Maka hadapkanlah wajahmu ke arah Masjidil Haram. Dan di mana saja kamu berada, hadapkanlah wajahmu ke arahnya."</i> (QS. Al-Baqarah: 144)</p><p>Ilmu hisab dan falak berkembang di dunia Islam antara lain untuk melayani ibadah: menentukan waktu shalat dan arah kiblat. Memakai ilmu dan teknologi untuk menyempurnakan ibadah adalah amal yang mulia, disertai rujukan kepada ahlinya.</p>
+</div><h2>Ringkasan</h2>
+<ul>
+<li>Lintang (+ utara), bujur (+ timur). Ka'bah ± 21,42° LU, 39,83° BT.</li>
+<li>Kiblat = atan2(sin Δλ, cos φ tan φk − sin φ cos Δλ), dari utara searah jarum jam.</li>
+<li>Zuhur ≈ 12.00 + (zona×15 − bujur)×4 menit − perata waktu + ihtiyath.</li>
+<li>Cek dengan jadwal Kemenag dan Rashdul Qiblah.</li>
+<li>Penetapan resmi oleh ahli falak dan Kemenag.</li>
+</ul>
+<h2>Latihan Mandiri</h2>
+<ol>
+<li>Satuan sudut yang dipakai fungsi math.sin di Python?</li>
+<li>Kenapa hasil atan2 di-mod 360?</li>
+<li>Zona waktu WITA dalam rumus zuhur?</li>
+<li>Kapan Rashdul Qiblah terjadi?</li>
+</ol>
+<div class="lmk"><b>Kunci latihan mandiri</b> (cocokkan setelah mengerjakan): <b>1.</b> Radian · <b>2.</b> Agar hasil berada di 0–360° (bukan negatif). · <b>3.</b> 8 · <b>4.</b> Sekitar 27–28 Mei dan 15–16 Juli.</div><div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/id/grade-11/deepening-03.md">Edit halaman ini</a><a class="button" href="../../../pdf/ict-module-id-grade-11.pdf" download>Unduh PDF Kelas 11</a></div><div class="pager"><a class="button outline" href="../deepening-02/">← Sebelumnya</a><a class="button outline next" href="../deepening-04/">Berikutnya →</a></div></main><footer>Edisi 1 · 2026 · Disusun oleh <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

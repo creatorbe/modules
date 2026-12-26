@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt Engineering Lanjut - Modul TIK Kelas 10 SMA</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="Modul TIK Kelas 10, Bab 5. Memakai teknik few-shot (memberi contoh). Meminta AI berpikir bertahap dan memeriksa jawabannya. Meminta keluaran terstruktur…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/id/grade-10/s2-ch-05/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-10/s2-ch-05/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-10/s2-ch-05/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Prompt Engineering Lanjut - Modul TIK Kelas 10 SMA">
+<meta property="og:description" content="Modul TIK Kelas 10, Bab 5. Memakai teknik few-shot (memberi contoh). Meminta AI berpikir bertahap dan memeriksa jawabannya. Meminta keluaran terstruktur…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/id/grade-10/s2-ch-05/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-id.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/id/grade-10/s2-ch-05/", "url": "https://creatorbe.github.io/modules/ict/id/grade-10/s2-ch-05/", "name": "Prompt Engineering Lanjut - Modul TIK Kelas 10 SMA", "description": "Modul TIK Kelas 10, Bab 5. Memakai teknik few-shot (memberi contoh). Meminta AI berpikir bertahap dan memeriksa jawabannya. Meminta keluaran terstruktur…", "inLanguage": "id", "image": "https://creatorbe.github.io/modules/ict/assets/cover-id.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/id/", "name": "Modul TIK Santri"}, "educationalLevel": "Kelas 10, SMA", "teaches": "Prompt Engineering Lanjut"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Modul TIK Santri", "item": "https://creatorbe.github.io/modules/ict/id/"}, {"@type": "ListItem", "position": 2, "name": "Kelas 10", "item": "https://creatorbe.github.io/modules/ict/id/grade-10/"}, {"@type": "ListItem", "position": 3, "name": "Prompt Engineering Lanjut - Modul TIK Kelas 10 SMA", "item": "https://creatorbe.github.io/modules/ict/id/grade-10/s2-ch-05/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">Modul TIK Santri</a><a href="../">Kelas 10</a><a class="language" lang="en" href="../../../en/grade-10/s2-ch-05/">English</a></nav></header><main><div class="head"><div class="kicker">Buku Materi · Kelas 10 · Semester 2 · Bab 5</div><h1>Prompt Engineering Lanjut</h1><div class="badges"><span>★ Inti</span><span>Pilar: Kecerdasan Artifisial</span></div><div class="scroll"><table class="alok"><tr><td><b>Teori (40')</b></td><td>5' pembuka · 25' materi · 10' kuis kilat</td></tr><tr><td><b>Praktikum (40')</b></td><td>5' mengetik · 30' lembar praktikum · 5' simpan &amp; cek lisan</td></tr></table></div></div><h2>Target Bab</h2>
+<p>Setelah bab ini, kamu bisa:</p>
+<ol>
+<li>Memakai teknik few-shot (memberi contoh).</li>
+<li>Meminta AI berpikir bertahap dan memeriksa jawabannya.</li>
+<li>Meminta keluaran terstruktur (tabel, daftar, JSON).</li>
+<li>Memakai pembatas (delimiter) dan batasan yang jelas.</li>
+<li>Mengurangi halusinasi dan mengevaluasi hasil secara sistematis.</li>
+</ol>
+<div class="box"><div class="t">Di dunia kerja</div>Perusahaan memakai AI untuk menulis laporan, merangkum dokumen, dan mengolah data. Orang yang mampu menyusun prompt yang andal dan memeriksa hasilnya menjadi sangat produktif.</div><h2>1. Teknik Lanjut</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:28%">Teknik</th>
+<th>Contoh</th>
+</tr>
+<tr>
+<td><b>Few-shot</b> (memberi contoh)</td>
+<td>"Ubah kalimat menjadi bahasa baku. Contoh: 'gak bisa' → 'tidak bisa'. Sekarang: 'udah dikumpulin'"</td>
+</tr>
+<tr>
+<td><b>Bertahap</b></td>
+<td>"Kerjakan langkah demi langkah, lalu periksa kembali hasil akhirnya."</td>
+</tr>
+<tr>
+<td><b>Format terstruktur</b></td>
+<td>"Jawab dalam tabel dengan kolom: istilah, arti, contoh."</td>
+</tr>
+<tr>
+<td><b>Delimiter</b></td>
+<td>"Ringkas teks di antara tanda ### berikut. ### … ###"</td>
+</tr>
+<tr>
+<td><b>Batasan</b></td>
+<td>"Maksimal 100 kata. Jangan menambah informasi di luar teks."</td>
+</tr>
+<tr>
+<td><b>Jujur bila tidak tahu</b></td>
+<td>"Jika informasinya tidak ada di teks, tulis 'tidak disebutkan'."</td>
+</tr>
+</table></div>
+<h2>2. Contoh Prompt Lengkap</h2>
+<pre class="code">Peran   : Kamu adalah asisten administrasi pesantren.
+Tugas   : Ubah catatan rapat di antara ### menjadi notulen resmi.
+Format  : Judul, tanggal, peserta, keputusan (bernomor), tindak lanjut
+          (tabel: tugas | penanggung jawab | tenggat).
+Batasan : Jangan menambah keputusan yang tidak ada di catatan.
+          Jika tenggat tidak disebut, tulis "belum ditentukan".
+###
+rapat osis 8/7, hadir ahmad umar zaid. maulid tgl 20, ahmad cari
+pemateri, umar konsumsi, dekorasi blm ada yg pegang
+###</pre>
+<h2>3. Mengevaluasi Hasil AI</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:22%">Kriteria</th>
+<th>Pertanyaan</th>
+</tr>
+<tr>
+<td>Benar</td>
+<td>Apakah faktanya sesuai sumber?</td>
+</tr>
+<tr>
+<td>Lengkap</td>
+<td>Apakah semua yang diminta ada?</td>
+</tr>
+<tr>
+<td>Patuh</td>
+<td>Apakah mengikuti format dan batasan?</td>
+</tr>
+<tr>
+<td>Tidak mengarang</td>
+<td>Apakah ada tambahan yang tidak ada di sumber?</td>
+</tr>
+<tr>
+<td>Layak dipakai</td>
+<td>Apakah bahasanya tepat untuk pembaca?</td>
+</tr>
+</table></div>
+<p>Beri skor 1–5 untuk setiap kriteria, lalu perbaiki prompt pada kriteria yang skornya rendah. Simpan prompt yang berhasil sebagai <b>template</b>.</p>
+<h2>Cara Manual vs Cara dengan AI</h2>
+<div class="two"><div><div class="box"><div class="t">Cara manual (wajib dikuasai)</div>Pahami dulu tugasnya, karena prompt yang baik hanya bisa ditulis oleh orang yang tahu hasil yang benar.</div></div><div><div class="box"><div class="t">Cara dengan AI</div>Contoh prompt:<br><i>"Berikut prompt saya dan hasilnya. Nilai prompt saya dengan kriteria benar, lengkap, patuh, tidak mengarang. Sarankan perbaikan prompt, bukan hasilnya: [prompt + hasil]."</i></div></div></div><p><b>Cek sebelum memakai jawaban AI:</b></p>
+<ol>
+<li>Uji prompt perbaikan dan bandingkan skornya.</li>
+<li>Data rahasia diganti data contoh.</li>
+<li>Keputusan memakai hasil AI tetap pada manusia.</li>
+</ol>
+<h2>Adab: Doa Agar Ucapan Dipahami</h2>
+<div class="box adab"><div class="t">Doa Agar Ucapan Dipahami</div><div class="arab">قَالَ رَبِّ اشْرَحْ لِي صَدْرِي ﴿٢٥﴾ وَيَسِّرْ لِي أَمْرِي ﴿٢٦﴾ وَاحْلُلْ عُقْدَةً مِّن لِّسَانِي ﴿٢٧﴾ يَفْقَهُوا قَوْلِي</div><p class="small" style="text-align:center"><i>"Musa berkata: Ya Tuhanku, lapangkanlah dadaku, mudahkanlah urusanku, dan lepaskanlah kekakuan dari lidahku, agar mereka mengerti perkataanku."</i> (QS. Thaha: 25–28)</p><p>Nabi Musa berdoa agar ucapannya jelas dan dipahami. Kejelasan adalah kunci komunikasi, baik kepada manusia maupun saat memberi instruksi kepada mesin.</p>
+</div><h2>Ringkasan</h2>
+<ul>
+<li>Few-shot: beri contoh. Bertahap: minta langkah dan pemeriksaan.</li>
+<li>Minta format terstruktur, pakai delimiter, tulis batasan.</li>
+<li>Minta AI jujur bila informasi tidak ada.</li>
+<li>Evaluasi: benar, lengkap, patuh, tidak mengarang, layak.</li>
+<li>Simpan prompt yang berhasil sebagai template.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/id/grade-10/s2-ch-05.md">Edit halaman ini</a><a class="button" href="../../../pdf/ict-module-id-grade-10.pdf" download>Unduh PDF Kelas 10</a></div><div class="pager"><a class="button outline" href="../s2-ch-04/">← Sebelumnya</a><a class="button outline next" href="../s2-ch-06/">Berikutnya →</a></div></main><footer>Edisi 1 · 2026 · Disusun oleh <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

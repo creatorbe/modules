@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced Calc: VLOOKUP, Validation, and Data Administration - ICT Module Grade 9 Junior High</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="ICT Module Grade 9, Chapter 4. Look up data automatically with VLOOKUP (and XLOOKUP). Restrict input with Validity (drop-down lists). Process text with…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/en/grade-09/s1-ch-04/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-09/s1-ch-04/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-09/s1-ch-04/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Advanced Calc: VLOOKUP, Validation, and Data Administration - ICT Module Grade 9 Junior High">
+<meta property="og:description" content="ICT Module Grade 9, Chapter 4. Look up data automatically with VLOOKUP (and XLOOKUP). Restrict input with Validity (drop-down lists). Process text with…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/en/grade-09/s1-ch-04/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/en/grade-09/s1-ch-04/", "url": "https://creatorbe.github.io/modules/ict/en/grade-09/s1-ch-04/", "name": "Advanced Calc: VLOOKUP, Validation, and Data Administration - ICT Module Grade 9 Junior High", "description": "ICT Module Grade 9, Chapter 4. Look up data automatically with VLOOKUP (and XLOOKUP). Restrict input with Validity (drop-down lists). Process text with…", "inLanguage": "en", "image": "https://creatorbe.github.io/modules/ict/assets/cover-en.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/en/", "name": "ICT Module for Santri"}, "educationalLevel": "Grade 9, Junior High", "teaches": "Advanced Calc: VLOOKUP, Validation, and Data Administration"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ICT Module for Santri", "item": "https://creatorbe.github.io/modules/ict/en/"}, {"@type": "ListItem", "position": 2, "name": "Grade 9", "item": "https://creatorbe.github.io/modules/ict/en/grade-09/"}, {"@type": "ListItem", "position": 3, "name": "Advanced Calc: VLOOKUP, Validation, and Data Administration - ICT Module Grade 9 Junior High", "item": "https://creatorbe.github.io/modules/ict/en/grade-09/s1-ch-04/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">ICT Module for Santri</a><a href="../">Grade 9</a><a class="language" lang="id" href="../../../id/grade-09/s1-ch-04/">Bahasa Indonesia</a></nav></header><main><div class="head"><div class="kicker">Learning Book · Grade 9 · Semester 1 · Chapter 4</div><h1>Advanced Calc: VLOOKUP, Validation, and Data Administration</h1><div class="badges"><span>★ Core</span><span>Strand: Office Applications</span></div><div class="scroll"><table class="alok"><tr><td><b>Theory (40')</b></td><td>5' opening · 25' lesson · 10' quick quiz</td></tr><tr><td><b>Practicum (40')</b></td><td>5' typing · 30' practicum sheet · 5' save &amp; oral check</td></tr></table></div></div><h2>Chapter Goals</h2>
+<p>After this chapter, you can:</p>
+<ol>
+<li>Look up data automatically with VLOOKUP (and XLOOKUP).</li>
+<li>Restrict input with Validity (drop-down lists).</li>
+<li>Process text with CONCAT, LEFT, UPPER, PROPER.</li>
+<li>Freeze the header row and remove duplicates.</li>
+<li>Build a neat simple database.</li>
+</ol>
+<div class="box"><div class="t">In the workplace</div>Administration departments manage thousands of records: santri, staff, goods, transactions. VLOOKUP and data validation are everyday "weapons" for admin staff and analysts.</div><h2>1. Rules for a Neat Data Table</h2>
+<ul>
+<li>One row = one record (one santri). One column = one type of information.</li>
+<li>The first row holds column headings. No blank rows or columns in the middle.</li>
+<li>There is a <b>unique ID</b> column (e.g. student number) as the key.</li>
+<li>One cell, one value: do not write "7A / boys" in one cell.</li>
+</ul>
+<h2>2. VLOOKUP</h2>
+<p><code>=VLOOKUP(lookup_value; table; column_number; 0)</code></p>
+<div class="two"><div><pre class="code">Sheet "Data":  A=ID  B=Name  C=Class  D=Room
+Sheet "Find":  A2 = S003
+B2: =VLOOKUP(A2;Data.$A$2:$D$7;2;0)   → Fatih
+C2: =VLOOKUP(A2;Data.$A$2:$D$7;3;0)   → 8A</pre>
+</div><div><ul>
+<li>The key column must be the <b>leftmost</b> column of the table.</li>
+<li>The <code>0</code> at the end = find an exact match.</li>
+<li>Lock the table with $ so it copies safely.</li>
+<li>The error <code>#N/A</code> = not found.</li>
+<li>LibreOffice 24.8 and later also has the more flexible <code>XLOOKUP</code>.</li>
+</ul>
+</div></div><h2>3. Data Validation (Drop-Down Lists)</h2>
+<p>Select cells → <b>Data → Validity…</b> → Allow: <b>Cell range</b> or <b>List</b> → fill in the list (e.g. 7A, 7B, 8A) → <i>Error Alert</i> tab for a message on wrong input. A drop-down arrow appears, and input outside the list is rejected.</p>
+<h2>4. Text Functions and Key Features</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:22%">Function/Feature</th>
+<th style="width:42%">Example</th>
+<th>Result</th>
+</tr>
+<tr>
+<td><code>CONCAT</code></td>
+<td><code>=CONCAT(B2;" - ";C2)</code></td>
+<td>Ahmad - 7A</td>
+</tr>
+<tr>
+<td><code>LEFT</code></td>
+<td><code>=LEFT(C2;1)</code></td>
+<td>7 (grade level)</td>
+</tr>
+<tr>
+<td><code>UPPER / PROPER</code></td>
+<td><code>=PROPER("aHMAD fauzi")</code></td>
+<td>Ahmad Fauzi</td>
+</tr>
+<tr>
+<td><code>TRIM</code></td>
+<td><code>=TRIM(B2)</code></td>
+<td>Removes extra spaces</td>
+</tr>
+<tr>
+<td>Freeze headings</td>
+<td>View → Freeze Cells → Freeze First Row</td>
+<td>Headings stay visible while scrolling</td>
+</tr>
+<tr>
+<td>Remove duplicates</td>
+<td>Data → More Filters → Standard Filter → Options: <i>No duplications</i></td>
+<td>Unique records only</td>
+</tr>
+</table></div>
+<h2>Manual Way vs AI Way</h2>
+<div class="two"><div><div class="box"><div class="t">Manual way (must be mastered)</div>Build the table neatly and write the VLOOKUP yourself. Understand why the key column must be on the left.</div></div><div><div class="box"><div class="t">AI way</div>Example prompt:<br><i>"My VLOOKUP in LibreOffice returns #N/A even though the data exists: [formula and sample data]. What are the likely causes?"</i></div></div></div><p><b>Check before using an AI answer:</b></p>
+<ol>
+<li>Common causes: hidden spaces, numbers stored as text, a missing 0, the table not locked with $.</li>
+<li>Check them one by one yourself.</li>
+<li>Do not paste real santri data into AI. Use sample data.</li>
+</ol>
+<h2>Adab: Every Holder of a Trust Will Be Questioned</h2>
+<div class="box adab"><div class="t">Every Holder of a Trust Will Be Questioned</div><div class="arab">كُلُّكُمْ رَاعٍ وَكُلُّكُمْ مَسْئُولٌ عَنْ رَعِيَّتِهِ</div><p class="small" style="text-align:center"><i>"Each of you is a shepherd, and each of you is responsible for his flock."</i> (Narrated by Al-Bukhari no. 893 and Muslim no. 1829)</p><p>An admin managing santri data holds a trust. The data must be correct, neat, and used only for its proper purpose.</p>
+</div><h2>Summary</h2>
+<ul>
+<li>A neat table: one row one record, a unique ID, no blank rows.</li>
+<li>VLOOKUP(value; table; column; 0), key in the leftmost column.</li>
+<li>Data → Validity creates drop-down lists.</li>
+<li>CONCAT, LEFT, PROPER, TRIM for text.</li>
+<li>Freeze First Row and Standard Filter without duplicates.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/en/grade-09/s1-ch-04.md">Edit this page</a><a class="button" href="../../../pdf/ict-module-en-grade-09.pdf" download>Download PDF Grade 9</a></div><div class="pager"><a class="button outline" href="../s1-ch-03/">← Previous</a><a class="button outline next" href="../s1-ch-05/">Next →</a></div></main><footer>Edition 1 · 2026 · Compiled by <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

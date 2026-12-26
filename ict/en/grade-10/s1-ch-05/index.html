@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basic JavaScript: Making Interactive Pages - ICT Module Grade 10 Senior High</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="ICT Module Grade 10, Chapter 5. Add JavaScript to an HTML page. Use variables (let, const), data types, and operators. Write functions and conditionals…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/en/grade-10/s1-ch-05/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-10/s1-ch-05/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-05/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Basic JavaScript: Making Interactive Pages - ICT Module Grade 10 Senior High">
+<meta property="og:description" content="ICT Module Grade 10, Chapter 5. Add JavaScript to an HTML page. Use variables (let, const), data types, and operators. Write functions and conditionals…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/en/grade-10/s1-ch-05/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/en/grade-10/s1-ch-05/", "url": "https://creatorbe.github.io/modules/ict/en/grade-10/s1-ch-05/", "name": "Basic JavaScript: Making Interactive Pages - ICT Module Grade 10 Senior High", "description": "ICT Module Grade 10, Chapter 5. Add JavaScript to an HTML page. Use variables (let, const), data types, and operators. Write functions and conditionals…", "inLanguage": "en", "image": "https://creatorbe.github.io/modules/ict/assets/cover-en.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/en/", "name": "ICT Module for Santri"}, "educationalLevel": "Grade 10, Senior High", "teaches": "Basic JavaScript: Making Interactive Pages"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ICT Module for Santri", "item": "https://creatorbe.github.io/modules/ict/en/"}, {"@type": "ListItem", "position": 2, "name": "Grade 10", "item": "https://creatorbe.github.io/modules/ict/en/grade-10/"}, {"@type": "ListItem", "position": 3, "name": "Basic JavaScript: Making Interactive Pages - ICT Module Grade 10 Senior High", "item": "https://creatorbe.github.io/modules/ict/en/grade-10/s1-ch-05/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">ICT Module for Santri</a><a href="../">Grade 10</a><a class="language" lang="id" href="../../../id/grade-10/s1-ch-05/">Bahasa Indonesia</a></nav></header><main><div class="head"><div class="kicker">Learning Book · Grade 10 · Semester 1 · Chapter 5</div><h1>Basic JavaScript: Making Interactive Pages</h1><div class="badges"><span>★ Core</span><span>Strand: Web Development</span></div><div class="scroll"><table class="alok"><tr><td><b>Theory (40')</b></td><td>5' opening · 25' lesson · 10' quick quiz</td></tr><tr><td><b>Practicum (40')</b></td><td>5' typing · 30' practicum sheet · 5' save &amp; oral check</td></tr></table></div></div><h2>Chapter Goals</h2>
+<p>After this chapter, you can:</p>
+<ol>
+<li>Add JavaScript to an HTML page.</li>
+<li>Use variables (let, const), data types, and operators.</li>
+<li>Write functions and conditionals.</li>
+<li>Change page content through the DOM.</li>
+<li>Respond to user actions with events (click, input).</li>
+</ol>
+<div class="box"><div class="t">In the workplace</div>JavaScript is the language that runs in every browser. Almost every modern web application (social media, online shops, online office apps) uses it.</div><h2>1. Adding JavaScript</h2>
+<pre class="code">&lt;!-- at the end of &lt;body&gt; --&gt;
+&lt;script src="app.js"&gt;&lt;/script&gt;</pre>
+<p>See results and errors in <b>F12 → Console</b>. <code>console.log("hello")</code> shows a message in the Console.</p>
+<h2>2. Variables, Types, and Functions</h2>
+<div class="two"><div><pre class="code">const name = "Ahmad";      // does not change
+let score = 0;             // can change
+score = score + 10;
+const active = true;
+const marks = [80, 90, 75];
+
+function grade(n) {
+  if (n &gt;= 90) return "A";
+  else if (n &gt;= 80) return "B";
+  else return "C";
+}
+console.log(grade(85));   // B</pre>
+</div><div><div class="scroll"><table>
+<tr>
+<th>Python</th>
+<th>JavaScript</th>
+</tr>
+<tr>
+<td><code>name = "A"</code></td>
+<td><code>let name = "A";</code></td>
+</tr>
+<tr>
+<td><code>def f(x):</code></td>
+<td><code>function f(x) { }</code></td>
+</tr>
+<tr>
+<td><code>if x &gt; 5:</code></td>
+<td><code>if (x &gt; 5) { }</code></td>
+</tr>
+<tr>
+<td><code>elif</code></td>
+<td><code>else if</code></td>
+</tr>
+<tr>
+<td><code>and / or</code></td>
+<td><code>&amp;&amp; / ||</code></td>
+</tr>
+<tr>
+<td><code>print()</code></td>
+<td><code>console.log()</code></td>
+</tr>
+<tr>
+<td><code>f"{x} days"</code></td>
+<td><code>`${x} days`</code></td>
+</tr>
+</table></div>
+</div></div><h2>3. The DOM and Events</h2>
+<pre class="code">&lt;input id="mark" type="number"&gt;
+&lt;button id="check"&gt;Check&lt;/button&gt;
+&lt;p id="result"&gt;&lt;/p&gt;
+
+// app.js
+const button = document.getElementById("check");
+button.addEventListener("click", function () {
+  const n = Number(document.getElementById("mark").value);
+  document.getElementById("result").textContent = "Grade: " + grade(n);
+});</pre>
+<ul>
+<li><b>DOM</b>: the page structure that JavaScript can access.</li>
+<li><code>document.getElementById("id")</code> gets an element.</li>
+<li><code>.textContent</code> changes text, <code>.style.color</code> changes style, <code>.classList.add()</code> adds a class.</li>
+<li><code>Number()</code> turns input text into a number (like int() in Python).</li>
+</ul>
+<h2>Manual Way vs AI Way</h2>
+<div class="two"><div><div class="box"><div class="t">Manual way (must be mastered)</div>Write code a little at a time, check the Console each time, and fix errors one by one.</div></div><div><div class="box"><div class="t">AI way</div>Example prompt:<br><i>"The browser Console shows 'Uncaught TypeError: Cannot read properties of null'. Here is my code: [code]. Explain the cause."</i></div></div></div><p><b>Check before using an AI answer:</b></p>
+<ol>
+<li>Common causes: a misspelt id or the script loading before its element exists.</li>
+<li>Fix it yourself and test again.</li>
+<li>Understand the conceptual differences between Python and JavaScript that the AI explains.</li>
+</ol>
+<h2>Adab: The Best in Deeds</h2>
+<div class="box adab"><div class="t">The Best in Deeds</div><div class="arab">الَّذِي خَلَقَ الْمَوْتَ وَالْحَيَاةَ لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًا</div><p class="small" style="text-align:center"><i>"He who created death and life to test you, which of you is best in deeds."</i> (Qur'an, Al-Mulk: 2)</p><p>The measure is the best deeds, not the most. Programming is the same: neat, correct, beneficial code is better than long code.</p>
+</div><h2>Summary</h2>
+<ul><li>&lt;script src="app.js"&gt; at the end of body. Errors appear in F12 → Console.</li><li>const is fixed, let changes. function, if/else if/else.</li><li>document.getElementById, textContent, style, classList.</li><li>addEventListener("click", …) responds to actions.</li><li>Number() turns text into a number.</li></ul><div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/en/grade-10/s1-ch-05.md">Edit this page</a><a class="button" href="../../../pdf/ict-module-en-grade-10.pdf" download>Download PDF Grade 10</a></div><div class="pager"><a class="button outline" href="../s1-ch-04/">← Previous</a><a class="button outline next" href="../s1-ch-06/">Next →</a></div></main><footer>Edition 1 · 2026 · Compiled by <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

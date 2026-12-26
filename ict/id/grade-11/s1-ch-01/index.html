@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algoritma: Searching dan Sorting - Modul TIK Kelas 11 SMA</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="Modul TIK Kelas 11, Bab 1. Menjelaskan dan menulis pencarian linear dan biner. Menjelaskan dan menulis bubble sort dan selection sort. Membandingkan…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-01/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-01/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-01/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Algoritma: Searching dan Sorting - Modul TIK Kelas 11 SMA">
+<meta property="og:description" content="Modul TIK Kelas 11, Bab 1. Menjelaskan dan menulis pencarian linear dan biner. Menjelaskan dan menulis bubble sort dan selection sort. Membandingkan…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-01/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-id.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-01/", "url": "https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-01/", "name": "Algoritma: Searching dan Sorting - Modul TIK Kelas 11 SMA", "description": "Modul TIK Kelas 11, Bab 1. Menjelaskan dan menulis pencarian linear dan biner. Menjelaskan dan menulis bubble sort dan selection sort. Membandingkan…", "inLanguage": "id", "image": "https://creatorbe.github.io/modules/ict/assets/cover-id.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/id/", "name": "Modul TIK Santri"}, "educationalLevel": "Kelas 11, SMA", "teaches": "Algoritma: Searching dan Sorting"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Modul TIK Santri", "item": "https://creatorbe.github.io/modules/ict/id/"}, {"@type": "ListItem", "position": 2, "name": "Kelas 11", "item": "https://creatorbe.github.io/modules/ict/id/grade-11/"}, {"@type": "ListItem", "position": 3, "name": "Algoritma: Searching dan Sorting - Modul TIK Kelas 11 SMA", "item": "https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-01/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">Modul TIK Santri</a><a href="../">Kelas 11</a><a class="language" lang="en" href="../../../en/grade-11/s1-ch-01/">English</a></nav></header><main><div class="head"><div class="kicker">Buku Materi · Kelas 11 · Semester 1 · Bab 1</div><h1>Algoritma: Searching dan Sorting</h1><div class="badges"><span>★ Inti</span><span>Pilar: Algoritma dan Pemrograman</span></div><div class="scroll"><table class="alok"><tr><td><b>Teori (40')</b></td><td>5' pembuka · 25' materi · 10' kuis kilat</td></tr><tr><td><b>Praktikum (40')</b></td><td>5' mengetik · 30' lembar praktikum · 5' simpan &amp; cek lisan</td></tr></table></div></div><h2>Target Bab</h2>
+<p>Setelah bab ini, kamu bisa:</p>
+<ol>
+<li>Menjelaskan dan menulis pencarian linear dan biner.</li>
+<li>Menjelaskan dan menulis bubble sort dan selection sort.</li>
+<li>Membandingkan efisiensi algoritma dengan notasi O sederhana.</li>
+<li>Mengukur waktu jalan program.</li>
+<li>Memilih algoritma yang tepat untuk kasus tertentu.</li>
+</ol>
+<div class="box"><div class="t">Di dunia kerja</div>Mesin pencari, aplikasi belanja, dan basis data mencari dan mengurutkan jutaan data setiap detik. Pemahaman efisiensi algoritma membedakan programmer biasa dan programmer handal, dan sering diuji saat wawancara kerja.</div><h2>1. Pencarian (Searching)</h2>
+<div class="two"><div><pre class="code">def linear(L, x):
+    for i in range(len(L)):
+        if L[i] == x:
+            return i
+    return -1</pre>
+</div><div><pre class="code">def biner(L, x):          # L harus terurut
+    lo, hi = 0, len(L) - 1
+    while lo &lt;= hi:
+        mid = (lo + hi) // 2
+        if L[mid] == x: return mid
+        if L[mid] &lt; x: lo = mid + 1
+        else: hi = mid - 1
+    return -1</pre>
+</div></div><p>Linear memeriksa satu per satu (cocok untuk data kecil/tidak terurut). Biner membuang separuh data di setiap langkah, tetapi data <b>harus terurut</b>.</p>
+<h2>2. Pengurutan (Sorting)</h2>
+<div class="two"><div><pre class="code">def bubble(L):
+    n = len(L)
+    for i in range(n):
+        for j in range(n - 1 - i):
+            if L[j] &gt; L[j+1]:
+                L[j], L[j+1] = L[j+1], L[j]
+    return L</pre>
+</div><div><pre class="code">def selection(L):
+    n = len(L)
+    for i in range(n):
+        k = i
+        for j in range(i+1, n):
+            if L[j] &lt; L[k]: k = j
+        L[i], L[k] = L[k], L[i]
+    return L</pre>
+</div></div><p class="small">Bubble sort menukar pasangan bersebelahan yang salah urutan. Selection sort mencari nilai terkecil lalu menaruhnya di depan. Python juga punya <code>sorted()</code> yang jauh lebih cepat (algoritma Timsort).</p><h2>3. Efisiensi (Notasi O)</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:26%">Algoritma</th>
+<th style="width:14%">Notasi</th>
+<th>Langkah untuk 1.000 data (perkiraan)</th>
+<th>Untuk 1.000.000 data</th>
+</tr>
+<tr>
+<td>Linear search</td>
+<td>O(n)</td>
+<td>1.000</td>
+<td>1.000.000</td>
+</tr>
+<tr>
+<td>Binary search</td>
+<td>O(log n)</td>
+<td>± 10</td>
+<td>± 20</td>
+</tr>
+<tr>
+<td>Bubble/selection sort</td>
+<td>O(n²)</td>
+<td>± 1.000.000</td>
+<td>± 10¹²</td>
+</tr>
+<tr>
+<td>sorted() (Timsort)</td>
+<td>O(n log n)</td>
+<td>± 10.000</td>
+<td>± 20.000.000</td>
+</tr>
+</table></div>
+<h2>4. Mengukur Waktu</h2>
+<pre class="code">import time, random
+data = [random.randint(1, 10000) for _ in range(5000)]
+t = time.perf_counter()
+bubble(data[:])
+print("bubble:", time.perf_counter() - t, "detik")</pre>
+<h2>Cara Manual vs Cara dengan AI</h2>
+<div class="two"><div><div class="box"><div class="t">Cara manual (wajib dikuasai)</div>Telusuri algoritma dengan tangan pada data kecil sebelum menulis kode.</div></div><div><div class="box"><div class="t">Cara dengan AI</div>Contoh prompt:<br><i>"Jelaskan dengan perumpamaan sehari-hari kenapa binary search jauh lebih cepat daripada linear search pada data besar."</i></div></div></div><p><b>Cek sebelum memakai jawaban AI:</b></p>
+<ol>
+<li>Buktikan dengan mengukur waktu sendiri.</li>
+<li>Telusuri kode AI pada data 5 angka.</li>
+<li>Jangan menyalin implementasi tanpa memahami batas perulangannya.</li>
+</ol>
+<h2>Adab: Keutamaan Orang Berilmu</h2>
+<div class="box adab"><div class="t">Keutamaan Orang Berilmu</div><div class="arab">قُلْ هَلْ يَسْتَوِي الَّذِينَ يَعْلَمُونَ وَالَّذِينَ لَا يَعْلَمُونَ ۗ إِنَّمَا يَتَذَكَّرُ أُولُو الْأَلْبَابِ</div><p class="small" style="text-align:center"><i>"Katakanlah: Apakah sama orang-orang yang mengetahui dengan orang-orang yang tidak mengetahui? Sebenarnya hanya orang yang berakal sehat yang dapat menerima pelajaran."</i> (QS. Az-Zumar: 9)</p><p>Ilmu membuat pekerjaan yang sama selesai jauh lebih cepat dan tepat. Algoritma yang baik adalah contoh nyata keutamaan ilmu.</p>
+</div><h2>Ringkasan</h2>
+<ul>
+<li>Linear O(n) untuk data kecil/tidak terurut. Biner O(log n) untuk data terurut.</li>
+<li>Bubble dan selection sort O(n²). sorted() O(n log n).</li>
+<li>Ukur waktu dengan time.perf_counter().</li>
+<li>Pilih algoritma sesuai ukuran dan kondisi data.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/id/grade-11/s1-ch-01.md">Edit halaman ini</a><a class="button" href="../../../pdf/ict-module-id-grade-11.pdf" download>Unduh PDF Kelas 11</a></div><div class="pager"><a class="button outline next" href="../s1-ch-02/">Berikutnya →</a></div></main><footer>Edisi 1 · 2026 · Disusun oleh <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

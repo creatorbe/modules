@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux Dasar: Mengenal Sistem Operasi Terbuka - Modul TIK Kelas 10 SMA</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="Modul TIK Kelas 10, Bab 9. Menjelaskan apa itu Linux dan perangkat lunak open source. Mengenal distribusi Linux dan kegunaannya. Memahami struktur folder…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-09/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-09/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-10/s1-ch-09/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Linux Dasar: Mengenal Sistem Operasi Terbuka - Modul TIK Kelas 10 SMA">
+<meta property="og:description" content="Modul TIK Kelas 10, Bab 9. Menjelaskan apa itu Linux dan perangkat lunak open source. Mengenal distribusi Linux dan kegunaannya. Memahami struktur folder…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-09/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-id.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-09/", "url": "https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-09/", "name": "Linux Dasar: Mengenal Sistem Operasi Terbuka - Modul TIK Kelas 10 SMA", "description": "Modul TIK Kelas 10, Bab 9. Menjelaskan apa itu Linux dan perangkat lunak open source. Mengenal distribusi Linux dan kegunaannya. Memahami struktur folder…", "inLanguage": "id", "image": "https://creatorbe.github.io/modules/ict/assets/cover-id.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/id/", "name": "Modul TIK Santri"}, "educationalLevel": "Kelas 10, SMA", "teaches": "Linux Dasar: Mengenal Sistem Operasi Terbuka"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Modul TIK Santri", "item": "https://creatorbe.github.io/modules/ict/id/"}, {"@type": "ListItem", "position": 2, "name": "Kelas 10", "item": "https://creatorbe.github.io/modules/ict/id/grade-10/"}, {"@type": "ListItem", "position": 3, "name": "Linux Dasar: Mengenal Sistem Operasi Terbuka - Modul TIK Kelas 10 SMA", "item": "https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-09/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">Modul TIK Santri</a><a href="../">Kelas 10</a><a class="language" lang="en" href="../../../en/grade-10/s1-ch-09/">English</a></nav></header><main><div class="head"><div class="kicker">Buku Materi · Kelas 10 · Semester 1 · Bab 9</div><h1>Linux Dasar: Mengenal Sistem Operasi Terbuka</h1><div class="badges"><span>☆ Pengayaan</span><span>Pilar: Sistem Komputer</span></div><div class="scroll"><table class="alok"><tr><td><b>Teori (40')</b></td><td>5' pembuka · 25' materi · 10' kuis kilat</td></tr><tr><td><b>Praktikum (40')</b></td><td>5' mengetik · 30' lembar praktikum · 5' simpan &amp; cek lisan</td></tr></table></div></div><h2>Target Bab</h2>
+<p>Setelah bab ini, kamu bisa:</p>
+<ol>
+<li>Menjelaskan apa itu Linux dan perangkat lunak open source.</li>
+<li>Mengenal distribusi Linux dan kegunaannya.</li>
+<li>Memahami struktur folder Linux.</li>
+<li>Memakai perintah dasar dan pengelola paket.</li>
+<li>Memahami hak akses file (permission).</li>
+</ol>
+<div class="box"><div class="t">Di dunia kerja</div>Sebagian besar server internet, superkomputer, dan perangkat Android berbasis Linux. Admin server dan DevOps engineer wajib menguasai Linux.</div><h2>1. Linux dan Open Source</h2>
+<ul>
+<li><b>Linux</b> adalah kernel (inti) sistem operasi yang dikembangkan bersama secara terbuka sejak 1991.</li>
+<li><b>Open source</b>: kode sumber boleh dilihat, dipelajari, diubah, dan dibagikan sesuai lisensinya (misal GPL).</li>
+<li>Contoh perangkat lunak open source yang sudah kita pakai: LibreOffice, Inkscape, GIMP, Audacity, Shotcut, Python, Git.</li>
+</ul>
+<div class="scroll"><table>
+<tr>
+<th style="width:35%">Distribusi (distro)</th>
+<th>Ciri</th>
+</tr>
+<tr>
+<td>Ubuntu / Linux Mint</td>
+<td>Ramah pemula, banyak dipakai di desktop</td>
+</tr>
+<tr>
+<td>Debian</td>
+<td>Stabil, banyak dipakai di server</td>
+</tr>
+<tr>
+<td>Fedora</td>
+<td>Teknologi terbaru</td>
+</tr>
+<tr>
+<td>Android</td>
+<td>Berbasis kernel Linux untuk HP</td>
+</tr>
+</table></div>
+<h2>2. Struktur Folder</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:25%">Folder</th>
+<th>Isi</th>
+</tr>
+<tr>
+<td><code>/</code></td>
+<td>Akar (root), puncak semua folder</td>
+</tr>
+<tr>
+<td><code>/home/ahmad</code></td>
+<td>Folder pribadi pengguna (seperti C:\Users\Ahmad)</td>
+</tr>
+<tr>
+<td><code>/etc</code></td>
+<td>File pengaturan sistem</td>
+</tr>
+<tr>
+<td><code>/usr/bin</code></td>
+<td>Program</td>
+</tr>
+<tr>
+<td><code>/tmp</code></td>
+<td>File sementara</td>
+</tr>
+</table></div>
+<p class="small">Tidak ada C: atau D:. Semua berada di bawah <code>/</code>. Huruf besar dan kecil dibedakan: <code>Tugas.txt</code> ≠ <code>tugas.txt</code>.</p><h2>3. Perintah Tambahan</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:40%">Perintah</th>
+<th>Fungsi</th>
+</tr>
+<tr>
+<td><code>sudo apt update</code> · <code>sudo apt install nama</code></td>
+<td>Memperbarui daftar dan memasang aplikasi (Debian/Ubuntu)</td>
+</tr>
+<tr>
+<td><code>sudo</code></td>
+<td>Menjalankan perintah sebagai admin (root). Hati-hati</td>
+</tr>
+<tr>
+<td><code>ls -l</code></td>
+<td>Melihat detail termasuk hak akses</td>
+</tr>
+<tr>
+<td><code>chmod +x skrip.sh</code></td>
+<td>Memberi izin eksekusi</td>
+</tr>
+<tr>
+<td><code>man ls</code></td>
+<td>Membaca manual perintah</td>
+</tr>
+</table></div>
+<h2>4. Hak Akses</h2>
+<pre class="code">-rwxr-xr--  1 ahmad santri  1024  skrip.sh
+ │  │  └─ lainnya : r-- (baca saja)
+ │  └──── grup    : r-x (baca, jalankan)
+ └─────── pemilik : rwx (baca, tulis, jalankan)</pre>
+<p class="small"><b>Cara mencoba di lab Windows:</b> Git Bash (perintah dasar), VirtualBox dengan Ubuntu (bila disediakan guru), atau WSL (Windows Subsystem for Linux) bila diizinkan.</p><h2>Cara Manual vs Cara dengan AI</h2>
+<div class="two"><div><div class="box"><div class="t">Cara manual (wajib dikuasai)</div>Coba perintah sendiri di Git Bash atau mesin virtual, dan baca manualnya dengan man.</div></div><div><div class="box"><div class="t">Cara dengan AI</div>Contoh prompt:<br><i>"Jelaskan arti -rw-r--r-- pada hasil ls -l di Linux dan bagaimana mengubahnya agar file bisa dijalankan pemiliknya."</i></div></div></div><p><b>Cek sebelum memakai jawaban AI:</b></p>
+<ol>
+<li>Jangan menjalankan perintah sudo dari AI tanpa paham, karena bisa merusak sistem.</li>
+<li>Cocokkan dengan man atau dokumentasi resmi distro.</li>
+<li>Uji di mesin virtual atau folder latihan.</li>
+</ol>
+<h2>Adab: Tidak Menyembunyikan Ilmu</h2>
+<div class="box adab"><div class="t">Tidak Menyembunyikan Ilmu</div><div class="arab">مَنْ سُئِلَ عَنْ عِلْمٍ عَلِمَهُ ثُمَّ كَتَمَهُ أُلْجِمَ يَوْمَ الْقِيَامَةِ بِلِجَامٍ مِنْ نَارٍ</div><p class="small" style="text-align:center"><i>"Barangsiapa ditanya tentang suatu ilmu yang ia ketahui lalu ia menyembunyikannya, maka ia akan dikekang pada hari kiamat dengan tali kekang dari api."</i> (HR. Abu Dawud no. 3658 dan At-Tirmidzi no. 2649; At-Tirmidzi berkata: hasan)</p><p>Semangat berbagi ilmu sejalan dengan gerakan open source. Kita juga wajib menghormati lisensi: menyebut pembuat dan mengikuti syarat pemakaiannya.</p>
+</div><h2>Ringkasan</h2>
+<ul>
+<li>Linux kernel terbuka. Open source: kode boleh dilihat, diubah, dibagikan sesuai lisensi.</li>
+<li>Distro: Ubuntu, Mint, Debian, Fedora. Android berbasis Linux.</li>
+<li>Semua folder di bawah /. Folder pribadi /home/nama. Huruf besar-kecil dibedakan.</li>
+<li>apt install, sudo, ls -l, chmod, man.</li>
+<li>Hak akses r w x untuk pemilik, grup, lainnya.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/id/grade-10/s1-ch-09.md">Edit halaman ini</a><a class="button" href="../../../pdf/ict-module-id-grade-10.pdf" download>Unduh PDF Kelas 10</a></div><div class="pager"><a class="button outline" href="../s1-ch-08/">← Sebelumnya</a><a class="button outline next" href="../s2-ch-01/">Berikutnya →</a></div></main><footer>Edisi 1 · 2026 · Disusun oleh <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

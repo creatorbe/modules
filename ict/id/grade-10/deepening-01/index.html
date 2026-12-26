@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statistika untuk Keputusan: Sebaran dan Korelasi - Modul TIK Kelas 10 SMA</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="Modul TIK Kelas 10, Pendalaman 1. Menghitung rata-rata, median, modus, jangkauan, dan simpangan baku. Memahami pengaruh pencilan (outlier) terhadap…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/id/grade-10/deepening-01/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-10/deepening-01/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-10/deepening-01/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Statistika untuk Keputusan: Sebaran dan Korelasi - Modul TIK Kelas 10 SMA">
+<meta property="og:description" content="Modul TIK Kelas 10, Pendalaman 1. Menghitung rata-rata, median, modus, jangkauan, dan simpangan baku. Memahami pengaruh pencilan (outlier) terhadap…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/id/grade-10/deepening-01/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-id.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/id/grade-10/deepening-01/", "url": "https://creatorbe.github.io/modules/ict/id/grade-10/deepening-01/", "name": "Statistika untuk Keputusan: Sebaran dan Korelasi - Modul TIK Kelas 10 SMA", "description": "Modul TIK Kelas 10, Pendalaman 1. Menghitung rata-rata, median, modus, jangkauan, dan simpangan baku. Memahami pengaruh pencilan (outlier) terhadap…", "inLanguage": "id", "image": "https://creatorbe.github.io/modules/ict/assets/cover-id.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/id/", "name": "Modul TIK Santri"}, "educationalLevel": "Kelas 10, SMA", "teaches": "Statistika untuk Keputusan: Sebaran dan Korelasi"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Modul TIK Santri", "item": "https://creatorbe.github.io/modules/ict/id/"}, {"@type": "ListItem", "position": 2, "name": "Kelas 10", "item": "https://creatorbe.github.io/modules/ict/id/grade-10/"}, {"@type": "ListItem", "position": 3, "name": "Statistika untuk Keputusan: Sebaran dan Korelasi - Modul TIK Kelas 10 SMA", "item": "https://creatorbe.github.io/modules/ict/id/grade-10/deepening-01/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">Modul TIK Santri</a><a href="../">Kelas 10</a><a class="language" lang="en" href="../../../en/grade-10/deepening-01/">English</a></nav></header><main><div class="head"><div class="kicker">Buku Materi · Kelas 10 · Pendalaman 1</div><h1>Statistika untuk Keputusan: Sebaran dan Korelasi</h1><div class="badges"><span>◆ Pendalaman (pilihan guru / belajar mandiri)</span><span>Pilar: Data dan Analisis</span></div><div class="scroll"><table class="alok"><tr><td><b>Teori (40')</b></td><td>Di kelas: 5' pembuka · 25' materi · 10' kuis kilat. Mandiri: ± 60' membaca contoh + latihan mandiri</td></tr><tr><td><b>Praktikum (40')</b></td><td>Di kelas: lembar praktikum (Bank Soal). Mandiri: kerjakan Level 1–2 lembar praktikum bila diberikan guru</td></tr><tr><td><b>Prasyarat</b></td><td>Buku ini Kelas 10: Pivot dan Visualisasi Data.</td></tr></table></div></div><h2>Target Bab</h2>
+<p>Setelah bab ini, kamu bisa:</p>
+<ol>
+<li>Menghitung rata-rata, median, modus, jangkauan, dan simpangan baku.</li>
+<li>Memahami pengaruh pencilan (outlier) terhadap rata-rata.</li>
+<li>Mengukur korelasi dan membaca arahnya.</li>
+<li>Menjelaskan kenapa korelasi tidak sama dengan sebab-akibat.</li>
+<li>Mengenali bias sampel dalam kesimpulan data.</li>
+</ol>
+<div class="box"><div class="t">Di dunia kerja</div>Keputusan di bisnis, kesehatan, pendidikan, dan pemerintahan didasarkan pada data. Analis yang paham statistika dasar tidak mudah tertipu angka dan tidak menyesatkan orang lain.</div><h2>1. Ukuran Pemusatan dan Sebaran</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:24%">Ukuran</th>
+<th style="width:46%">Arti</th>
+<th>Calc</th>
+</tr>
+<tr>
+<td>Rata-rata (mean)</td>
+<td>Jumlah ÷ banyak data</td>
+<td><code>=AVERAGE()</code></td>
+</tr>
+<tr>
+<td>Median</td>
+<td>Nilai tengah setelah diurutkan</td>
+<td><code>=MEDIAN()</code></td>
+</tr>
+<tr>
+<td>Modus</td>
+<td>Nilai yang paling sering muncul</td>
+<td><code>=MODE()</code></td>
+</tr>
+<tr>
+<td>Jangkauan</td>
+<td>Terbesar − terkecil</td>
+<td><code>=MAX()-MIN()</code></td>
+</tr>
+<tr>
+<td>Simpangan baku</td>
+<td>Rata-rata jauhnya data dari rata-rata</td>
+<td><code>=STDEVP()</code> (populasi)</td>
+</tr>
+</table></div>
+<h2>2. Pencilan</h2>
+<p>Data uang saku 7 santri: 50, 55, 60, 60, 65, 70, <b>500</b> (ribu). Rata-ratanya 122,9 ribu, padahal hampir semua di bawah 70 ribu. Median 60 ribu lebih menggambarkan kebanyakan santri. Bila ada pencilan, laporkan median juga.</p>
+<h2>3. Korelasi</h2>
+<p>Koefisien korelasi <b>r</b> bernilai −1 sampai 1. Mendekati 1: naik bersama. Mendekati −1: satu naik, yang lain turun. Mendekati 0: tidak ada hubungan garis lurus. Di Calc: <code>=CORREL(A2:A9;B2:B9)</code>. Di Python 3.10+: <code>statistics.correlation(x, y)</code>.</p>
+<h2>4. Korelasi Bukan Sebab</h2>
+<div class="box"><div class="t">Contoh klasik</div>Penjualan es teh berkorelasi dengan jumlah santri yang sakit kepala. Apakah es teh menyebabkan sakit kepala? Belum tentu. Bisa jadi keduanya disebabkan <b>cuaca panas</b> (variabel ketiga). Untuk membuktikan sebab perlu percobaan yang dirancang, bukan sekadar korelasi.</div><h2>5. Bias Sampel</h2>
+<p>Survei kepuasan kantin yang hanya ditanyakan kepada santri yang sedang jajan di kantin akan cenderung positif. Sampel harus mewakili seluruh kelompok.</p>
+<h2>Cara Manual vs Cara dengan AI</h2>
+<div class="two"><div><div class="box"><div class="t">Cara manual (wajib dikuasai)</div>Hitung rata-rata, median, dan korelasi di Calc sendiri, lalu tafsirkan dengan kata-katamu.</div></div><div><div class="box"><div class="t">Cara dengan AI</div>Contoh prompt:<br><i>"Data saya menunjukkan korelasi 0,8 antara jam main gawai dan nilai. Variabel ketiga apa saja yang mungkin menjelaskan hubungan ini?"</i></div></div></div><p><b>Cek sebelum memakai jawaban AI:</b></p>
+<ol>
+<li>Cek ulang perhitungan dengan Calc.</li>
+<li>Jangan menyimpulkan sebab-akibat hanya dari korelasi.</li>
+<li>Data santri asli tidak diunggah ke AI.</li>
+</ol>
+<h2>Adab: Larangan Menyimpulkan Sebab dari Kebetulan (Thiyarah)</h2>
+<div class="box adab"><div class="t">Larangan Menyimpulkan Sebab dari Kebetulan (Thiyarah)</div><div class="arab">الطِّيَرَةُ شِرْكٌ، الطِّيَرَةُ شِرْكٌ</div><p class="small" style="text-align:center"><i>"Thiyarah itu syirik, thiyarah itu syirik."</i> (HR. Abu Dawud no. 3910, At-Tirmidzi no. 1614; At-Tirmidzi berkata: hasan shahih)</p><p>Thiyarah adalah menganggap sial atau menyimpulkan nasib dari kejadian yang kebetulan, seperti arah terbang burung. Islam melarangnya karena menyandarkan sebab kepada yang bukan sebab. Pelajaran bagi pengolah data: jangan menetapkan sebab tanpa bukti yang sah, dan yakini bahwa segala sesuatu terjadi dengan takdir Allah.</p>
+</div><h2>Ringkasan</h2>
+<ul>
+<li>Mean, median, modus, jangkauan, simpangan baku.</li>
+<li>Pencilan menarik rata-rata. Laporkan median juga.</li>
+<li>Korelasi r: −1 sampai 1.</li>
+<li>Korelasi ≠ sebab. Waspadai variabel ketiga.</li>
+<li>Sampel harus mewakili.</li>
+</ul>
+<h2>Latihan Mandiri</h2>
+<ol>
+<li>Median dari 3, 9, 4, 7, 5?</li>
+<li>Data 10, 10, 12, 50. Mana yang lebih mewakili, mean atau median?</li>
+<li>r = −0,9 berarti?</li>
+<li>Penjualan payung dan jumlah orang basah berkorelasi. Variabel ketiganya?</li>
+</ol>
+<div class="lmk"><b>Kunci latihan mandiri</b> (cocokkan setelah mengerjakan): <b>1.</b> 5 · <b>2.</b> Median (11), karena 50 adalah pencilan. · <b>3.</b> Hubungan kuat berlawanan arah. · <b>4.</b> Hujan.</div><div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/id/grade-10/deepening-01.md">Edit halaman ini</a><a class="button" href="../../../pdf/ict-module-id-grade-10.pdf" download>Unduh PDF Kelas 10</a></div><div class="pager"><a class="button outline" href="../s2-ch-09/">← Sebelumnya</a><a class="button outline next" href="../deepening-02/">Berikutnya →</a></div></main><footer>Edisi 1 · 2026 · Disusun oleh <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

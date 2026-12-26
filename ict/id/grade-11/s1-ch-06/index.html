@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memakai API AI dalam Program Python - Modul TIK Kelas 11 SMA</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="Modul TIK Kelas 11, Bab 6. Menjelaskan konsep API dan format JSON. Memanggil API Ollama di server lab dari Python. Memakai system prompt dan riwayat…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-06/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-06/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-06/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Memakai API AI dalam Program Python - Modul TIK Kelas 11 SMA">
+<meta property="og:description" content="Modul TIK Kelas 11, Bab 6. Menjelaskan konsep API dan format JSON. Memanggil API Ollama di server lab dari Python. Memakai system prompt dan riwayat…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-06/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-id.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-06/", "url": "https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-06/", "name": "Memakai API AI dalam Program Python - Modul TIK Kelas 11 SMA", "description": "Modul TIK Kelas 11, Bab 6. Menjelaskan konsep API dan format JSON. Memanggil API Ollama di server lab dari Python. Memakai system prompt dan riwayat…", "inLanguage": "id", "image": "https://creatorbe.github.io/modules/ict/assets/cover-id.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/id/", "name": "Modul TIK Santri"}, "educationalLevel": "Kelas 11, SMA", "teaches": "Memakai API AI dalam Program Python"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Modul TIK Santri", "item": "https://creatorbe.github.io/modules/ict/id/"}, {"@type": "ListItem", "position": 2, "name": "Kelas 11", "item": "https://creatorbe.github.io/modules/ict/id/grade-11/"}, {"@type": "ListItem", "position": 3, "name": "Memakai API AI dalam Program Python - Modul TIK Kelas 11 SMA", "item": "https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-06/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">Modul TIK Santri</a><a href="../">Kelas 11</a><a class="language" lang="en" href="../../../en/grade-11/s1-ch-06/">English</a></nav></header><main><div class="head"><div class="kicker">Buku Materi · Kelas 11 · Semester 1 · Bab 6</div><h1>Memakai API AI dalam Program Python</h1><div class="badges"><span>★ Inti</span><span>Pilar: Kecerdasan Artifisial</span></div><div class="scroll"><table class="alok"><tr><td><b>Teori (40')</b></td><td>5' pembuka · 25' materi · 10' kuis kilat</td></tr><tr><td><b>Praktikum (40')</b></td><td>5' mengetik · 30' lembar praktikum · 5' simpan &amp; cek lisan</td></tr></table></div></div><h2>Target Bab</h2>
+<p>Setelah bab ini, kamu bisa:</p>
+<ol>
+<li>Menjelaskan konsep API dan format JSON.</li>
+<li>Memanggil API Ollama di server lab dari Python.</li>
+<li>Memakai system prompt dan riwayat percakapan.</li>
+<li>Menangani error dan waktu tunggu.</li>
+<li>Menjaga keamanan kunci API dan data pengguna.</li>
+</ol>
+<div class="box"><div class="t">Di dunia kerja</div>Banyak aplikasi modern menambahkan fitur AI dengan memanggil API. Programmer yang bisa mengintegrasikan AI secara aman dan bertanggung jawab sangat dicari.</div><h2>1. API dan JSON</h2>
+<p><b>API</b> (Application Programming Interface) adalah "pintu" agar program bisa meminta layanan program lain. Data dikirim dan diterima dalam format <b>JSON</b>, mirip dictionary Python.</p>
+<pre class="code">{"model": "qwen2.5:3b", "prompt": "Apa itu algoritma?", "stream": false}</pre>
+<h2>2. Memanggil Ollama dari Python</h2>
+<pre class="code">import json, urllib.request
+
+SERVER = "http://192.168.10.5:11434"     # ganti dengan IP server lab
+
+def tanya(prompt, model="qwen2.5:3b"):
+    data = json.dumps({"model": model, "prompt": prompt, "stream": False}).encode()
+    req = urllib.request.Request(SERVER + "/api/generate", data=data,
+                                 headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        return json.loads(r.read())["response"]
+
+print(tanya("Jelaskan algoritma dalam 2 kalimat."))</pre>
+<p class="small">Contoh ini memakai pustaka bawaan (urllib), tanpa pip. Bisa juga dengan pustaka <code>requests</code>. Nama model mengikuti model yang terpasang di server (cek dengan guru).</p><h2>3. Chat dengan System Prompt</h2>
+<pre class="code">pesan = [{"role": "system", "content": "Kamu asisten belajar santri. Jawab singkat, sopan, "
+                                         "dan katakan 'saya tidak tahu' bila tidak yakin."},
+         {"role": "user", "content": "Apa beda RAM dan SSD?"}]
+data = json.dumps({"model": "qwen2.5:3b", "messages": pesan, "stream": False}).encode()
+# kirim ke SERVER + "/api/chat", jawaban ada di ["message"]["content"]</pre>
+<ul>
+<li><b>System prompt</b>: aturan perilaku asisten.</li>
+<li>Simpan riwayat (list pesan) agar asisten "ingat" percakapan, tetapi perhatikan batas konteks.</li>
+</ul>
+<h2>4. Keamanan dan Etika</h2>
+<ul>
+<li>Tangani error: server mati, waktu habis (try/except, timeout).</li>
+<li>Layanan AI berbayar memakai <b>kunci API</b>: simpan di variabel lingkungan atau file terpisah, <b>jangan</b> ditulis di kode atau diunggah ke GitHub.</li>
+<li>Jangan mengirim data pribadi pengguna ke layanan AI tanpa izin.</li>
+<li>Beri tahu pengguna bahwa jawaban berasal dari AI dan bisa salah.</li>
+</ul>
+<h2>Cara Manual vs Cara dengan AI</h2>
+<div class="two"><div><div class="box"><div class="t">Cara manual (wajib dikuasai)</div>Pahami struktur JSON permintaan dan jawaban dengan mencetaknya, sebelum membuat fitur yang rumit.</div></div><div><div class="box"><div class="t">Cara dengan AI</div>Contoh prompt:<br><i>"Program Python saya memanggil API Ollama dan error 'URLError: Connection refused'. Apa kemungkinan penyebabnya di jaringan lokal?"</i></div></div></div><p><b>Cek sebelum memakai jawaban AI:</b></p>
+<ol>
+<li>Cek IP server, port 11434, dan apakah server mengizinkan akses dari LAN (OLLAMA_HOST).</li>
+<li>Tanyakan ke guru sebelum mengubah pengaturan server.</li>
+<li>Jangan menempel kunci API ke AI atau ke kode yang dibagikan.</li>
+</ol>
+<h2>Adab: Serahkan Urusan kepada Ahlinya</h2>
+<div class="box adab"><div class="t">Serahkan Urusan kepada Ahlinya</div><div class="arab">إِذَا وُسِّدَ الْأَمْرُ إِلَى غَيْرِ أَهْلِهِ فَانْتَظِرِ السَّاعَةَ</div><p class="small" style="text-align:center"><i>"Apabila suatu urusan diserahkan kepada yang bukan ahlinya, maka tunggulah kehancurannya (hari kiamat)."</i> (HR. Al-Bukhari no. 59)</p><p>Menyerahkan keputusan penting (hukum agama, kesehatan, keuangan) sepenuhnya kepada AI berarti menyerahkan urusan kepada yang bukan ahlinya. Rancang aplikasi AI yang tetap melibatkan manusia ahli untuk keputusan penting.</p>
+</div><h2>Ringkasan</h2>
+<ul>
+<li>API: pintu antar-program, data dalam JSON.</li>
+<li>Ollama: POST /api/generate (prompt) atau /api/chat (messages).</li>
+<li>System prompt mengatur perilaku, riwayat pesan untuk percakapan.</li>
+<li>try/except dan timeout untuk error.</li>
+<li>Kunci API jangan di kode. Data pribadi jangan dikirim tanpa izin.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/id/grade-11/s1-ch-06.md">Edit halaman ini</a><a class="button" href="../../../pdf/ict-module-id-grade-11.pdf" download>Unduh PDF Kelas 11</a></div><div class="pager"><a class="button outline" href="../s1-ch-05/">← Sebelumnya</a><a class="button outline next" href="../s1-ch-07/">Berikutnya →</a></div></main><footer>Edisi 1 · 2026 · Disusun oleh <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

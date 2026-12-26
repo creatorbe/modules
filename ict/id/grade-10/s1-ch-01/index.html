@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistem Komputer: Biner dan Representasi Data - Modul TIK Kelas 10 SMA</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="Modul TIK Kelas 10, Bab 1. Menjelaskan kenapa komputer memakai bilangan biner. Mengubah bilangan desimal ↔ biner ↔ heksadesimal. Menjelaskan cara huruf…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-01/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-01/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-10/s1-ch-01/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Sistem Komputer: Biner dan Representasi Data - Modul TIK Kelas 10 SMA">
+<meta property="og:description" content="Modul TIK Kelas 10, Bab 1. Menjelaskan kenapa komputer memakai bilangan biner. Mengubah bilangan desimal ↔ biner ↔ heksadesimal. Menjelaskan cara huruf…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-01/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-id.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-01/", "url": "https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-01/", "name": "Sistem Komputer: Biner dan Representasi Data - Modul TIK Kelas 10 SMA", "description": "Modul TIK Kelas 10, Bab 1. Menjelaskan kenapa komputer memakai bilangan biner. Mengubah bilangan desimal ↔ biner ↔ heksadesimal. Menjelaskan cara huruf…", "inLanguage": "id", "image": "https://creatorbe.github.io/modules/ict/assets/cover-id.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/id/", "name": "Modul TIK Santri"}, "educationalLevel": "Kelas 10, SMA", "teaches": "Sistem Komputer: Biner dan Representasi Data"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Modul TIK Santri", "item": "https://creatorbe.github.io/modules/ict/id/"}, {"@type": "ListItem", "position": 2, "name": "Kelas 10", "item": "https://creatorbe.github.io/modules/ict/id/grade-10/"}, {"@type": "ListItem", "position": 3, "name": "Sistem Komputer: Biner dan Representasi Data - Modul TIK Kelas 10 SMA", "item": "https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-01/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">Modul TIK Santri</a><a href="../">Kelas 10</a><a class="language" lang="en" href="../../../en/grade-10/s1-ch-01/">English</a></nav></header><main><div class="head"><div class="kicker">Buku Materi · Kelas 10 · Semester 1 · Bab 1</div><h1>Sistem Komputer: Biner dan Representasi Data</h1><div class="badges"><span>★ Inti</span><span>Pilar: Sistem Komputer</span></div><div class="scroll"><table class="alok"><tr><td><b>Teori (40')</b></td><td>5' pembuka · 25' materi · 10' kuis kilat</td></tr><tr><td><b>Praktikum (40')</b></td><td>5' mengetik · 30' lembar praktikum · 5' simpan &amp; cek lisan</td></tr></table></div></div><h2>Target Bab</h2>
+<p>Setelah bab ini, kamu bisa:</p>
+<ol>
+<li>Menjelaskan kenapa komputer memakai bilangan biner.</li>
+<li>Mengubah bilangan desimal ↔ biner ↔ heksadesimal.</li>
+<li>Menjelaskan cara huruf disimpan (ASCII dan Unicode/UTF-8).</li>
+<li>Menjelaskan cara warna dan gambar disimpan (RGB, piksel).</li>
+<li>Menghitung ukuran data teks, gambar, dan suara.</li>
+</ol>
+<div class="box"><div class="t">Di dunia kerja</div>Pemahaman representasi data adalah dasar bagi programmer, ahli jaringan, desainer digital, dan ilmuwan data. Kesalahan memahami ukuran data bisa membuat sistem lambat atau mahal.</div><h2>1. Kenapa Biner?</h2>
+<p>Komputer tersusun dari miliaran saklar elektronik (transistor) yang hanya punya dua keadaan: <b>mati (0)</b> dan <b>hidup (1)</b>. Satu digit biner disebut <b>bit</b>. 8 bit = 1 <b>byte</b>.</p>
+<h2>2. Desimal ↔ Biner</h2>
+<div class="two"><div><div class="scroll"><table class="mini"><tr><th>Posisi</th><th>128</th><th>64</th><th>32</th><th>16</th><th>8</th><th>4</th><th>2</th><th>1</th></tr><tr><td>13 =</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>200 =</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr></table></div></div><div><ul>
+<li><b>Desimal → biner</b>: kurangi dengan nilai posisi terbesar yang muat, tulis 1, lanjutkan; atau bagi 2 berulang dan baca sisanya dari bawah.</li>
+<li><b>Biner → desimal</b>: jumlahkan nilai posisi yang berisi 1. <code>1101</code> = 8 + 4 + 1 = 13.</li>
+<li>8 bit bisa menyimpan 0–255 (2<sup>8</sup> = 256 nilai).</li>
+</ul>
+</div></div><p><b>Heksadesimal</b> (basis 16: 0–9, A–F) menyingkat 4 bit menjadi 1 digit: <code>1100 1000</code> = <code>C8</code> = 200. Dipakai untuk kode warna dan alamat memori.</p>
+<h2>3. Huruf: ASCII dan Unicode</h2>
+<div class="two"><div><div class="scroll"><table>
+<tr>
+<th>Karakter</th>
+<th>Kode desimal</th>
+<th>Biner</th>
+</tr>
+<tr>
+<td>A</td>
+<td>65</td>
+<td>01000001</td>
+</tr>
+<tr>
+<td>a</td>
+<td>97</td>
+<td>01100001</td>
+</tr>
+<tr>
+<td>0</td>
+<td>48</td>
+<td>00110000</td>
+</tr>
+<tr>
+<td>spasi</td>
+<td>32</td>
+<td>00100000</td>
+</tr>
+</table></div>
+</div><div><p><b>ASCII</b> hanya 128 karakter (huruf Latin). <b>Unicode</b> mencakup semua aksara dunia, termasuk Arab: huruf <span class="arin">ب</span> = U+0628. <b>UTF-8</b> menyimpan huruf Latin dalam 1 byte dan huruf Arab dalam 2 byte.</p>
+</div></div><h2>4. Warna dan Gambar</h2>
+<ul>
+<li>Setiap <b>piksel</b> menyimpan warna sebagai campuran <b>Merah, Hijau, Biru (RGB)</b>, masing-masing 0–255 (1 byte).</li>
+<li>Kode warna web <code>#1D6B57</code> = R <code>1D</code> (29), G <code>6B</code> (107), B <code>57</code> (87).</li>
+<li>Ukuran gambar mentah = lebar × tinggi × 3 byte. Foto 1920 × 1080 ≈ 6,2 MB sebelum dikompres. Format JPG/PNG mengecilkannya.</li>
+</ul>
+<h2>5. Menghitung Ukuran Data</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:20%">Data</th>
+<th style="width:40%">Rumus</th>
+<th>Contoh</th>
+</tr>
+<tr>
+<td>Teks</td>
+<td>jumlah karakter × byte per karakter</td>
+<td>1.000 huruf Latin ≈ 1.000 byte ≈ 1 KB</td>
+</tr>
+<tr>
+<td>Gambar mentah</td>
+<td>lebar × tinggi × 3 byte</td>
+<td>800 × 600 × 3 = 1.440.000 byte</td>
+</tr>
+<tr>
+<td>Suara (WAV)</td>
+<td>sample rate × byte per sampel × kanal × detik</td>
+<td>44.100 × 2 × 2 × 60 ≈ 10,6 MB per menit</td>
+</tr>
+</table></div>
+<h2>Cara Manual vs Cara dengan AI</h2>
+<div class="two"><div><div class="box"><div class="t">Cara manual (wajib dikuasai)</div>Latih konversi dengan tangan sampai lancar. Pemahaman ini dipakai terus di jaringan dan pemrograman.</div></div><div><div class="box"><div class="t">Cara dengan AI</div>Contoh prompt:<br><i>"Jelaskan dengan bahasa sederhana kenapa huruf Arab membutuhkan 2 byte di UTF-8 sedangkan huruf Latin hanya 1 byte."</i></div></div></div><p><b>Cek sebelum memakai jawaban AI:</b></p>
+<ol>
+<li>Cek ulang konversi angka dengan Calculator Windows (mode Programmer).</li>
+<li>AI kadang salah menghitung angka besar. Hitung sendiri.</li>
+<li>Cocokkan dengan tabel di materi.</li>
+</ol>
+<h2>Adab: Segala Sesuatu dengan Ukuran</h2>
+<div class="box adab"><div class="t">Segala Sesuatu dengan Ukuran</div><div class="arab">إِنَّا كُلَّ شَيْءٍ خَلَقْنَاهُ بِقَدَرٍ</div><p class="small" style="text-align:center"><i>"Sesungguhnya Kami menciptakan segala sesuatu menurut ukuran."</i> (QS. Al-Qamar: 49)</p><p>Segala ciptaan Allah memiliki takaran yang tepat. Belajar representasi data melatih ketelitian dalam ukuran: satu bit yang salah bisa mengubah huruf, warna, atau angka.</p>
+</div><h2>Ringkasan</h2>
+<ul>
+<li>Bit 0/1, 8 bit = 1 byte = 0–255.</li>
+<li>Desimal ↔ biner dengan nilai posisi 128-64-32-16-8-4-2-1.</li>
+<li>Heksadesimal: 4 bit = 1 digit (0–F).</li>
+<li>ASCII 128 karakter, Unicode semua aksara, UTF-8: Latin 1 byte, Arab 2 byte.</li>
+<li>Piksel RGB 3 byte. Ukuran gambar mentah = lebar × tinggi × 3.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/id/grade-10/s1-ch-01.md">Edit halaman ini</a><a class="button" href="../../../pdf/ict-module-id-grade-10.pdf" download>Unduh PDF Kelas 10</a></div><div class="pager"><a class="button outline next" href="../s1-ch-02/">Berikutnya →</a></div></main><footer>Edisi 1 · 2026 · Disusun oleh <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

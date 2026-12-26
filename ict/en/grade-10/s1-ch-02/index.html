@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Command Line: CMD and Git Bash - ICT Module Grade 10 Senior High</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="ICT Module Grade 10, Chapter 2. Explain what a command-line interface is for. Move between folders and list contents with commands. Create, copy, move, and…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/en/grade-10/s1-ch-02/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-10/s1-ch-02/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-02/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Command Line: CMD and Git Bash - ICT Module Grade 10 Senior High">
+<meta property="og:description" content="ICT Module Grade 10, Chapter 2. Explain what a command-line interface is for. Move between folders and list contents with commands. Create, copy, move, and…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/en/grade-10/s1-ch-02/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/en/grade-10/s1-ch-02/", "url": "https://creatorbe.github.io/modules/ict/en/grade-10/s1-ch-02/", "name": "The Command Line: CMD and Git Bash - ICT Module Grade 10 Senior High", "description": "ICT Module Grade 10, Chapter 2. Explain what a command-line interface is for. Move between folders and list contents with commands. Create, copy, move, and…", "inLanguage": "en", "image": "https://creatorbe.github.io/modules/ict/assets/cover-en.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/en/", "name": "ICT Module for Santri"}, "educationalLevel": "Grade 10, Senior High", "teaches": "The Command Line: CMD and Git Bash"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ICT Module for Santri", "item": "https://creatorbe.github.io/modules/ict/en/"}, {"@type": "ListItem", "position": 2, "name": "Grade 10", "item": "https://creatorbe.github.io/modules/ict/en/grade-10/"}, {"@type": "ListItem", "position": 3, "name": "The Command Line: CMD and Git Bash - ICT Module Grade 10 Senior High", "item": "https://creatorbe.github.io/modules/ict/en/grade-10/s1-ch-02/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">ICT Module for Santri</a><a href="../">Grade 10</a><a class="language" lang="id" href="../../../id/grade-10/s1-ch-02/">Bahasa Indonesia</a></nav></header><main><div class="head"><div class="kicker">Learning Book · Grade 10 · Semester 1 · Chapter 2</div><h1>The Command Line: CMD and Git Bash</h1><div class="badges"><span>★ Core</span><span>⇄ May be combined with Chapter 3</span><span>Strand: Computer Systems</span></div><div class="scroll"><table class="alok"><tr><td><b>Theory (40')</b></td><td>5' opening · 25' lesson · 10' quick quiz</td></tr><tr><td><b>Practicum (40')</b></td><td>5' typing · 30' practicum sheet · 5' save &amp; oral check</td></tr></table></div></div><h2>Chapter Goals</h2>
+<p>After this chapter, you can:</p>
+<ol>
+<li>Explain what a command-line interface is for.</li>
+<li>Move between folders and list contents with commands.</li>
+<li>Create, copy, move, and delete files with commands.</li>
+<li>Use equivalent commands in CMD (Windows) and Bash (Linux/Git Bash).</li>
+<li>Work carefully with dangerous commands.</li>
+</ol>
+<div class="box"><div class="t">In the workplace</div>Server admins, programmers, and data specialists work in the terminal every day because it is faster, can be automated, and is used on servers with no graphical display.</div><h2>1. Why the Command Line?</h2>
+<ul>
+<li>Faster for repetitive work (e.g. renaming 100 files).</li>
+<li>Servers on the internet usually have no graphical display.</li>
+<li>Many programmer tools (Git, Python, pip) run from the terminal.</li>
+</ul>
+<p class="small">In the lab: <b>Command Prompt</b> (Start → cmd) and <b>Git Bash</b> (installed with Git for Windows, using Linux-style commands).</p><h2>2. Equivalent Commands</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:28%">Task</th>
+<th style="width:36%">CMD (Windows)</th>
+<th>Bash (Git Bash/Linux)</th>
+</tr>
+<tr>
+<td>Show current location</td>
+<td><code>cd</code></td>
+<td><code>pwd</code></td>
+</tr>
+<tr>
+<td>List folder contents</td>
+<td><code>dir</code></td>
+<td><code>ls</code> / <code>ls -l</code></td>
+</tr>
+<tr>
+<td>Change folder</td>
+<td><code>cd Documents</code> · <code>cd ..</code></td>
+<td><code>cd Documents</code> · <code>cd ..</code></td>
+</tr>
+<tr>
+<td>Make a folder</td>
+<td><code>mkdir practice</code></td>
+<td><code>mkdir practice</code></td>
+</tr>
+<tr>
+<td>Create a file with text</td>
+<td><code>echo hello &gt; a.txt</code></td>
+<td><code>echo hello &gt; a.txt</code></td>
+</tr>
+<tr>
+<td>Show file contents</td>
+<td><code>type a.txt</code></td>
+<td><code>cat a.txt</code></td>
+</tr>
+<tr>
+<td>Copy</td>
+<td><code>copy a.txt b.txt</code></td>
+<td><code>cp a.txt b.txt</code></td>
+</tr>
+<tr>
+<td>Move/rename</td>
+<td><code>move a.txt c.txt</code> · <code>ren</code></td>
+<td><code>mv a.txt c.txt</code></td>
+</tr>
+<tr>
+<td>Delete a file</td>
+<td><code>del b.txt</code></td>
+<td><code>rm b.txt</code></td>
+</tr>
+<tr>
+<td>Clear the screen</td>
+<td><code>cls</code></td>
+<td><code>clear</code></td>
+</tr>
+</table></div>
+<h2>3. Useful Tricks</h2>
+<ul>
+<li><b>Tab</b>: completes file/folder names automatically.</li>
+<li><b>Up arrow</b>: recalls the previous command.</li>
+<li><code>&gt;</code> writes to a file (overwrites), <code>&gt;&gt;</code> appends to the end of a file.</li>
+<li>Names with spaces go in quotes: <code>cd "ICT Tasks"</code>.</li>
+<li><code>*</code> means everything: <code>dir *.txt</code> · <code>ls *.txt</code>.</li>
+</ul>
+<div class="box warn"><div class="t">Warning</div>Delete commands in the terminal <b>do not go to the Recycle Bin</b>. Never run commands from the internet or AI that you do not understand, especially those containing <code>del /s</code>, <code>rm -rf</code>, <code>format</code>.</div><h2>Manual Way vs AI Way</h2>
+<div class="two"><div><div class="box"><div class="t">Manual way (must be mastered)</div>Type every command yourself and watch the result. Memorise the core commands.</div></div><div><div class="box"><div class="t">AI way</div>Example prompt:<br><i>"Explain what the following Bash commands do before I run them, line by line: [commands]."</i></div></div></div><p><b>Check before using an AI answer:</b></p>
+<ol>
+<li>Do not run commands you do not understand, even if AI says they are safe.</li>
+<li>Test in a practice folder, not in important folders.</li>
+<li>Check whether the command is for CMD or Bash.</li>
+</ol>
+<h2>Adab: Calm and Unhurried</h2>
+<div class="box adab"><div class="t">Calm and Unhurried</div><div class="arab">إِنَّ فِيكَ خَصْلَتَيْنِ يُحِبُّهُمَا اللَّهُ: الْحِلْمُ وَالْأَنَاةُ</div><p class="small" style="text-align:center"><i>"You have two qualities that Allah loves: forbearance and deliberateness."</i> (Narrated by Muslim no. 17)</p><p>The Prophet ﷺ praised not rushing. In the terminal, one command typed in haste can delete many files. Read it again before pressing Enter.</p>
+</div><h2>Summary</h2>
+<ul>
+<li>CMD: cd, dir, mkdir, copy, move, del, type, cls.</li>
+<li>Bash: pwd, ls, cd, mkdir, cp, mv, rm, cat, clear.</li>
+<li>Tab completes names, the up arrow recalls the previous command.</li>
+<li>&gt; overwrites, &gt;&gt; appends.</li>
+<li>Deleting in the terminal does not use the Recycle Bin.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/en/grade-10/s1-ch-02.md">Edit this page</a><a class="button" href="../../../pdf/ict-module-en-grade-10.pdf" download>Download PDF Grade 10</a></div><div class="pager"><a class="button outline" href="../s1-ch-01/">← Previous</a><a class="button outline next" href="../s1-ch-03/">Next →</a></div></main><footer>Edition 1 · 2026 · Compiled by <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

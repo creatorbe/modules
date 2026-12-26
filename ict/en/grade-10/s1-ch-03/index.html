@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the Internet Works: TCP/IP, DNS, and HTTP - ICT Module Grade 10 Senior High</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="ICT Module Grade 10, Chapter 3. Explain the TCP/IP layer model simply. Explain the roles of IP addresses, ports, and data packets. Explain the DNS process…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/en/grade-10/s1-ch-03/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-10/s1-ch-03/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-03/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How the Internet Works: TCP/IP, DNS, and HTTP - ICT Module Grade 10 Senior High">
+<meta property="og:description" content="ICT Module Grade 10, Chapter 3. Explain the TCP/IP layer model simply. Explain the roles of IP addresses, ports, and data packets. Explain the DNS process…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/en/grade-10/s1-ch-03/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/en/grade-10/s1-ch-03/", "url": "https://creatorbe.github.io/modules/ict/en/grade-10/s1-ch-03/", "name": "How the Internet Works: TCP/IP, DNS, and HTTP - ICT Module Grade 10 Senior High", "description": "ICT Module Grade 10, Chapter 3. Explain the TCP/IP layer model simply. Explain the roles of IP addresses, ports, and data packets. Explain the DNS process…", "inLanguage": "en", "image": "https://creatorbe.github.io/modules/ict/assets/cover-en.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/en/", "name": "ICT Module for Santri"}, "educationalLevel": "Grade 10, Senior High", "teaches": "How the Internet Works: TCP/IP, DNS, and HTTP"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ICT Module for Santri", "item": "https://creatorbe.github.io/modules/ict/en/"}, {"@type": "ListItem", "position": 2, "name": "Grade 10", "item": "https://creatorbe.github.io/modules/ict/en/grade-10/"}, {"@type": "ListItem", "position": 3, "name": "How the Internet Works: TCP/IP, DNS, and HTTP - ICT Module Grade 10 Senior High", "item": "https://creatorbe.github.io/modules/ict/en/grade-10/s1-ch-03/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">ICT Module for Santri</a><a href="../">Grade 10</a><a class="language" lang="id" href="../../../id/grade-10/s1-ch-03/">Bahasa Indonesia</a></nav></header><main><div class="head"><div class="kicker">Learning Book · Grade 10 · Semester 1 · Chapter 3</div><h1>How the Internet Works: TCP/IP, DNS, and HTTP</h1><div class="badges"><span>★ Core</span><span>Strand: Networks and the Internet</span></div><div class="scroll"><table class="alok"><tr><td><b>Theory (40')</b></td><td>5' opening · 25' lesson · 10' quick quiz</td></tr><tr><td><b>Practicum (40')</b></td><td>5' typing · 30' practicum sheet · 5' save &amp; oral check</td></tr></table></div></div><h2>Chapter Goals</h2>
+<p>After this chapter, you can:</p>
+<ol>
+<li>Explain the TCP/IP layer model simply.</li>
+<li>Explain the roles of IP addresses, ports, and data packets.</li>
+<li>Explain the DNS process from domain name to IP address.</li>
+<li>Explain HTTP requests and responses and status codes.</li>
+<li>Use nslookup, ping, and tracert for diagnosis.</li>
+</ol>
+<div class="box"><div class="t">In the workplace</div>Network engineers, web developers, and security specialists must understand how data travels across the internet. This also helps solve "the site won't open" problems.</div><h2>1. TCP/IP Layers (Simplified)</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:20%">Layer</th>
+<th style="width:40%">Task</th>
+<th>Example</th>
+</tr>
+<tr>
+<td>Application</td>
+<td>The services users use</td>
+<td>HTTP/HTTPS (web), DNS, SMTP (email)</td>
+</tr>
+<tr>
+<td>Transport</td>
+<td>Splits data into packets and ensures they arrive intact</td>
+<td>TCP (reliable), UDP (fast, for video/games)</td>
+</tr>
+<tr>
+<td>Internet</td>
+<td>Sends packets to the destination address</td>
+<td>IP (addresses), routers</td>
+</tr>
+<tr>
+<td>Network access</td>
+<td>Sends signals over the physical medium</td>
+<td>LAN cable, WiFi, fibre</td>
+</tr>
+</table></div>
+<p>Like sending a parcel by post: the letter's content (application) → split up and numbered (transport) → given a destination address (internet) → carried by lorry/courier (network access).</p>
+<h2>2. IP Addresses and Ports</h2>
+<ul>
+<li>An <b>IP address</b> identifies a computer. IPv4: 4 numbers 0–255 (<code>142.250.4.100</code>). IPv6 is longer because IPv4 addresses have nearly run out.</li>
+<li>A <b>port</b> identifies a service on that computer: 80 (HTTP), 443 (HTTPS), 53 (DNS), 22 (SSH).</li>
+<li>Local IPs (<code>192.168.x.x</code>) only apply within the LAN. The router translates them to a public IP (NAT).</li>
+</ul>
+<h2>3. DNS: The Internet's Phone Book</h2>
+<div class="flow"><div class="fbox">Type <b>kemenag.go.id</b></div><div class="farrow">→</div><div class="fbox">Ask a DNS server</div><div class="farrow">→</div><div class="fbox">DNS answers with the IP address</div><div class="farrow">→</div><div class="fbox">The browser contacts that IP</div></div><p>The command <code>nslookup kemenag.go.id</code> shows that domain's IP address.</p>
+<h2>4. HTTP: The Language of the Web</h2>
+<div class="two"><div><pre class="code">Request:
+GET /news HTTP/1.1
+Host: example.sch.id
+
+Response:
+HTTP/1.1 200 OK
+Content-Type: text/html
+&lt;html&gt;…&lt;/html&gt;</pre>
+</div><div><div class="scroll"><table>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+</tr>
+<tr>
+<td>200</td>
+<td>OK, success</td>
+</tr>
+<tr>
+<td>301/302</td>
+<td>Moved (redirect)</td>
+</tr>
+<tr>
+<td>403</td>
+<td>Forbidden</td>
+</tr>
+<tr>
+<td>404</td>
+<td>Not found</td>
+</tr>
+<tr>
+<td>500</td>
+<td>Server error</td>
+</tr>
+</table></div>
+</div></div><p><b>HTTPS</b> = encrypted HTTP (the padlock in the browser), so the data cannot be read by anyone along the way.</p>
+<h2>5. Diagnostic Tools</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:30%">Command</th>
+<th>Function</th>
+</tr>
+<tr>
+<td><code>ping site.id</code></td>
+<td>Check connectivity and round-trip time (ms)</td>
+</tr>
+<tr>
+<td><code>nslookup site.id</code></td>
+<td>Check DNS: domain → IP</td>
+</tr>
+<tr>
+<td><code>tracert site.id</code></td>
+<td>See the routers a packet passes through</td>
+</tr>
+<tr>
+<td><code>ipconfig /flushdns</code></td>
+<td>Clear the computer's DNS cache (needs admin rights)</td>
+</tr>
+</table></div>
+<p class="small">You can also see HTTP requests in the browser: press <b>F12</b> → the <b>Network</b> tab, then reload the page.</p><h2>Manual Way vs AI Way</h2>
+<div class="two"><div><div class="box"><div class="t">Manual way (must be mastered)</div>Draw the journey of data from the browser to the server and back yourself.</div></div><div><div class="box"><div class="t">AI way</div>Example prompt:<br><i>"Explain step by step what happens from the moment I type a site address in the browser until the page appears, for a senior high student."</i></div></div></div><p><b>Check before using an AI answer:</b></p>
+<ol>
+<li>Compare with the material: are the DNS, TCP, HTTP, and rendering steps there?</li>
+<li>Prove some steps with nslookup and F12 → Network.</li>
+<li>AI may oversimplify. Ask about the unclear parts.</li>
+</ol>
+<h2>Adab: Connected to Know One Another</h2>
+<div class="box adab"><div class="t">Connected to Know One Another</div><div class="arab">يَا أَيُّهَا النَّاسُ إِنَّا خَلَقْنَاكُم مِّن ذَكَرٍ وَأُنثَىٰ وَجَعَلْنَاكُمْ شُعُوبًا وَقَبَائِلَ لِتَعَارَفُوا ۚ إِنَّ أَكْرَمَكُمْ عِندَ اللَّهِ أَتْقَاكُمْ</div><p class="small" style="text-align:center"><i>"O mankind, indeed We created you from a male and a female and made you peoples and tribes so that you may know one another. Indeed, the most noble of you in the sight of Allah is the most righteous of you."</i> (Qur'an, Al-Hujurat: 13)</p><p>The internet connects nations. Use it to know one another, learn, and do good, not to belittle other nations or tribes.</p>
+</div><h2>Summary</h2>
+<ul>
+<li>Layers: application, transport (TCP/UDP), internet (IP), network access.</li>
+<li>IP identifies a computer, a port identifies a service (80, 443, 53).</li>
+<li>DNS translates domain names into IPs.</li>
+<li>HTTP request-response, codes 200, 404, 500. HTTPS is encrypted.</li>
+<li>ping, nslookup, tracert, F12 → Network.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/en/grade-10/s1-ch-03.md">Edit this page</a><a class="button" href="../../../pdf/ict-module-en-grade-10.pdf" download>Download PDF Grade 10</a></div><div class="pager"><a class="button outline" href="../s1-ch-02/">← Previous</a><a class="button outline next" href="../s1-ch-04/">Next →</a></div></main><footer>Edition 1 · 2026 · Compiled by <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

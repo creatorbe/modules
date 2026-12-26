@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Membangun Chatbot FAQ Pesantren - Modul TIK Kelas 12 SMA</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="Modul TIK Kelas 12, Bab 1. Menjelaskan arsitektur chatbot berbasis pengetahuan (RAG sederhana). Menyiapkan basis pengetahuan FAQ yang benar dan…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/id/grade-12/s1-ch-01/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-12/s1-ch-01/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-12/s1-ch-01/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Membangun Chatbot FAQ Pesantren - Modul TIK Kelas 12 SMA">
+<meta property="og:description" content="Modul TIK Kelas 12, Bab 1. Menjelaskan arsitektur chatbot berbasis pengetahuan (RAG sederhana). Menyiapkan basis pengetahuan FAQ yang benar dan…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/id/grade-12/s1-ch-01/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-id.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/id/grade-12/s1-ch-01/", "url": "https://creatorbe.github.io/modules/ict/id/grade-12/s1-ch-01/", "name": "Membangun Chatbot FAQ Pesantren - Modul TIK Kelas 12 SMA", "description": "Modul TIK Kelas 12, Bab 1. Menjelaskan arsitektur chatbot berbasis pengetahuan (RAG sederhana). Menyiapkan basis pengetahuan FAQ yang benar dan…", "inLanguage": "id", "image": "https://creatorbe.github.io/modules/ict/assets/cover-id.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/id/", "name": "Modul TIK Santri"}, "educationalLevel": "Kelas 12, SMA", "teaches": "Membangun Chatbot FAQ Pesantren"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Modul TIK Santri", "item": "https://creatorbe.github.io/modules/ict/id/"}, {"@type": "ListItem", "position": 2, "name": "Kelas 12", "item": "https://creatorbe.github.io/modules/ict/id/grade-12/"}, {"@type": "ListItem", "position": 3, "name": "Membangun Chatbot FAQ Pesantren - Modul TIK Kelas 12 SMA", "item": "https://creatorbe.github.io/modules/ict/id/grade-12/s1-ch-01/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">Modul TIK Santri</a><a href="../">Kelas 12</a><a class="language" lang="en" href="../../../en/grade-12/s1-ch-01/">English</a></nav></header><main><div class="head"><div class="kicker">Buku Materi · Kelas 12 · Semester 1 · Bab 1</div><h1>Membangun Chatbot FAQ Pesantren</h1><div class="badges"><span>★ Inti</span><span>Pilar: Kecerdasan Artifisial</span></div><div class="scroll"><table class="alok"><tr><td><b>Teori (40')</b></td><td>5' pembuka · 25' materi · 10' kuis kilat</td></tr><tr><td><b>Praktikum (40')</b></td><td>5' mengetik · 30' lembar praktikum · 5' simpan &amp; cek lisan</td></tr></table></div></div><h2>Target Bab</h2>
+<p>Setelah bab ini, kamu bisa:</p>
+<ol>
+<li>Menjelaskan arsitektur chatbot berbasis pengetahuan (RAG sederhana).</li>
+<li>Menyiapkan basis pengetahuan FAQ yang benar dan terverifikasi.</li>
+<li>Menulis program pencarian jawaban yang relevan.</li>
+<li>Menghubungkan hasil pencarian dengan LLM di server lab.</li>
+<li>Membatasi chatbot agar menjawab hanya dari sumber dan jujur bila tidak tahu.</li>
+</ol>
+<div class="box"><div class="t">Di dunia kerja</div>Banyak lembaga memasang chatbot untuk menjawab pertanyaan rutin: jadwal, syarat pendaftaran, layanan. Membangun chatbot yang akurat dan aman adalah keterampilan AI terapan yang sangat dicari.</div><h2>1. Arsitektur</h2>
+<div class="flow"><div class="fbox">Pertanyaan pengguna</div><div class="farrow">→</div><div class="fbox">Cari FAQ yang relevan</div><div class="farrow">→</div><div class="fbox">Susun prompt: konteks + pertanyaan</div><div class="farrow">→</div><div class="fbox">LLM menjawab dari konteks</div><div class="farrow">→</div><div class="fbox">Tampilkan jawaban + sumber</div></div><p>Inilah konsep <b>RAG</b> (Retrieval-Augmented Generation). LLM tidak dibiarkan menebak bebas, tetapi diberi potongan pengetahuan yang benar.</p>
+<h2>2. Basis Pengetahuan</h2>
+<pre class="code"># faq.csv
+pertanyaan,jawaban,sumber
+Jam berapa kunjungan wali santri?,Ahad pukul 08.00–15.00 di ruang tamu.,Tata Tertib Bab 4
+Apa syarat izin pulang?,Mengisi formulir izin dan disetujui wali kelas.,Bagian Kesantrian</pre>
+<div class="box warn"><div class="t">Penting</div>Isi FAQ harus berasal dari dokumen resmi pesantren dan diperiksa pengurus. Chatbot <b>tidak</b> menjawab pertanyaan hukum agama atau fatwa: arahkan kepada ustadz.</div><h2>3. Mencari FAQ yang Relevan</h2>
+<pre class="code">import csv, re
+def kata(t): return set(re.findall(r"\w+", t.lower()))
+
+faq = list(csv.DictReader(open("faq.csv", encoding="utf-8")))
+def cari(q, k=2):
+    skor = [(len(kata(q) &amp; kata(f["pertanyaan"] + " " + f["jawaban"])), f) for f in faq]
+    skor.sort(key=lambda x: x[0], reverse=True)
+    return [f for s, f in skor[:k] if s &gt; 0]</pre>
+<p class="small">Ini pencarian kata kunci sederhana. Versi lanjut memakai <i>embedding</i> (vektor makna), misal endpoint <code>/api/embed</code> Ollama, agar pertanyaan dengan kata berbeda tetapi makna sama tetap ditemukan.</p><h2>4. Prompt dan Batasan</h2>
+<pre class="code">konteks = "\n".join(f"- {f['jawaban']} (sumber: {f['sumber']})" for f in cari(q))
+prompt = f"""Kamu asisten informasi Pesantren. Jawab HANYA berdasarkan konteks.
+Jika jawabannya tidak ada di konteks, katakan: "Maaf, saya belum punya informasi itu.
+Silakan hubungi bagian kesekretariatan." Jangan menjawab pertanyaan hukum agama.
+Konteks:
+{konteks}
+Pertanyaan: {q}
+Jawaban singkat dan sopan:"""</pre>
+<p>Panggil LLM lab dengan fungsi <code>tanya()</code> dari kelas 11. Tampilkan sumber di bawah jawaban agar pengguna bisa memeriksa.</p>
+<h2>Cara Manual vs Cara dengan AI</h2>
+<div class="two"><div><div class="box"><div class="t">Cara manual (wajib dikuasai)</div>Kumpulkan dan verifikasi FAQ sendiri dari pengurus. Kualitas chatbot ditentukan kualitas datanya.</div></div><div><div class="box"><div class="t">Cara dengan AI</div>Contoh prompt:<br><i>"Chatbot RAG saya sering menjawab di luar konteks yang diberikan. Bagaimana memperbaiki prompt dan alurnya?"</i></div></div></div><p><b>Cek sebelum memakai jawaban AI:</b></p>
+<ol>
+<li>Uji perbaikan dengan pertanyaan di luar FAQ.</li>
+<li>Data internal pesantren tidak dikirim ke layanan AI luar tanpa izin. Pakai server lab.</li>
+<li>Pengurus memeriksa jawaban chatbot sebelum dipakai umum.</li>
+</ol>
+<h2>Adab: Tidak Berfatwa Tanpa Ilmu</h2>
+<div class="box adab"><div class="t">Tidak Berfatwa Tanpa Ilmu</div><div class="arab">مَنْ أُفْتِيَ بِغَيْرِ عِلْمٍ كَانَ إِثْمُهُ عَلَى مَنْ أَفْتَاهُ</div><p class="small" style="text-align:center"><i>"Barangsiapa diberi fatwa tanpa ilmu, maka dosanya ditanggung oleh orang yang memberi fatwa kepadanya."</i> (HR. Abu Dawud no. 3657; dinilai hasan oleh Al-Albani)</p><p>Chatbot yang menjawab tanpa dasar bisa menyesatkan banyak orang, dan pembuatnya ikut menanggung akibatnya. Batasi chatbot hanya menjawab dari sumber yang benar, dan arahkan pertanyaan agama kepada ustadz.</p>
+</div><h2>Ringkasan</h2>
+<ul>
+<li>RAG: cari pengetahuan dulu, lalu LLM menjawab dari konteks.</li>
+<li>FAQ dari dokumen resmi dan diverifikasi.</li>
+<li>Pencarian kata kunci sederhana, versi lanjut embedding.</li>
+<li>Prompt: jawab hanya dari konteks, jujur bila tidak ada, tolak fatwa.</li>
+<li>Tampilkan sumber. Pakai server lab untuk data internal.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/id/grade-12/s1-ch-01.md">Edit halaman ini</a><a class="button" href="../../../pdf/ict-module-id-grade-12.pdf" download>Unduh PDF Kelas 12</a></div><div class="pager"><a class="button outline next" href="../s1-ch-02/">Berikutnya →</a></div></main><footer>Edisi 1 · 2026 · Disusun oleh <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

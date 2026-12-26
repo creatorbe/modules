@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python I: Output, Input, Variabel, dan Operasi - Modul TIK Kelas 8 SMP</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="Modul TIK Kelas 8, Bab 2. Menjalankan program Python di Thonny. Menampilkan teks dengan print() dan f-string. Menerima masukan dengan input(). Memakai…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/id/grade-08/s2-ch-02/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-08/s2-ch-02/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-08/s2-ch-02/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Python I: Output, Input, Variabel, dan Operasi - Modul TIK Kelas 8 SMP">
+<meta property="og:description" content="Modul TIK Kelas 8, Bab 2. Menjalankan program Python di Thonny. Menampilkan teks dengan print() dan f-string. Menerima masukan dengan input(). Memakai…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/id/grade-08/s2-ch-02/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-id.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/id/grade-08/s2-ch-02/", "url": "https://creatorbe.github.io/modules/ict/id/grade-08/s2-ch-02/", "name": "Python I: Output, Input, Variabel, dan Operasi - Modul TIK Kelas 8 SMP", "description": "Modul TIK Kelas 8, Bab 2. Menjalankan program Python di Thonny. Menampilkan teks dengan print() dan f-string. Menerima masukan dengan input(). Memakai…", "inLanguage": "id", "image": "https://creatorbe.github.io/modules/ict/assets/cover-id.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/id/", "name": "Modul TIK Santri"}, "educationalLevel": "Kelas 8, SMP", "teaches": "Python I: Output, Input, Variabel, dan Operasi"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Modul TIK Santri", "item": "https://creatorbe.github.io/modules/ict/id/"}, {"@type": "ListItem", "position": 2, "name": "Kelas 8", "item": "https://creatorbe.github.io/modules/ict/id/grade-08/"}, {"@type": "ListItem", "position": 3, "name": "Python I: Output, Input, Variabel, dan Operasi - Modul TIK Kelas 8 SMP", "item": "https://creatorbe.github.io/modules/ict/id/grade-08/s2-ch-02/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">Modul TIK Santri</a><a href="../">Kelas 8</a><a class="language" lang="en" href="../../../en/grade-08/s2-ch-02/">English</a></nav></header><main><div class="head"><div class="kicker">Buku Materi · Kelas 8 · Semester 2 · Bab 2</div><h1>Python I: Output, Input, Variabel, dan Operasi</h1><div class="badges"><span>★ Inti</span><span>⇄ Boleh digabung dengan Bab 3</span><span>Pilar: Algoritma dan Pemrograman</span></div><div class="scroll"><table class="alok"><tr><td><b>Teori (40')</b></td><td>5' pembuka · 25' materi · 10' kuis kilat</td></tr><tr><td><b>Praktikum (40')</b></td><td>5' mengetik · 30' lembar praktikum · 5' simpan &amp; cek lisan</td></tr></table></div></div><h2>Target Bab</h2>
+<p>Setelah bab ini, kamu bisa:</p>
+<ol>
+<li>Menjalankan program Python di Thonny.</li>
+<li>Menampilkan teks dengan print() dan f-string.</li>
+<li>Menerima masukan dengan input().</li>
+<li>Memakai variabel dan tipe data int, float, str.</li>
+<li>Menghitung dengan operator + − * / // % **.</li>
+</ol>
+<div class="box"><div class="t">Di dunia kerja</div>Python adalah salah satu bahasa pemrograman paling banyak dipakai di dunia: untuk otomasi kantor, analisis data, kecerdasan artifisial, sampai situs web.</div><h2>1. Thonny</h2>
+<p>Di lab dipakai <b>Thonny</b>, editor Python yang ramah pemula. Tulis kode di jendela atas, klik <b>Run (F5)</b>, hasil tampil di <b>Shell</b> bawah. Simpan dengan ekstensi <code>.py</code>.</p>
+<h2>2. print() dan Variabel</h2>
+<div class="two"><div><pre class="code">print("Assalamu'alaikum")
+nama = "Ahmad"
+umur = 13
+tinggi = 1.55
+print(nama, umur)
+print(f"Nama saya {nama}, umur {umur} tahun")</pre>
+</div><div><div class="scroll"><table>
+<tr>
+<th>Tipe</th>
+<th>Contoh</th>
+<th>Arti</th>
+</tr>
+<tr>
+<td><code>str</code></td>
+<td><code>"Ahmad"</code></td>
+<td>teks</td>
+</tr>
+<tr>
+<td><code>int</code></td>
+<td><code>13</code></td>
+<td>bilangan bulat</td>
+</tr>
+<tr>
+<td><code>float</code></td>
+<td><code>1.55</code></td>
+<td>bilangan desimal (pakai titik)</td>
+</tr>
+<tr>
+<td><code>bool</code></td>
+<td><code>True</code></td>
+<td>benar/salah</td>
+</tr>
+</table></div>
+</div></div><p class="small">Aturan nama variabel: huruf kecil, tanpa spasi (pakai <code>_</code>), tidak diawali angka. Contoh: <code>jumlah_santri</code>.</p><h2>3. input()</h2>
+<pre class="code">nama = input("Siapa namamu? ")
+umur = int(input("Berapa umurmu? "))   # ubah teks menjadi angka
+print(f"Tahun depan umur {nama} {umur + 1} tahun")</pre>
+<div class="box warn"><div class="t">Penting</div><code>input()</code> selalu menghasilkan <b>teks</b>. Ubah dengan <code>int()</code> atau <code>float()</code> sebelum dihitung.</div><h2>4. Operator</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:16%">Operator</th>
+<th style="width:34%">Arti</th>
+<th style="width:22%">Contoh</th>
+<th>Hasil</th>
+</tr>
+<tr>
+<td>+ − *</td>
+<td>tambah, kurang, kali</td>
+<td><code>7 * 3</code></td>
+<td>21</td>
+</tr>
+<tr>
+<td>/</td>
+<td>bagi (desimal)</td>
+<td><code>7 / 2</code></td>
+<td>3.5</td>
+</tr>
+<tr>
+<td>//</td>
+<td>bagi bulat</td>
+<td><code>7 // 2</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td>%</td>
+<td>sisa bagi (modulo)</td>
+<td><code>7 % 2</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td>**</td>
+<td>pangkat</td>
+<td><code>2 ** 3</code></td>
+<td>8</td>
+</tr>
+</table></div>
+<h2>5. Pesan Error yang Sering Muncul</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:24%">Error</th>
+<th>Penyebab</th>
+</tr>
+<tr>
+<td><code>SyntaxError</code></td>
+<td>Salah tulis: kurung/kutip tidak berpasangan</td>
+</tr>
+<tr>
+<td><code>NameError</code></td>
+<td>Variabel belum dibuat atau salah ketik</td>
+</tr>
+<tr>
+<td><code>TypeError</code></td>
+<td>Menghitung teks dengan angka (lupa int())</td>
+</tr>
+<tr>
+<td><code>ValueError</code></td>
+<td>int() diberi teks yang bukan angka</td>
+</tr>
+</table></div>
+<h2>Cara Manual vs Cara dengan AI</h2>
+<div class="two"><div><div class="box"><div class="t">Cara manual (wajib dikuasai)</div>Ketik kodenya sendiri, jangan salin-tempel. Jari dan otak belajar bersama.</div></div><div><div class="box"><div class="t">Cara dengan AI</div>Contoh prompt:<br><i>"Program Python saya error 'TypeError: can only concatenate str (not "int") to str'. Ini kodenya: [kode]. Jelaskan penyebabnya dengan bahasa sederhana."</i></div></div></div><p><b>Cek sebelum memakai jawaban AI:</b></p>
+<ol>
+<li>Pahami penjelasannya, lalu perbaiki sendiri.</li>
+<li>Jalankan ulang untuk membuktikan.</li>
+<li>Jangan minta AI menulis seluruh program tugasmu.</li>
+</ol>
+<h2>Adab: Itqan: Menyempurnakan Pekerjaan</h2>
+<div class="box adab"><div class="t">Itqan: Menyempurnakan Pekerjaan</div><div class="arab">إِنَّ اللَّهَ تَعَالَى يُحِبُّ إِذَا عَمِلَ أَحَدُكُمْ عَمَلًا أَنْ يُتْقِنَهُ</div><p class="small" style="text-align:center"><i>"Sesungguhnya Allah Ta'ala mencintai seseorang yang apabila bekerja, ia menyempurnakan pekerjaannya."</i> (HR. Al-Baihaqi dalam Syu'abul Iman dan Abu Ya'la; dinilai hasan oleh Al-Albani dalam Silsilah Ash-Shahihah no. 1113)</p><p>Satu huruf atau tanda kurung yang salah membuat program gagal. Kode yang rapi, teliti, dan teruji adalah bentuk itqan.</p>
+</div><h2>Ringkasan</h2>
+<ul>
+<li>print() menampilkan, input() menerima masukan (selalu teks).</li>
+<li>int(), float() mengubah teks menjadi angka.</li>
+<li>f-string: f"... {variabel} ...".</li>
+<li>// bagi bulat, % sisa bagi, ** pangkat.</li>
+<li>Baca pesan error: SyntaxError, NameError, TypeError, ValueError.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/id/grade-08/s2-ch-02.md">Edit halaman ini</a><a class="button" href="../../../pdf/ict-module-id-grade-08.pdf" download>Unduh PDF Kelas 8</a></div><div class="pager"><a class="button outline" href="../s2-ch-01/">← Sebelumnya</a><a class="button outline next" href="../s2-ch-03/">Berikutnya →</a></div></main><footer>Edisi 1 · 2026 · Disusun oleh <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

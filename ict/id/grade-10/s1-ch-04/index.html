@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTML dan CSS Responsif - Modul TIK Kelas 10 SMA</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="Modul TIK Kelas 10, Bab 4. Memahami pentingnya desain responsif dan mobile-first. Memakai meta viewport dan satuan relatif (%, rem, vw). Membuat tata letak…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-04/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-04/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-10/s1-ch-04/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="HTML dan CSS Responsif - Modul TIK Kelas 10 SMA">
+<meta property="og:description" content="Modul TIK Kelas 10, Bab 4. Memahami pentingnya desain responsif dan mobile-first. Memakai meta viewport dan satuan relatif (%, rem, vw). Membuat tata letak…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-04/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-id.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-04/", "url": "https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-04/", "name": "HTML dan CSS Responsif - Modul TIK Kelas 10 SMA", "description": "Modul TIK Kelas 10, Bab 4. Memahami pentingnya desain responsif dan mobile-first. Memakai meta viewport dan satuan relatif (%, rem, vw). Membuat tata letak…", "inLanguage": "id", "image": "https://creatorbe.github.io/modules/ict/assets/cover-id.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/id/", "name": "Modul TIK Santri"}, "educationalLevel": "Kelas 10, SMA", "teaches": "HTML dan CSS Responsif"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Modul TIK Santri", "item": "https://creatorbe.github.io/modules/ict/id/"}, {"@type": "ListItem", "position": 2, "name": "Kelas 10", "item": "https://creatorbe.github.io/modules/ict/id/grade-10/"}, {"@type": "ListItem", "position": 3, "name": "HTML dan CSS Responsif - Modul TIK Kelas 10 SMA", "item": "https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-04/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">Modul TIK Santri</a><a href="../">Kelas 10</a><a class="language" lang="en" href="../../../en/grade-10/s1-ch-04/">English</a></nav></header><main><div class="head"><div class="kicker">Buku Materi · Kelas 10 · Semester 1 · Bab 4</div><h1>HTML dan CSS Responsif</h1><div class="badges"><span>★ Inti</span><span>⇄ Boleh digabung dengan Bab 5</span><span>Pilar: Pengembangan Web</span></div><div class="scroll"><table class="alok"><tr><td><b>Teori (40')</b></td><td>5' pembuka · 25' materi · 10' kuis kilat</td></tr><tr><td><b>Praktikum (40')</b></td><td>5' mengetik · 30' lembar praktikum · 5' simpan &amp; cek lisan</td></tr></table></div></div><h2>Target Bab</h2>
+<p>Setelah bab ini, kamu bisa:</p>
+<ol>
+<li>Memahami pentingnya desain responsif dan mobile-first.</li>
+<li>Memakai meta viewport dan satuan relatif (%, rem, vw).</li>
+<li>Membuat tata letak dengan Flexbox dan CSS Grid.</li>
+<li>Menyesuaikan tampilan dengan media query.</li>
+<li>Menguji tampilan di berbagai ukuran layar.</li>
+</ol>
+<div class="box"><div class="t">Di dunia kerja</div>Lebih dari separuh pengunjung situs memakai HP. Situs yang tidak responsif ditinggalkan pengunjung dan diturunkan peringkatnya oleh mesin pencari.</div><h2>1. Dasar Responsif</h2>
+<pre class="code">&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+
+img { max-width: 100%; height: auto; }   /* gambar tidak melebihi layar */
+html { font-size: 16px; }
+h1 { font-size: 2rem; }                  /* 2 × ukuran dasar */
+.wadah { width: 90%; max-width: 1000px; margin: auto; }</pre>
+<div class="scroll"><table>
+<tr>
+<th style="width:20%">Satuan</th>
+<th>Arti</th>
+</tr>
+<tr>
+<td><code>px</code></td>
+<td>Tetap (piksel)</td>
+</tr>
+<tr>
+<td><code>%</code></td>
+<td>Persen dari induk</td>
+</tr>
+<tr>
+<td><code>rem</code></td>
+<td>Kelipatan ukuran huruf dasar</td>
+</tr>
+<tr>
+<td><code>vw / vh</code></td>
+<td>Persen lebar/tinggi layar</td>
+</tr>
+</table></div>
+<h2>2. Flexbox dan Grid</h2>
+<div class="two"><div><pre class="code">.baris {
+  display: flex;
+  flex-wrap: wrap;        /* turun baris bila sempit */
+  gap: 16px;
+}
+.baris &gt; * { flex: 1 1 250px; }</pre>
+</div><div><pre class="code">.galeri {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}</pre>
+</div></div><p class="small">Flexbox cocok untuk satu arah (baris menu, deretan kartu). Grid cocok untuk dua arah (galeri, tata letak halaman).</p><h2>3. Media Query dan Mobile-First</h2>
+<pre class="code">/* gaya dasar untuk HP */
+nav ul { display: flex; flex-direction: column; }
+
+/* layar ≥ 768px (tablet/laptop) */
+@media (min-width: 768px) {
+  nav ul { flex-direction: row; }
+  .kolom-dua { display: grid; grid-template-columns: 2fr 1fr; }
+}</pre>
+<h2>4. Menguji</h2>
+<p>Di browser tekan <b>F12</b> → ikon perangkat (<b>Ctrl+Shift+M</b>) untuk melihat tampilan HP, tablet, dan laptop. Uji minimal di lebar 360 px, 768 px, dan 1280 px.</p>
+<h2>Cara Manual vs Cara dengan AI</h2>
+<div class="two"><div><div class="box"><div class="t">Cara manual (wajib dikuasai)</div>Ubah ukuran layar sedikit demi sedikit dan amati bagian yang rusak, lalu perbaiki sendiri.</div></div><div><div class="box"><div class="t">Cara dengan AI</div>Contoh prompt:<br><i>"Kartu-kartu di halaman saya keluar dari layar di HP. Ini CSS-nya: [css]. Jelaskan penyebabnya dan konsep perbaikannya."</i></div></div></div><p><b>Cek sebelum memakai jawaban AI:</b></p>
+<ol>
+<li>Uji perbaikan di mode perangkat browser.</li>
+<li>Pahami setiap properti baru dari AI.</li>
+<li>Hindari menyalin kerangka CSS besar yang tidak kamu pahami.</li>
+</ol>
+<h2>Adab: Mencintai untuk Orang Lain</h2>
+<div class="box adab"><div class="t">Mencintai untuk Orang Lain</div><div class="arab">لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ</div><p class="small" style="text-align:center"><i>"Tidak sempurna iman salah seorang di antara kalian hingga ia mencintai untuk saudaranya apa yang ia cintai untuk dirinya sendiri."</i> (HR. Al-Bukhari no. 13 dan Muslim no. 45)</p><p>Desain responsif berarti memikirkan pengguna lain yang memakai perangkat berbeda: HP murah, layar kecil, atau penglihatan kurang. Buat situs yang nyaman dipakai semua orang, seperti yang kita inginkan untuk diri sendiri.</p>
+</div><h2>Ringkasan</h2>
+<ul>
+<li>Meta viewport wajib. Gambar max-width: 100%.</li>
+<li>Satuan relatif: %, rem, vw.</li>
+<li>Flexbox (satu arah, flex-wrap) dan Grid (dua arah, auto-fit/minmax).</li>
+<li>Mobile-first: gaya dasar untuk HP, @media (min-width) untuk layar besar.</li>
+<li>Uji dengan Ctrl+Shift+M di F12.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/id/grade-10/s1-ch-04.md">Edit halaman ini</a><a class="button" href="../../../pdf/ict-module-id-grade-10.pdf" download>Unduh PDF Kelas 10</a></div><div class="pager"><a class="button outline" href="../s1-ch-03/">← Sebelumnya</a><a class="button outline next" href="../s1-ch-05/">Berikutnya →</a></div></main><footer>Edisi 1 · 2026 · Disusun oleh <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

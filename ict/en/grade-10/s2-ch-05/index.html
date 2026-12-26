@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced Prompt Engineering - ICT Module Grade 10 Senior High</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="ICT Module Grade 10, Chapter 5. Use the few-shot technique (giving examples). Ask AI to think step by step and check its answer. Request structured output…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/en/grade-10/s2-ch-05/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-10/s2-ch-05/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-10/s2-ch-05/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Advanced Prompt Engineering - ICT Module Grade 10 Senior High">
+<meta property="og:description" content="ICT Module Grade 10, Chapter 5. Use the few-shot technique (giving examples). Ask AI to think step by step and check its answer. Request structured output…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/en/grade-10/s2-ch-05/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/en/grade-10/s2-ch-05/", "url": "https://creatorbe.github.io/modules/ict/en/grade-10/s2-ch-05/", "name": "Advanced Prompt Engineering - ICT Module Grade 10 Senior High", "description": "ICT Module Grade 10, Chapter 5. Use the few-shot technique (giving examples). Ask AI to think step by step and check its answer. Request structured output…", "inLanguage": "en", "image": "https://creatorbe.github.io/modules/ict/assets/cover-en.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/en/", "name": "ICT Module for Santri"}, "educationalLevel": "Grade 10, Senior High", "teaches": "Advanced Prompt Engineering"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ICT Module for Santri", "item": "https://creatorbe.github.io/modules/ict/en/"}, {"@type": "ListItem", "position": 2, "name": "Grade 10", "item": "https://creatorbe.github.io/modules/ict/en/grade-10/"}, {"@type": "ListItem", "position": 3, "name": "Advanced Prompt Engineering - ICT Module Grade 10 Senior High", "item": "https://creatorbe.github.io/modules/ict/en/grade-10/s2-ch-05/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">ICT Module for Santri</a><a href="../">Grade 10</a><a class="language" lang="id" href="../../../id/grade-10/s2-ch-05/">Bahasa Indonesia</a></nav></header><main><div class="head"><div class="kicker">Learning Book · Grade 10 · Semester 2 · Chapter 5</div><h1>Advanced Prompt Engineering</h1><div class="badges"><span>★ Core</span><span>Strand: Artificial Intelligence</span></div><div class="scroll"><table class="alok"><tr><td><b>Theory (40')</b></td><td>5' opening · 25' lesson · 10' quick quiz</td></tr><tr><td><b>Practicum (40')</b></td><td>5' typing · 30' practicum sheet · 5' save &amp; oral check</td></tr></table></div></div><h2>Chapter Goals</h2>
+<p>After this chapter, you can:</p>
+<ol>
+<li>Use the few-shot technique (giving examples).</li>
+<li>Ask AI to think step by step and check its answer.</li>
+<li>Request structured output (tables, lists, JSON).</li>
+<li>Use delimiters and clear constraints.</li>
+<li>Reduce hallucination and evaluate results systematically.</li>
+</ol>
+<div class="box"><div class="t">In the workplace</div>Companies use AI to write reports, summarise documents, and process data. People who can write reliable prompts and check the results become very productive.</div><h2>1. Advanced Techniques</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:28%">Technique</th>
+<th>Example</th>
+</tr>
+<tr>
+<td><b>Few-shot</b> (giving examples)</td>
+<td>"Rewrite sentences in formal English. Example: 'gonna' → 'going to'. Now: 'wanna hand it in'"</td>
+</tr>
+<tr>
+<td><b>Step by step</b></td>
+<td>"Work step by step, then check the final result again."</td>
+</tr>
+<tr>
+<td><b>Structured format</b></td>
+<td>"Answer in a table with columns: term, meaning, example."</td>
+</tr>
+<tr>
+<td><b>Delimiter</b></td>
+<td>"Summarise the text between the ### marks. ### … ###"</td>
+</tr>
+<tr>
+<td><b>Constraints</b></td>
+<td>"At most 100 words. Do not add information not in the text."</td>
+</tr>
+<tr>
+<td><b>Honest when unsure</b></td>
+<td>"If the information is not in the text, write 'not stated'."</td>
+</tr>
+</table></div>
+<h2>2. A Complete Sample Prompt</h2>
+<pre class="code">Role       : You are a pesantren administrative assistant.
+Task       : Turn the meeting notes between ### into official minutes.
+Format     : Title, date, attendees, decisions (numbered), follow-ups
+             (table: task | person in charge | deadline).
+Constraints: Do not add decisions that are not in the notes.
+             If a deadline is not stated, write "not yet set".
+###
+student council meeting 8/7, present ahmad umar zaid. maulid on the 20th,
+ahmad finds speaker, umar food, decorations nobody yet
+###</pre>
+<h2>3. Evaluating AI Output</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:22%">Criterion</th>
+<th>Question</th>
+</tr>
+<tr>
+<td>Correct</td>
+<td>Do the facts match the source?</td>
+</tr>
+<tr>
+<td>Complete</td>
+<td>Is everything requested there?</td>
+</tr>
+<tr>
+<td>Compliant</td>
+<td>Does it follow the format and constraints?</td>
+</tr>
+<tr>
+<td>No invention</td>
+<td>Is there anything added that is not in the source?</td>
+</tr>
+<tr>
+<td>Fit for use</td>
+<td>Is the language right for the reader?</td>
+</tr>
+</table></div>
+<p>Score each criterion 1–5, then improve the prompt where scores are low. Save prompts that work as <b>templates</b>.</p>
+<h2>Manual Way vs AI Way</h2>
+<div class="two"><div><div class="box"><div class="t">Manual way (must be mastered)</div>Understand the task first, because a good prompt can only be written by someone who knows what the right result looks like.</div></div><div><div class="box"><div class="t">AI way</div>Example prompt:<br><i>"Here is my prompt and its result. Evaluate my prompt against the criteria correct, complete, compliant, no invention. Suggest improvements to the prompt, not the result: [prompt + result]."</i></div></div></div><p><b>Check before using an AI answer:</b></p>
+<ol>
+<li>Test the improved prompt and compare its scores.</li>
+<li>Replace confidential data with sample data.</li>
+<li>The decision to use AI output stays with humans.</li>
+</ol>
+<h2>Adab: A Prayer to Be Understood</h2>
+<div class="box adab"><div class="t">A Prayer to Be Understood</div><div class="arab">قَالَ رَبِّ اشْرَحْ لِي صَدْرِي ﴿٢٥﴾ وَيَسِّرْ لِي أَمْرِي ﴿٢٦﴾ وَاحْلُلْ عُقْدَةً مِّن لِّسَانِي ﴿٢٧﴾ يَفْقَهُوا قَوْلِي</div><p class="small" style="text-align:center"><i>"He (Musa) said: My Lord, expand my chest for me, ease my task for me, and untie the knot from my tongue, so that they may understand my speech."</i> (Qur'an, Taha: 25–28)</p><p>Prophet Musa prayed that his speech would be clear and understood. Clarity is the key to communication, both with people and when instructing machines.</p>
+</div><h2>Summary</h2>
+<ul>
+<li>Few-shot: give examples. Step by step: ask for steps and checking.</li>
+<li>Request structured formats, use delimiters, write constraints.</li>
+<li>Ask AI to be honest when information is missing.</li>
+<li>Evaluate: correct, complete, compliant, no invention, fit for use.</li>
+<li>Save prompts that work as templates.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/en/grade-10/s2-ch-05.md">Edit this page</a><a class="button" href="../../../pdf/ict-module-en-grade-10.pdf" download>Download PDF Grade 10</a></div><div class="pager"><a class="button outline" href="../s2-ch-04/">← Previous</a><a class="button outline next" href="../s2-ch-06/">Next →</a></div></main><footer>Edition 1 · 2026 · Compiled by <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

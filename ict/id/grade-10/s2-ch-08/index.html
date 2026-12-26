@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proyek: Web App Jadwal Piket atau Setoran Hafalan - Modul TIK Kelas 10 SMA</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="Modul TIK Kelas 10, Bab 8. Merancang aplikasi web kecil dari kebutuhan pengguna. Menggabungkan HTML, CSS responsif, dan JavaScript. Menyimpan data di…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/id/grade-10/s2-ch-08/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-10/s2-ch-08/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-10/s2-ch-08/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Proyek: Web App Jadwal Piket atau Setoran Hafalan - Modul TIK Kelas 10 SMA">
+<meta property="og:description" content="Modul TIK Kelas 10, Bab 8. Merancang aplikasi web kecil dari kebutuhan pengguna. Menggabungkan HTML, CSS responsif, dan JavaScript. Menyimpan data di…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/id/grade-10/s2-ch-08/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-id.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/id/grade-10/s2-ch-08/", "url": "https://creatorbe.github.io/modules/ict/id/grade-10/s2-ch-08/", "name": "Proyek: Web App Jadwal Piket atau Setoran Hafalan - Modul TIK Kelas 10 SMA", "description": "Modul TIK Kelas 10, Bab 8. Merancang aplikasi web kecil dari kebutuhan pengguna. Menggabungkan HTML, CSS responsif, dan JavaScript. Menyimpan data di…", "inLanguage": "id", "image": "https://creatorbe.github.io/modules/ict/assets/cover-id.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/id/", "name": "Modul TIK Santri"}, "educationalLevel": "Kelas 10, SMA", "teaches": "Proyek: Web App Jadwal Piket atau Setoran Hafalan"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Modul TIK Santri", "item": "https://creatorbe.github.io/modules/ict/id/"}, {"@type": "ListItem", "position": 2, "name": "Kelas 10", "item": "https://creatorbe.github.io/modules/ict/id/grade-10/"}, {"@type": "ListItem", "position": 3, "name": "Proyek: Web App Jadwal Piket atau Setoran Hafalan - Modul TIK Kelas 10 SMA", "item": "https://creatorbe.github.io/modules/ict/id/grade-10/s2-ch-08/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">Modul TIK Santri</a><a href="../">Kelas 10</a><a class="language" lang="en" href="../../../en/grade-10/s2-ch-08/">English</a></nav></header><main><div class="head"><div class="kicker">Buku Materi · Kelas 10 · Semester 2 · Bab 8</div><h1>Proyek: Web App Jadwal Piket atau Setoran Hafalan</h1><div class="badges"><span>★ Inti</span><span>Pilar: Proyek Lintas Bidang</span></div><div class="scroll"><table class="alok"><tr><td><b>Teori (40')</b></td><td>5' pembuka · 20' brief dan contoh localStorage · 15' rancangan tampilan</td></tr><tr><td><b>Praktikum (40')</b></td><td>40' pengerjaan (2–3 pertemuan) + presentasi</td></tr></table></div></div><h2>Target Bab</h2>
+<p>Setelah bab ini, kamu bisa:</p>
+<ol>
+<li>Merancang aplikasi web kecil dari kebutuhan pengguna.</li>
+<li>Menggabungkan HTML, CSS responsif, dan JavaScript.</li>
+<li>Menyimpan data di browser dengan localStorage.</li>
+<li>Menguji aplikasi bersama pengguna nyata.</li>
+<li>Mempresentasikan aplikasi dan dokumentasinya.</li>
+</ol>
+<div class="box"><div class="t">Di dunia kerja</div>Banyak aplikasi web sederhana dibuat untuk kebutuhan internal lembaga. Proyek ini meniru cara kerja pengembang: memahami pengguna, membuat, menguji, dan memperbaiki.</div><h2>1. Pilihan Aplikasi</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:30%">Aplikasi</th>
+<th>Fitur minimal</th>
+</tr>
+<tr>
+<td>Jadwal piket kamar</td>
+<td>Tambah nama, jadwal otomatis bergilir 7 hari, tandai selesai, simpan</td>
+</tr>
+<tr>
+<td>Catatan setoran hafalan</td>
+<td>Input tanggal dan halaman, total, grafik/progres batang, simpan</td>
+</tr>
+</table></div>
+<h2>2. Menyimpan Data dengan localStorage</h2>
+<pre class="code">// simpan
+const data = [{tgl: "2027-07-08", hal: 3}];
+localStorage.setItem("setoran", JSON.stringify(data));
+
+// ambil (saat halaman dibuka)
+const tersimpan = JSON.parse(localStorage.getItem("setoran")) || [];</pre>
+<p class="small">localStorage menyimpan data di browser perangkat itu saja (tidak terkirim ke server). Data hilang bila riwayat browser dibersihkan.</p><h2>3. Menampilkan Daftar dari Data</h2>
+<pre class="code">function tampilkan(daftar) {
+  const ul = document.getElementById("daftar");
+  ul.innerHTML = "";
+  daftar.forEach((s, i) =&gt; {
+    const li = document.createElement("li");
+    li.textContent = `${s.tgl}: ${s.hal} halaman`;
+    ul.appendChild(li);
+  });
+}</pre>
+<h2>4. Alur Proyek</h2>
+<div class="flow"><div class="fbox">Wawancara 2 pengguna</div><div class="farrow">→</div><div class="fbox">Sketsa tampilan</div><div class="farrow">→</div><div class="fbox">Versi 1</div><div class="farrow">→</div><div class="fbox">Uji pengguna</div><div class="farrow">→</div><div class="fbox">Versi 2</div><div class="farrow">→</div><div class="fbox">Presentasi</div></div><h2>Cara Manual vs Cara dengan AI</h2>
+<div class="two"><div><div class="box"><div class="t">Cara manual (wajib dikuasai)</div>Rancang fitur dan tampilan sendiri dari hasil wawancara pengguna.</div></div><div><div class="box"><div class="t">Cara dengan AI</div>Contoh prompt:<br><i>"Fungsi JavaScript saya untuk menyimpan ke localStorage tidak menyimpan data terbaru. Ini kodenya: [kode]. Di mana masalahnya?"</i></div></div></div><p><b>Cek sebelum memakai jawaban AI:</b></p>
+<ol>
+<li>Uji perbaikan dengan memuat ulang halaman.</li>
+<li>Catat bantuan AI di dokumentasi proyek.</li>
+<li>Pastikan kamu bisa menjelaskan seluruh kode.</li>
+</ol>
+<h2>Adab: Menolong Saudara</h2>
+<div class="box adab"><div class="t">Menolong Saudara</div><div class="arab">وَاللَّهُ فِي عَوْنِ الْعَبْدِ مَا كَانَ الْعَبْدُ فِي عَوْنِ أَخِيهِ</div><p class="small" style="text-align:center"><i>"Allah senantiasa menolong hamba-Nya selama hamba itu menolong saudaranya."</i> (HR. Muslim no. 2699)</p><p>Aplikasi yang memudahkan teman-teman mengatur piket atau hafalan adalah bentuk menolong saudara. Buatlah dengan sungguh-sungguh dan dengarkan kebutuhan penggunanya.</p>
+</div><h2>Ringkasan</h2>
+<ul>
+<li>Pilih jadwal piket atau catatan setoran.</li>
+<li>localStorage.setItem/getItem dengan JSON.stringify/parse.</li>
+<li>Tampilkan data dengan createElement dan appendChild.</li>
+<li>Alur: wawancara → sketsa → v1 → uji → v2 → presentasi.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/id/grade-10/s2-ch-08.md">Edit halaman ini</a><a class="button" href="../../../pdf/ict-module-id-grade-10.pdf" download>Unduh PDF Kelas 10</a></div><div class="pager"><a class="button outline" href="../s2-ch-07/">← Sebelumnya</a><a class="button outline next" href="../s2-ch-09/">Berikutnya →</a></div></main><footer>Edisi 1 · 2026 · Disusun oleh <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

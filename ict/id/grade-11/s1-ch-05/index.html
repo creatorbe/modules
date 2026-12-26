@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cara Kerja LLM: Token, Prediksi, dan Halusinasi - Modul TIK Kelas 11 SMA</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="Modul TIK Kelas 11, Bab 5. Menjelaskan apa itu Large Language Model (LLM). Memahami token dan jendela konteks. Menjelaskan proses pelatihan: pretraining…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-05/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-05/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-05/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cara Kerja LLM: Token, Prediksi, dan Halusinasi - Modul TIK Kelas 11 SMA">
+<meta property="og:description" content="Modul TIK Kelas 11, Bab 5. Menjelaskan apa itu Large Language Model (LLM). Memahami token dan jendela konteks. Menjelaskan proses pelatihan: pretraining…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-05/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-id.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-05/", "url": "https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-05/", "name": "Cara Kerja LLM: Token, Prediksi, dan Halusinasi - Modul TIK Kelas 11 SMA", "description": "Modul TIK Kelas 11, Bab 5. Menjelaskan apa itu Large Language Model (LLM). Memahami token dan jendela konteks. Menjelaskan proses pelatihan: pretraining…", "inLanguage": "id", "image": "https://creatorbe.github.io/modules/ict/assets/cover-id.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/id/", "name": "Modul TIK Santri"}, "educationalLevel": "Kelas 11, SMA", "teaches": "Cara Kerja LLM: Token, Prediksi, dan Halusinasi"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Modul TIK Santri", "item": "https://creatorbe.github.io/modules/ict/id/"}, {"@type": "ListItem", "position": 2, "name": "Kelas 11", "item": "https://creatorbe.github.io/modules/ict/id/grade-11/"}, {"@type": "ListItem", "position": 3, "name": "Cara Kerja LLM: Token, Prediksi, dan Halusinasi - Modul TIK Kelas 11 SMA", "item": "https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-05/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">Modul TIK Santri</a><a href="../">Kelas 11</a><a class="language" lang="en" href="../../../en/grade-11/s1-ch-05/">English</a></nav></header><main><div class="head"><div class="kicker">Buku Materi · Kelas 11 · Semester 1 · Bab 5</div><h1>Cara Kerja LLM: Token, Prediksi, dan Halusinasi</h1><div class="badges"><span>★ Inti</span><span>Pilar: Kecerdasan Artifisial</span></div><div class="scroll"><table class="alok"><tr><td><b>Teori (40')</b></td><td>5' pembuka · 25' materi · 10' kuis kilat</td></tr><tr><td><b>Praktikum (40')</b></td><td>5' mengetik · 30' lembar praktikum · 5' simpan &amp; cek lisan</td></tr></table></div></div><h2>Target Bab</h2>
+<p>Setelah bab ini, kamu bisa:</p>
+<ol>
+<li>Menjelaskan apa itu Large Language Model (LLM).</li>
+<li>Memahami token dan jendela konteks.</li>
+<li>Menjelaskan proses pelatihan: pretraining, fine-tuning, dan umpan balik manusia.</li>
+<li>Memahami pengaruh pengaturan temperature.</li>
+<li>Menjelaskan sebab halusinasi dan cara menguranginya (termasuk RAG).</li>
+</ol>
+<div class="box"><div class="t">Di dunia kerja</div>LLM menjadi dasar asisten AI, chatbot layanan pelanggan, dan alat bantu kerja. Memahami cara kerjanya membantu kita memakai, membangun, dan mengawasinya dengan benar.</div><h2>1. LLM: Mesin Penebak Kata Berikutnya</h2>
+<p>LLM dilatih dengan teks dalam jumlah sangat besar untuk satu tugas: <b>menebak potongan kata berikutnya</b>. Dengan miliaran contoh, ia menangkap pola bahasa, fakta umum, dan gaya penulisan. Jawabannya disusun kata demi kata dari tebakan yang paling mungkin.</p>
+<pre class="code">Masukan : "Ibu kota Indonesia adalah"
+Peluang : " Jakarta" 0,82 | " Nusantara" 0,11 | " kota" 0,03 | ...
+Dipilih : " Jakarta"</pre>
+<h2>2. Token dan Jendela Konteks</h2>
+<ul>
+<li><b>Token</b> adalah potongan teks (kata, sebagian kata, atau tanda baca). "santri" bisa 1–2 token. Huruf Arab biasanya memakai lebih banyak token.</li>
+<li><b>Jendela konteks</b> adalah batas jumlah token yang bisa "diingat" model dalam satu percakapan. Bila terlampaui, bagian awal terlupakan.</li>
+<li>Biaya dan kecepatan API AI dihitung per token.</li>
+</ul>
+<h2>3. Proses Pelatihan</h2>
+<div class="flow"><div class="fbox"><b>Pretraining</b><br><span class="small">teks sangat besar,<br>belajar bahasa</span></div><div class="farrow">→</div><div class="fbox"><b>Fine-tuning</b><br><span class="small">contoh tanya-jawab,<br>belajar mengikuti instruksi</span></div><div class="farrow">→</div><div class="fbox"><b>Umpan balik manusia</b><br><span class="small">jawaban dinilai,<br>agar membantu dan aman</span></div></div><h2>4. Temperature</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:22%">Temperature</th>
+<th style="width:40%">Hasil</th>
+<th>Cocok untuk</th>
+</tr>
+<tr>
+<td>Rendah (0–0,3)</td>
+<td>Konsisten, memilih kata paling mungkin</td>
+<td>Fakta, ringkasan, kode</td>
+</tr>
+<tr>
+<td>Tinggi (0,8–1,2)</td>
+<td>Bervariasi, lebih "kreatif", lebih mudah ngawur</td>
+<td>Ide, cerita</td>
+</tr>
+</table></div>
+<h2>5. Halusinasi dan Cara Menguranginya</h2>
+<ul>
+<li>LLM menyusun jawaban yang <b>terdengar</b> benar, bukan memeriksa kebenaran. Bila tidak tahu, ia tetap bisa "mengarang" dengan meyakinkan.</li>
+<li>Kurangi dengan: prompt yang meminta jujur bila tidak tahu, temperature rendah, meminta sumber lalu memeriksanya.</li>
+<li><b>RAG</b> (Retrieval-Augmented Generation): program mencari dokumen yang relevan dulu, lalu LLM diminta menjawab <b>hanya</b> berdasarkan dokumen itu. Dipakai di kelas 12 untuk chatbot pesantren.</li>
+</ul>
+<h2>Cara Manual vs Cara dengan AI</h2>
+<div class="two"><div><div class="box"><div class="t">Cara manual (wajib dikuasai)</div>Pahami konsepnya dengan eksperimen di Ollama lab: ubah prompt dan temperature, amati hasilnya.</div></div><div><div class="box"><div class="t">Cara dengan AI</div>Contoh prompt:<br><i>"Jelaskan kenapa LLM bisa berhalusinasi walaupun dilatih dengan sangat banyak teks. Gunakan perumpamaan untuk siswa SMA."</i></div></div></div><p><b>Cek sebelum memakai jawaban AI:</b></p>
+<ol>
+<li>Bandingkan dengan materi.</li>
+<li>Uji sendiri: tanyakan hal yang tidak mungkin diketahui model (misal data pesantren).</li>
+<li>Ingat: AI sendiri pun bisa keliru menjelaskan dirinya.</li>
+</ol>
+<h2>Adab: Ilmu Manusia Itu Sedikit</h2>
+<div class="box adab"><div class="t">Ilmu Manusia Itu Sedikit</div><div class="arab">وَمَا أُوتِيتُم مِّنَ الْعِلْمِ إِلَّا قَلِيلًا</div><p class="small" style="text-align:center"><i>"…dan tidaklah kamu diberi pengetahuan melainkan sedikit."</i> (QS. Al-Isra': 85)</p><p>Seluruh ilmu manusia hanya sedikit dibanding ilmu Allah, apalagi mesin yang hanya meniru pola teks buatan manusia. Sikap rendah hati ini membuat kita tidak berlebihan memuja AI dan tetap teliti memeriksa jawabannya.</p>
+</div><h2>Ringkasan</h2>
+<ul>
+<li>LLM menebak token berikutnya berdasarkan pola dari data besar.</li>
+<li>Token = potongan teks. Jendela konteks = batas ingatan percakapan.</li>
+<li>Pretraining → fine-tuning → umpan balik manusia.</li>
+<li>Temperature rendah konsisten, tinggi bervariasi.</li>
+<li>Halusinasi: terdengar benar tetapi salah. Kurangi dengan prompt jujur, temperature rendah, cek sumber, RAG.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/id/grade-11/s1-ch-05.md">Edit halaman ini</a><a class="button" href="../../../pdf/ict-module-id-grade-11.pdf" download>Unduh PDF Kelas 11</a></div><div class="pager"><a class="button outline" href="../s1-ch-04/">← Sebelumnya</a><a class="button outline next" href="../s1-ch-06/">Berikutnya →</a></div></main><footer>Edisi 1 · 2026 · Disusun oleh <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

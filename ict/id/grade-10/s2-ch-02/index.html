@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL Query: Mengambil dan Meringkas Data - Modul TIK Kelas 10 SMA</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="Modul TIK Kelas 10, Bab 2. Menyaring data dengan WHERE, AND, OR, LIKE. Mengurutkan dan membatasi hasil (ORDER BY, LIMIT). Meringkas data dengan COUNT, SUM…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/id/grade-10/s2-ch-02/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-10/s2-ch-02/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-10/s2-ch-02/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SQL Query: Mengambil dan Meringkas Data - Modul TIK Kelas 10 SMA">
+<meta property="og:description" content="Modul TIK Kelas 10, Bab 2. Menyaring data dengan WHERE, AND, OR, LIKE. Mengurutkan dan membatasi hasil (ORDER BY, LIMIT). Meringkas data dengan COUNT, SUM…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/id/grade-10/s2-ch-02/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-id.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/id/grade-10/s2-ch-02/", "url": "https://creatorbe.github.io/modules/ict/id/grade-10/s2-ch-02/", "name": "SQL Query: Mengambil dan Meringkas Data - Modul TIK Kelas 10 SMA", "description": "Modul TIK Kelas 10, Bab 2. Menyaring data dengan WHERE, AND, OR, LIKE. Mengurutkan dan membatasi hasil (ORDER BY, LIMIT). Meringkas data dengan COUNT, SUM…", "inLanguage": "id", "image": "https://creatorbe.github.io/modules/ict/assets/cover-id.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/id/", "name": "Modul TIK Santri"}, "educationalLevel": "Kelas 10, SMA", "teaches": "SQL Query: Mengambil dan Meringkas Data"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Modul TIK Santri", "item": "https://creatorbe.github.io/modules/ict/id/"}, {"@type": "ListItem", "position": 2, "name": "Kelas 10", "item": "https://creatorbe.github.io/modules/ict/id/grade-10/"}, {"@type": "ListItem", "position": 3, "name": "SQL Query: Mengambil dan Meringkas Data - Modul TIK Kelas 10 SMA", "item": "https://creatorbe.github.io/modules/ict/id/grade-10/s2-ch-02/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">Modul TIK Santri</a><a href="../">Kelas 10</a><a class="language" lang="en" href="../../../en/grade-10/s2-ch-02/">English</a></nav></header><main><div class="head"><div class="kicker">Buku Materi · Kelas 10 · Semester 2 · Bab 2</div><h1>SQL Query: Mengambil dan Meringkas Data</h1><div class="badges"><span>★ Inti</span><span>Pilar: Analisis Data</span></div><div class="scroll"><table class="alok"><tr><td><b>Teori (40')</b></td><td>5' pembuka · 25' materi · 10' kuis kilat</td></tr><tr><td><b>Praktikum (40')</b></td><td>5' mengetik · 30' lembar praktikum · 5' simpan &amp; cek lisan</td></tr></table></div></div><h2>Target Bab</h2>
+<p>Setelah bab ini, kamu bisa:</p>
+<ol>
+<li>Menyaring data dengan WHERE, AND, OR, LIKE.</li>
+<li>Mengurutkan dan membatasi hasil (ORDER BY, LIMIT).</li>
+<li>Meringkas data dengan COUNT, SUM, AVG, MIN, MAX.</li>
+<li>Mengelompokkan data dengan GROUP BY dan HAVING.</li>
+<li>Menggabungkan dua tabel dengan JOIN.</li>
+</ol>
+<div class="box"><div class="t">Di dunia kerja</div>Analis data, admin sistem, dan programmer menulis query setiap hari untuk menjawab pertanyaan: berapa penjualan bulan ini, siapa pelanggan terbanyak, kelas mana yang paling rajin.</div><h2>1. Menyaring dan Mengurutkan</h2>
+<pre class="code">SELECT nama, setoran FROM santri WHERE setoran &gt;= 10;
+SELECT * FROM santri WHERE kelas = '10A' AND setoran &lt; 10;
+SELECT * FROM santri WHERE nama LIKE 'A%';      -- diawali A
+SELECT * FROM santri ORDER BY setoran DESC LIMIT 3;   -- 3 terbanyak</pre>
+<h2>2. Fungsi Agregat</h2>
+<pre class="code">SELECT COUNT(*) FROM santri;                 -- banyak santri
+SELECT AVG(setoran), MAX(setoran) FROM santri;
+SELECT SUM(setoran) FROM santri WHERE kelas = '10B';</pre>
+<h2>3. GROUP BY dan HAVING</h2>
+<pre class="code">SELECT kelas, COUNT(*) AS jumlah, AVG(setoran) AS rata
+FROM santri
+GROUP BY kelas
+HAVING AVG(setoran) &gt;= 9
+ORDER BY rata DESC;</pre>
+<p class="small"><code>WHERE</code> menyaring <b>baris</b> sebelum dikelompokkan. <code>HAVING</code> menyaring <b>kelompok</b> setelah dikelompokkan.</p><h2>4. JOIN</h2>
+<pre class="code">SELECT s.nama, p.tanggal, p.halaman
+FROM setoran_harian p
+JOIN santri s ON p.nis = s.nis
+WHERE p.tanggal = '2027-07-08';</pre>
+<h2>5. Urutan Penulisan Query</h2>
+<p><code>SELECT … FROM … JOIN … WHERE … GROUP BY … HAVING … ORDER BY … LIMIT …</code></p>
+<h2>Cara Manual vs Cara dengan AI</h2>
+<div class="two"><div><div class="box"><div class="t">Cara manual (wajib dikuasai)</div>Tulis query dari pertanyaan bahasa Indonesia: "tampilkan apa, dari tabel mana, syaratnya apa".</div></div><div><div class="box"><div class="t">Cara dengan AI</div>Contoh prompt:<br><i>"Terjemahkan pertanyaan ini menjadi query SQLite dan jelaskan setiap bagiannya: 'kelas mana yang rata-rata setorannya paling tinggi?'"</i></div></div></div><p><b>Cek sebelum memakai jawaban AI:</b></p>
+<ol>
+<li>Jalankan query AI dan periksa hasilnya dengan menghitung manual pada data kecil.</li>
+<li>Perhatikan beda WHERE dan HAVING.</li>
+<li>Pahami query sebelum dipakai di data penting.</li>
+</ol>
+<h2>Adab: Obat Ketidaktahuan adalah Bertanya</h2>
+<div class="box adab"><div class="t">Obat Ketidaktahuan adalah Bertanya</div><div class="arab">إِنَّمَا شِفَاءُ الْعِيِّ السُّؤَالُ</div><p class="small" style="text-align:center"><i>"Sesungguhnya obat ketidaktahuan adalah bertanya."</i> (HR. Abu Dawud no. 336; dinilai hasan oleh Al-Albani)</p><p>Hadits ini disabdakan ketika ada sahabat yang wafat karena orang-orang berfatwa tanpa ilmu dan tidak bertanya. Query adalah cara "bertanya" kepada data. Bertanyalah dengan tepat, dan jangan berfatwa tanpa ilmu.</p>
+</div><h2>Ringkasan</h2>
+<ul>
+<li>WHERE dengan =, &gt;, AND, OR, LIKE.</li>
+<li>ORDER BY … DESC, LIMIT n.</li>
+<li>COUNT, SUM, AVG, MIN, MAX.</li>
+<li>GROUP BY mengelompokkan, HAVING menyaring kelompok.</li>
+<li>JOIN … ON menggabungkan tabel.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/id/grade-10/s2-ch-02.md">Edit halaman ini</a><a class="button" href="../../../pdf/ict-module-id-grade-10.pdf" download>Unduh PDF Kelas 10</a></div><div class="pager"><a class="button outline" href="../s2-ch-01/">← Sebelumnya</a><a class="button outline next" href="../s2-ch-03/">Berikutnya →</a></div></main><footer>Edisi 1 · 2026 · Disusun oleh <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

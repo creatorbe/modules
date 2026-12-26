@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine Learning dengan Python (scikit-learn) - Modul TIK Kelas 11 SMA</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="Modul TIK Kelas 11, Bab 8. Memuat dataset dan memahami fitur serta label. Membagi data latih dan data uji. Melatih model Decision Tree dan k-NN. Mengukur…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-08/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-08/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-08/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Machine Learning dengan Python (scikit-learn) - Modul TIK Kelas 11 SMA">
+<meta property="og:description" content="Modul TIK Kelas 11, Bab 8. Memuat dataset dan memahami fitur serta label. Membagi data latih dan data uji. Melatih model Decision Tree dan k-NN. Mengukur…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-08/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-id.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-08/", "url": "https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-08/", "name": "Machine Learning dengan Python (scikit-learn) - Modul TIK Kelas 11 SMA", "description": "Modul TIK Kelas 11, Bab 8. Memuat dataset dan memahami fitur serta label. Membagi data latih dan data uji. Melatih model Decision Tree dan k-NN. Mengukur…", "inLanguage": "id", "image": "https://creatorbe.github.io/modules/ict/assets/cover-id.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/id/", "name": "Modul TIK Santri"}, "educationalLevel": "Kelas 11, SMA", "teaches": "Machine Learning dengan Python (scikit-learn)"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Modul TIK Santri", "item": "https://creatorbe.github.io/modules/ict/id/"}, {"@type": "ListItem", "position": 2, "name": "Kelas 11", "item": "https://creatorbe.github.io/modules/ict/id/grade-11/"}, {"@type": "ListItem", "position": 3, "name": "Machine Learning dengan Python (scikit-learn) - Modul TIK Kelas 11 SMA", "item": "https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-08/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">Modul TIK Santri</a><a href="../">Kelas 11</a><a class="language" lang="en" href="../../../en/grade-11/s1-ch-08/">English</a></nav></header><main><div class="head"><div class="kicker">Buku Materi · Kelas 11 · Semester 1 · Bab 8</div><h1>Machine Learning dengan Python (scikit-learn)</h1><div class="badges"><span>☆ Pengayaan</span><span>Pilar: Kecerdasan Artifisial</span></div><div class="scroll"><table class="alok"><tr><td><b>Teori (40')</b></td><td>5' pembuka · 25' materi · 10' kuis kilat</td></tr><tr><td><b>Praktikum (40')</b></td><td>5' mengetik · 30' lembar praktikum · 5' simpan &amp; cek lisan</td></tr></table></div></div><h2>Target Bab</h2>
+<p>Setelah bab ini, kamu bisa:</p>
+<ol>
+<li>Memuat dataset dan memahami fitur serta label.</li>
+<li>Membagi data latih dan data uji.</li>
+<li>Melatih model Decision Tree dan k-NN.</li>
+<li>Mengukur akurasi dan membaca confusion matrix.</li>
+<li>Menjelaskan overfitting dan keadilan model.</li>
+</ol>
+<div class="box"><div class="t">Di dunia kerja</div>scikit-learn adalah pustaka machine learning yang paling banyak dipakai untuk data tabel di industri dan riset. Ini langkah awal menjadi ilmuwan data.</div><h2>1. Alur Machine Learning</h2>
+<div class="flow"><div class="fbox">Muat data</div><div class="farrow">→</div><div class="fbox">Pisahkan fitur (X) dan label (y)</div><div class="farrow">→</div><div class="fbox">Bagi latih/uji</div><div class="farrow">→</div><div class="fbox">Latih model</div><div class="farrow">→</div><div class="fbox">Uji dan ukur</div><div class="farrow">→</div><div class="fbox">Perbaiki</div></div><h2>2. Contoh dengan Dataset Iris</h2>
+<pre class="code"># pasang sekali: pip install scikit-learn
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score, confusion_matrix
+
+X, y = load_iris(return_X_y=True)        # 150 bunga, 4 fitur, 3 jenis
+X_latih, X_uji, y_latih, y_uji = train_test_split(
+    X, y, test_size=0.3, random_state=8)
+
+model = DecisionTreeClassifier(max_depth=3)
+model.fit(X_latih, y_latih)
+prediksi = model.predict(X_uji)
+print("Akurasi:", accuracy_score(y_uji, prediksi))
+print(confusion_matrix(y_uji, prediksi))</pre>
+<p class="small">Dataset Iris sudah tersedia di scikit-learn, jadi tidak perlu internet setelah pustaka terpasang.</p><h2>3. Confusion Matrix</h2>
+<p>Tabel yang menunjukkan berapa data tiap kelas ditebak benar dan tertukar dengan kelas lain. Angka di diagonal = tebakan benar. Dari sini kita tahu kelas mana yang sering tertukar.</p>
+<h2>4. Overfitting dan Keadilan</h2>
+<ul>
+<li><b>Overfitting</b>: model "menghafal" data latih sehingga akurasi latih sangat tinggi tetapi akurasi uji rendah. Atasi dengan model lebih sederhana (misal <code>max_depth</code> kecil) dan data lebih banyak.</li>
+<li><b>Keadilan</b>: periksa apakah model sering salah pada kelompok tertentu. Data yang tidak seimbang menghasilkan keputusan yang tidak adil.</li>
+<li>Model hanya alat bantu. Keputusan penting tentang manusia tetap harus ditinjau manusia.</li>
+</ul>
+<h2>Cara Manual vs Cara dengan AI</h2>
+<div class="two"><div><div class="box"><div class="t">Cara manual (wajib dikuasai)</div>Ubah parameter sendiri (test_size, max_depth, random_state) dan catat pengaruhnya pada akurasi.</div></div><div><div class="box"><div class="t">Cara dengan AI</div>Contoh prompt:<br><i>"Akurasi model saya di data latih 100% tetapi di data uji 70%. Jelaskan apa yang terjadi dan cara memperbaikinya."</i></div></div></div><p><b>Cek sebelum memakai jawaban AI:</b></p>
+<ol>
+<li>Buktikan dengan mengubah max_depth dan membandingkan akurasi.</li>
+<li>Pahami arti setiap baris kode sebelum dipakai.</li>
+<li>Jangan memakai data pribadi santri untuk eksperimen.</li>
+</ol>
+<h2>Adab: Adil Walau kepada yang Tidak Disukai</h2>
+<div class="box adab"><div class="t">Adil Walau kepada yang Tidak Disukai</div><div class="arab">وَلَا يَجْرِمَنَّكُمْ شَنَآنُ قَوْمٍ عَلَىٰ أَلَّا تَعْدِلُوا ۚ اعْدِلُوا هُوَ أَقْرَبُ لِلتَّقْوَىٰ</div><p class="small" style="text-align:center"><i>"Dan janganlah kebencianmu terhadap suatu kaum mendorong kamu untuk berlaku tidak adil. Berlaku adillah, karena (adil) itu lebih dekat kepada takwa."</i> (QS. Al-Ma'idah: 8)</p><p>Model AI yang dipakai untuk menilai atau memilih orang harus diperiksa keadilannya. Data yang berat sebelah bisa membuat keputusan tidak adil, dan itu bertentangan dengan perintah berlaku adil.</p>
+</div><h2>Ringkasan</h2>
+<ul>
+<li>Alur: data → X dan y → train_test_split → fit → predict → ukur.</li>
+<li>DecisionTreeClassifier, KNeighborsClassifier.</li>
+<li>accuracy_score dan confusion_matrix.</li>
+<li>Overfitting: hafal latih, buruk di uji.</li>
+<li>Periksa keadilan model. Keputusan penting ditinjau manusia.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/id/grade-11/s1-ch-08.md">Edit halaman ini</a><a class="button" href="../../../pdf/ict-module-id-grade-11.pdf" download>Unduh PDF Kelas 11</a></div><div class="pager"><a class="button outline" href="../s1-ch-07/">← Sebelumnya</a><a class="button outline next" href="../s1-ch-09/">Berikutnya →</a></div></main><footer>Edisi 1 · 2026 · Disusun oleh <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

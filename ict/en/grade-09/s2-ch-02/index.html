@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basic CSS: Making Web Pages Attractive - ICT Module Grade 9 Junior High</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="ICT Module Grade 9, Chapter 2. Link CSS to HTML with a separate file. Use element, class, and id selectors. Set colour, font, size, and text alignment…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/en/grade-09/s2-ch-02/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-09/s2-ch-02/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-09/s2-ch-02/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Basic CSS: Making Web Pages Attractive - ICT Module Grade 9 Junior High">
+<meta property="og:description" content="ICT Module Grade 9, Chapter 2. Link CSS to HTML with a separate file. Use element, class, and id selectors. Set colour, font, size, and text alignment…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/en/grade-09/s2-ch-02/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/en/grade-09/s2-ch-02/", "url": "https://creatorbe.github.io/modules/ict/en/grade-09/s2-ch-02/", "name": "Basic CSS: Making Web Pages Attractive - ICT Module Grade 9 Junior High", "description": "ICT Module Grade 9, Chapter 2. Link CSS to HTML with a separate file. Use element, class, and id selectors. Set colour, font, size, and text alignment…", "inLanguage": "en", "image": "https://creatorbe.github.io/modules/ict/assets/cover-en.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/en/", "name": "ICT Module for Santri"}, "educationalLevel": "Grade 9, Junior High", "teaches": "Basic CSS: Making Web Pages Attractive"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ICT Module for Santri", "item": "https://creatorbe.github.io/modules/ict/en/"}, {"@type": "ListItem", "position": 2, "name": "Grade 9", "item": "https://creatorbe.github.io/modules/ict/en/grade-09/"}, {"@type": "ListItem", "position": 3, "name": "Basic CSS: Making Web Pages Attractive - ICT Module Grade 9 Junior High", "item": "https://creatorbe.github.io/modules/ict/en/grade-09/s2-ch-02/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">ICT Module for Santri</a><a href="../">Grade 9</a><a class="language" lang="id" href="../../../id/grade-09/s2-ch-02/">Bahasa Indonesia</a></nav></header><main><div class="head"><div class="kicker">Learning Book · Grade 9 · Semester 2 · Chapter 2</div><h1>Basic CSS: Making Web Pages Attractive</h1><div class="badges"><span>★ Core</span><span>Strand: Web Development</span></div><div class="scroll"><table class="alok"><tr><td><b>Theory (40')</b></td><td>5' opening · 25' lesson · 10' quick quiz</td></tr><tr><td><b>Practicum (40')</b></td><td>5' typing · 30' practicum sheet · 5' save &amp; oral check</td></tr></table></div></div><h2>Chapter Goals</h2>
+<p>After this chapter, you can:</p>
+<ol>
+<li>Link CSS to HTML with a separate file.</li>
+<li>Use element, class, and id selectors.</li>
+<li>Set colour, font, size, and text alignment.</li>
+<li>Understand the box model: margin, border, padding.</li>
+<li>Make a simple layout with Flexbox.</li>
+</ol>
+<div class="box"><div class="t">In the workplace</div>Neat, comfortable web design keeps visitors on a site. Front-end developers master CSS to turn designs into pages that work on every device.</div><h2>1. Linking CSS</h2>
+<div class="two"><div><pre class="code">&lt;!-- inside the &lt;head&gt; of index.html --&gt;
+&lt;link rel="stylesheet" href="style.css"&gt;</pre>
+</div><div><pre class="code">/* style.css */
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f7f6;
+  color: #222;
+}
+h1 { color: #1d6b57; text-align: center; }</pre>
+</div></div><h2>2. Selectors</h2>
+<div class="scroll"><table><tr><th style="width:18%">Selector</th><th style="width:32%">CSS example</th><th>Applies to</th></tr><tr><td>Element</td><td><code>p { … }</code></td><td>All &lt;p&gt;</td></tr><tr><td>Class</td><td><code>.card { … }</code></td><td>Elements with class="card" (may be many)</td></tr><tr><td>Id</td><td><code>#menu { … }</code></td><td>One element with id="menu"</td></tr><tr><td>Descendant</td><td><code>nav a { … }</code></td><td>&lt;a&gt; inside &lt;nav&gt;</td></tr></table></div>
+<h2>3. Important Properties</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:22%">Property</th>
+<th style="width:35%">Example</th>
+<th>Function</th>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td><code>color: #1d6b57;</code></td>
+<td>Text colour</td>
+</tr>
+<tr>
+<td><code>background</code></td>
+<td><code>background: #fff;</code></td>
+<td>Background colour</td>
+</tr>
+<tr>
+<td><code>font-size</code></td>
+<td><code>font-size: 18px;</code></td>
+<td>Font size</td>
+</tr>
+<tr>
+<td><code>text-align</code></td>
+<td><code>text-align: center;</code></td>
+<td>Alignment</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td><code>width: 80%;</code></td>
+<td>Width</td>
+</tr>
+<tr>
+<td><code>border-radius</code></td>
+<td><code>border-radius: 8px;</code></td>
+<td>Rounded corners</td>
+</tr>
+</table></div>
+<h2>4. The Box Model</h2>
+<div class="two"><div><pre class="code">.card {
+  border: 1px solid #ccc;   /* edge line */
+  padding: 16px;            /* space from content to edge */
+  margin: 10px;             /* space to other elements */
+  border-radius: 8px;
+}</pre>
+</div><div><p>Every element is a box: <b>content</b> → <b>padding</b> → <b>border</b> → <b>margin</b>. Right-click an element in the browser → <b>Inspect</b> to see its box.</p>
+</div></div><h2>5. Flexbox for Layout</h2>
+<pre class="code">.row { display: flex; gap: 12px; }
+.row .card { flex: 1; }           /* cards side by side, equal width */
+nav { display: flex; justify-content: center; gap: 20px; }</pre>
+<h2>Manual Way vs AI Way</h2>
+<div class="two"><div><div class="box"><div class="t">Manual way (must be mastered)</div>Change one property, save, reload, and observe the result. That is how you understand CSS.</div></div><div><div class="box"><div class="t">AI way</div>Example prompt:<br><i>"I want 3 cards neatly side by side in HTML/CSS that stack on a phone screen. Explain the concept, then give a short example."</i></div></div></div><p><b>Check before using an AI answer:</b></p>
+<ol>
+<li>Try it in the browser, resizing the window to see the result.</li>
+<li>Understand every property the AI uses.</li>
+<li>Do not copy a whole design from AI for an assignment.</li>
+</ol>
+<h2>Adab: Harmony Without Flaw</h2>
+<div class="box adab"><div class="t">Harmony Without Flaw</div><div class="arab">مَّا تَرَىٰ فِي خَلْقِ الرَّحْمَٰنِ مِن تَفَاوُتٍ ۖ فَارْجِعِ الْبَصَرَ هَلْ تَرَىٰ مِن فُطُورٍ</div><p class="small" style="text-align:center"><i>"You do not see in the creation of the Most Merciful any inconsistency. So return your vision: do you see any breaks?"</i> (Qur'an, Al-Mulk: 3)</p><p>Allah's creation is harmonious and balanced. This inspires us to make neat, consistent work, and also reminds us that human work will never be as perfect as His creation.</p>
+</div><h2>Summary</h2>
+<ul><li>CSS in a separate file, linked with &lt;link&gt;.</li><li>Selectors: element, .class, #id.</li><li>color, background, font-size, text-align, width, border-radius.</li><li>Box model: content, padding, border, margin.</li><li>display: flex to line elements up.</li></ul><div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/en/grade-09/s2-ch-02.md">Edit this page</a><a class="button" href="../../../pdf/ict-module-en-grade-09.pdf" download>Download PDF Grade 9</a></div><div class="pager"><a class="button outline" href="../s2-ch-01/">← Previous</a><a class="button outline next" href="../s2-ch-03/">Next →</a></div></main><footer>Edition 1 · 2026 · Compiled by <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

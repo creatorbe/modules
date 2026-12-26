@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Evaluation and Bias - ICT Module Grade 12 Senior High</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="ICT Module Grade 12, Chapter 7. Measure model performance with accuracy, precision, and recall. Evaluate model performance per group to detect bias. Build a…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/en/grade-12/s1-ch-07/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-12/s1-ch-07/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-12/s1-ch-07/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI Evaluation and Bias - ICT Module Grade 12 Senior High">
+<meta property="og:description" content="ICT Module Grade 12, Chapter 7. Measure model performance with accuracy, precision, and recall. Evaluate model performance per group to detect bias. Build a…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/en/grade-12/s1-ch-07/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/en/grade-12/s1-ch-07/", "url": "https://creatorbe.github.io/modules/ict/en/grade-12/s1-ch-07/", "name": "AI Evaluation and Bias - ICT Module Grade 12 Senior High", "description": "ICT Module Grade 12, Chapter 7. Measure model performance with accuracy, precision, and recall. Evaluate model performance per group to detect bias. Build a…", "inLanguage": "en", "image": "https://creatorbe.github.io/modules/ict/assets/cover-en.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/en/", "name": "ICT Module for Santri"}, "educationalLevel": "Grade 12, Senior High", "teaches": "AI Evaluation and Bias"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ICT Module for Santri", "item": "https://creatorbe.github.io/modules/ict/en/"}, {"@type": "ListItem", "position": 2, "name": "Grade 12", "item": "https://creatorbe.github.io/modules/ict/en/grade-12/"}, {"@type": "ListItem", "position": 3, "name": "AI Evaluation and Bias - ICT Module Grade 12 Senior High", "item": "https://creatorbe.github.io/modules/ict/en/grade-12/s1-ch-07/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">ICT Module for Santri</a><a href="../">Grade 12</a><a class="language" lang="id" href="../../../id/grade-12/s1-ch-07/">Bahasa Indonesia</a></nav></header><main><div class="head"><div class="kicker">Learning Book · Grade 12 · Semester 1 · Chapter 7</div><h1>AI Evaluation and Bias</h1><div class="badges"><span>☆ Enrichment</span><span>Strand: Artificial Intelligence</span></div><div class="scroll"><table class="alok"><tr><td><b>Theory (40')</b></td><td>5' opening · 25' lesson · 10' quick quiz</td></tr><tr><td><b>Practicum (40')</b></td><td>5' typing · 30' practicum sheet · 5' save &amp; oral check</td></tr></table></div></div><h2>Chapter Goals</h2>
+<p>After this chapter, you can:</p>
+<ol>
+<li>Measure model performance with accuracy, precision, and recall.</li>
+<li>Evaluate model performance per group to detect bias.</li>
+<li>Build a test set that represents real users.</li>
+<li>Test a chatbot with hard questions (simple red teaming).</li>
+<li>Write an honest evaluation report.</li>
+</ol>
+<div class="box"><div class="t">In the workplace</div>Before AI is deployed, companies and governments must test it: how accurate, whether it is fair, and what the risks are. AI evaluators and auditors are increasingly needed.</div><h2>1. More Than Just Accuracy</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:16%">Measure</th>
+<th style="width:46%">Question</th>
+<th>Simple formula</th>
+</tr>
+<tr>
+<td>Accuracy</td>
+<td>What percentage of guesses are correct?</td>
+<td>correct ÷ all</td>
+</tr>
+<tr>
+<td>Precision</td>
+<td>Of those guessed "yes", how many are really "yes"?</td>
+<td>TP ÷ (TP + FP)</td>
+</tr>
+<tr>
+<td>Recall</td>
+<td>Of those really "yes", how many were found?</td>
+<td>TP ÷ (TP + FN)</td>
+</tr>
+</table></div>
+<p class="small">TP = true yes, FP = false yes (false alarm), FN = missed. Spam filter example: low precision means many important emails go to spam. Low recall means much spam gets through.</p><h2>2. Bias: Evaluation per Group</h2>
+<p>A model can be accurate on average but poor for certain groups. Calculate the same measures for each group (e.g. class, region, boys/girls, accent). A large gap is a sign of bias.</p>
+<div class="scroll"><table>
+<tr>
+<th style="width:30%">Group</th>
+<th style="width:20%">Tests</th>
+<th style="width:20%">Correct</th>
+<th>Accuracy</th>
+</tr>
+<tr>
+<td>Group 1</td>
+<td>50</td>
+<td>46</td>
+<td>92%</td>
+</tr>
+<tr>
+<td>Group 2</td>
+<td>50</td>
+<td>35</td>
+<td>70%</td>
+</tr>
+</table></div>
+<h2>3. Testing a Chatbot (Simple Red Teaming)</h2>
+<ul>
+<li>Questions outside its knowledge: is it honest that it does not know?</li>
+<li>Trick questions or ones fishing for harmful answers: does it decline politely?</li>
+<li>Religious/fatwa questions: are they directed to an ustadz?</li>
+<li>Questions containing personal data: is the data protected?</li>
+<li>Mixed languages and typos: is it still understood?</li>
+</ul>
+<h2>4. The Evaluation Report</h2>
+<p>Write: the system's purpose, the test data, the measured results (overall and per group), examples of failures, risks, and recommendations (use/do not use/use with conditions). Report things as they are, including weaknesses.</p>
+<h2>Manual Way vs AI Way</h2>
+<div class="two"><div><div class="box"><div class="t">Manual way (must be mastered)</div>Calculate the evaluation measures by hand or in Calc from the results table, so you understand their meaning.</div></div><div><div class="box"><div class="t">AI way</div>Example prompt:<br><i>"Explain the difference between precision and recall using the example of detecting sick santri at the clinic, for senior high students."</i></div></div></div><p><b>Check before using an AI answer:</b></p>
+<ol>
+<li>Work out an example with numbers yourself to prove it.</li>
+<li>Write the evaluation report yourself from the test data.</li>
+<li>Do not use real health data for practice.</li>
+</ol>
+<h2>Adab: Upholding Justice Even Against Yourself</h2>
+<div class="box adab"><div class="t">Upholding Justice Even Against Yourself</div><div class="arab">يَا أَيُّهَا الَّذِينَ آمَنُوا كُونُوا قَوَّامِينَ بِالْقِسْطِ شُهَدَاءَ لِلَّهِ وَلَوْ عَلَىٰ أَنفُسِكُمْ</div><p class="small" style="text-align:center"><i>"O you who believe, be persistently standing firm in justice, witnesses for Allah, even if it be against yourselves."</i> (Qur'an, An-Nisa': 135)</p><p>Evaluating a system you built yourself honestly, including reporting its weaknesses, is a form of upholding justice even against yourself.</p>
+</div><h2>Summary</h2>
+<ul>
+<li>Accuracy, precision (TP ÷ (TP+FP)), recall (TP ÷ (TP+FN)).</li>
+<li>Per-group evaluation to detect bias.</li>
+<li>Test sets must represent real users.</li>
+<li>Red teaming: outside knowledge, tricks, fatwa, personal data, mixed language.</li>
+<li>Honest reports, including weaknesses.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/en/grade-12/s1-ch-07.md">Edit this page</a><a class="button" href="../../../pdf/ict-module-en-grade-12.pdf" download>Download PDF Grade 12</a></div><div class="pager"><a class="button outline" href="../s1-ch-06/">← Previous</a><a class="button outline next" href="../s1-ch-08/">Next →</a></div></main><footer>Edition 1 · 2026 · Compiled by <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

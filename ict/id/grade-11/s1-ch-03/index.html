@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Dinamis dengan Flask - Modul TIK Kelas 11 SMA</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="Modul TIK Kelas 11, Bab 3. Menjelaskan beda web statis dan web dinamis (server). Membuat aplikasi Flask dengan beberapa route. Memakai template HTML (Jinja)…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-03/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-03/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-03/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Web Dinamis dengan Flask - Modul TIK Kelas 11 SMA">
+<meta property="og:description" content="Modul TIK Kelas 11, Bab 3. Menjelaskan beda web statis dan web dinamis (server). Membuat aplikasi Flask dengan beberapa route. Memakai template HTML (Jinja)…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-03/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-id.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-03/", "url": "https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-03/", "name": "Web Dinamis dengan Flask - Modul TIK Kelas 11 SMA", "description": "Modul TIK Kelas 11, Bab 3. Menjelaskan beda web statis dan web dinamis (server). Membuat aplikasi Flask dengan beberapa route. Memakai template HTML (Jinja)…", "inLanguage": "id", "image": "https://creatorbe.github.io/modules/ict/assets/cover-id.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/id/", "name": "Modul TIK Santri"}, "educationalLevel": "Kelas 11, SMA", "teaches": "Web Dinamis dengan Flask"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Modul TIK Santri", "item": "https://creatorbe.github.io/modules/ict/id/"}, {"@type": "ListItem", "position": 2, "name": "Kelas 11", "item": "https://creatorbe.github.io/modules/ict/id/grade-11/"}, {"@type": "ListItem", "position": 3, "name": "Web Dinamis dengan Flask - Modul TIK Kelas 11 SMA", "item": "https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-03/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">Modul TIK Santri</a><a href="../">Kelas 11</a><a class="language" lang="en" href="../../../en/grade-11/s1-ch-03/">English</a></nav></header><main><div class="head"><div class="kicker">Buku Materi · Kelas 11 · Semester 1 · Bab 3</div><h1>Web Dinamis dengan Flask</h1><div class="badges"><span>★ Inti</span><span>⇄ Boleh digabung dengan Bab 4</span><span>Pilar: Pengembangan Web</span></div><div class="scroll"><table class="alok"><tr><td><b>Teori (40')</b></td><td>5' pembuka · 25' materi · 10' kuis kilat</td></tr><tr><td><b>Praktikum (40')</b></td><td>5' mengetik · 30' lembar praktikum · 5' simpan &amp; cek lisan</td></tr></table></div></div><h2>Target Bab</h2>
+<p>Setelah bab ini, kamu bisa:</p>
+<ol>
+<li>Menjelaskan beda web statis dan web dinamis (server).</li>
+<li>Membuat aplikasi Flask dengan beberapa route.</li>
+<li>Memakai template HTML (Jinja) untuk menampilkan data.</li>
+<li>Menerima data dari formulir (GET dan POST).</li>
+<li>Menjalankan server di jaringan lokal lab.</li>
+</ol>
+<div class="box"><div class="t">Di dunia kerja</div>Aplikasi web nyata (pendaftaran online, sistem nilai, toko online) berjalan di server. Flask adalah framework Python yang ringan dan banyak dipakai untuk aplikasi kecil sampai menengah.</div><h2>1. Statis vs Dinamis</h2>
+<div class="two"><div><div class="box"><div class="t">Web statis</div>File HTML dikirim apa adanya. Isinya sama untuk semua orang (kelas 9–10).</div></div><div><div class="box"><div class="t">Web dinamis</div>Server menjalankan program (Python) untuk membuat halaman sesuai permintaan, misal menampilkan data dari basis data atau hasil formulir.</div></div></div><h2>2. Aplikasi Flask Pertama</h2>
+<pre class="code"># pasang sekali: pip install flask
+from flask import Flask, render_template, request
+
+app = Flask(__name__)
+
+@app.route("/")
+def beranda():
+    return "Assalamu'alaikum dari Flask"
+
+@app.route("/santri/&lt;nama&gt;")
+def sapa(nama):
+    return f"Halo {nama}"
+
+if __name__ == "__main__":
+    app.run(debug=True, host="0.0.0.0", port=5000)</pre>
+<p class="small">Jalankan, lalu buka <code>http://127.0.0.1:5000</code>. Teman di lab bisa membuka <code>http://[IP-PC-mu]:5000</code> (cek IP dengan ipconfig).</p><h2>3. Template Jinja</h2>
+<div class="two"><div><pre class="code"># app.py
+@app.route("/daftar")
+def daftar():
+    data = [{"nama": "Ahmad", "setoran": 12},
+            {"nama": "Umar", "setoran": 7}]
+    return render_template("daftar.html", santri=data)</pre>
+</div><div><pre class="code">&lt;!-- templates/daftar.html --&gt;
+&lt;h1&gt;Daftar Setoran&lt;/h1&gt;
+&lt;ul&gt;
+{% for s in santri %}
+  &lt;li&gt;{{ s.nama }}: {{ s.setoran }} halaman&lt;/li&gt;
+{% endfor %}
+&lt;/ul&gt;</pre>
+</div></div><p class="small">File template disimpan di folder <code>templates/</code>. <code>{{ }}</code> menampilkan nilai, <code>{% %}</code> untuk perulangan dan percabangan.</p><h2>4. Formulir (POST)</h2>
+<pre class="code">@app.route("/setor", methods=["GET", "POST"])
+def setor():
+    if request.method == "POST":
+        nama = request.form["nama"]
+        hal = int(request.form["halaman"])
+        return f"Tercatat: {nama} {hal} halaman"
+    return render_template("form.html")
+
+&lt;!-- templates/form.html --&gt;
+&lt;form method="post"&gt;
+  &lt;input name="nama" required&gt; &lt;input name="halaman" type="number" min="1"&gt;
+  &lt;button&gt;Simpan&lt;/button&gt;
+&lt;/form&gt;</pre>
+<h2>Cara Manual vs Cara dengan AI</h2>
+<div class="two"><div><div class="box"><div class="t">Cara manual (wajib dikuasai)</div>Ketik kode Flask sendiri, jalankan setiap kali menambah route, dan baca pesan error di terminal.</div></div><div><div class="box"><div class="t">Cara dengan AI</div>Contoh prompt:<br><i>"Flask saya menampilkan 'TemplateNotFound: daftar.html'. Apa penyebabnya?"</i></div></div></div><p><b>Cek sebelum memakai jawaban AI:</b></p>
+<ol>
+<li>Penyebab umum: file tidak di folder templates atau salah nama. Cek sendiri.</li>
+<li>Jangan menyalin seluruh aplikasi dari AI.</li>
+<li>Matikan debug=True bila aplikasi dipakai banyak orang.</li>
+</ol>
+<h2>Adab: Bermanfaat bagi Orang Lain</h2>
+<div class="box adab"><div class="t">Bermanfaat bagi Orang Lain</div><div class="arab">خَيْرُ النَّاسِ أَنْفَعُهُمْ لِلنَّاسِ</div><p class="small" style="text-align:center"><i>"Sebaik-baik manusia adalah yang paling bermanfaat bagi manusia."</i> (HR. Ath-Thabrani dalam Al-Ausath; dinilai hasan oleh Al-Albani dalam Shahih Al-Jami' no. 3289)</p><p>Aplikasi web yang memudahkan urusan orang banyak (pendaftaran, informasi, layanan) adalah jalan menjadi orang yang bermanfaat.</p>
+</div><h2>Ringkasan</h2>
+<ul>
+<li>Web dinamis: server menjalankan program untuk membuat halaman.</li>
+<li>Flask: app = Flask(__name__), @app.route, app.run().</li>
+<li>render_template dengan Jinja: {{ nilai }}, {% for %}.</li>
+<li>request.form untuk data POST.</li>
+<li>host="0.0.0.0" agar bisa diakses di LAN.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/id/grade-11/s1-ch-03.md">Edit halaman ini</a><a class="button" href="../../../pdf/ict-module-id-grade-11.pdf" download>Unduh PDF Kelas 11</a></div><div class="pager"><a class="button outline" href="../s1-ch-02/">← Sebelumnya</a><a class="button outline next" href="../s1-ch-04/">Berikutnya →</a></div></main><footer>Edisi 1 · 2026 · Disusun oleh <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

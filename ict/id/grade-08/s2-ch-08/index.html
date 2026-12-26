@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proyek: Kalkulator Zakat dengan Python - Modul TIK Kelas 8 SMP</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="Modul TIK Kelas 8, Bab 8. Memahami ketentuan dasar zakat fitrah dan zakat mal (emas/tabungan). Merancang program dari ketentuan fikih ke algoritma…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/id/grade-08/s2-ch-08/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-08/s2-ch-08/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-08/s2-ch-08/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Proyek: Kalkulator Zakat dengan Python - Modul TIK Kelas 8 SMP">
+<meta property="og:description" content="Modul TIK Kelas 8, Bab 8. Memahami ketentuan dasar zakat fitrah dan zakat mal (emas/tabungan). Merancang program dari ketentuan fikih ke algoritma…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/id/grade-08/s2-ch-08/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-id.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/id/grade-08/s2-ch-08/", "url": "https://creatorbe.github.io/modules/ict/id/grade-08/s2-ch-08/", "name": "Proyek: Kalkulator Zakat dengan Python - Modul TIK Kelas 8 SMP", "description": "Modul TIK Kelas 8, Bab 8. Memahami ketentuan dasar zakat fitrah dan zakat mal (emas/tabungan). Merancang program dari ketentuan fikih ke algoritma…", "inLanguage": "id", "image": "https://creatorbe.github.io/modules/ict/assets/cover-id.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/id/", "name": "Modul TIK Santri"}, "educationalLevel": "Kelas 8, SMP", "teaches": "Proyek: Kalkulator Zakat dengan Python"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Modul TIK Santri", "item": "https://creatorbe.github.io/modules/ict/id/"}, {"@type": "ListItem", "position": 2, "name": "Kelas 8", "item": "https://creatorbe.github.io/modules/ict/id/grade-08/"}, {"@type": "ListItem", "position": 3, "name": "Proyek: Kalkulator Zakat dengan Python - Modul TIK Kelas 8 SMP", "item": "https://creatorbe.github.io/modules/ict/id/grade-08/s2-ch-08/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">Modul TIK Santri</a><a href="../">Kelas 8</a><a class="language" lang="en" href="../../../en/grade-08/s2-ch-08/">English</a></nav></header><main><div class="head"><div class="kicker">Buku Materi · Kelas 8 · Semester 2 · Bab 8</div><h1>Proyek: Kalkulator Zakat dengan Python</h1><div class="badges"><span>★ Inti</span><span>Pilar: Proyek Lintas Bidang</span></div><div class="scroll"><table class="alok"><tr><td><b>Teori (40')</b></td><td>5' pembuka · 20' fikih zakat ringkas (bersama ustadz bila memungkinkan) · 15' rancangan program</td></tr><tr><td><b>Praktikum (40')</b></td><td>40' membuat dan menguji program (boleh 2 pertemuan)</td></tr></table></div></div><h2>Target Bab</h2>
+<p>Setelah bab ini, kamu bisa:</p>
+<ol>
+<li>Memahami ketentuan dasar zakat fitrah dan zakat mal (emas/tabungan).</li>
+<li>Merancang program dari ketentuan fikih ke algoritma.</li>
+<li>Menggabungkan input, percabangan, perulangan, dan perhitungan.</li>
+<li>Menguji program dengan beberapa kasus.</li>
+<li>Mempresentasikan cara kerja program.</li>
+</ol>
+<div class="box"><div class="t">Di dunia kerja</div>Lembaga amil zakat memakai aplikasi untuk menghitung dan mencatat zakat. Programmer yang paham fikih muamalah sangat dibutuhkan untuk membuat aplikasi keuangan syariah.</div><h2>1. Ketentuan Dasar</h2>
+<div class="box warn"><div class="t">Catatan</div>Ringkasan ini untuk keperluan latihan pemrograman. Rincian fikih zakat dipelajari bersama ustadz, dan angka resmi (harga beras, harga emas, nisab) mengikuti ketetapan lembaga zakat setempat.</div><div class="scroll"><table>
+<tr>
+<th style="width:14%"></th>
+<th style="width:43%">Zakat fitrah</th>
+<th>Zakat mal (emas/tabungan)</th>
+</tr>
+<tr>
+<td>Wajib bagi</td>
+<td>Setiap muslim yang memiliki kelebihan makanan pada malam dan hari raya, termasuk tanggungannya</td>
+<td>Muslim yang hartanya mencapai nisab dan sudah dimiliki 1 tahun (haul)</td>
+</tr>
+<tr>
+<td>Kadar</td>
+<td>1 sha' makanan pokok. Di Indonesia umumnya ditetapkan 2,5 kg beras per jiwa (atau uang senilai itu sesuai ketetapan setempat)</td>
+<td>2,5% dari harta</td>
+</tr>
+<tr>
+<td>Nisab</td>
+<td>–</td>
+<td>Setara 85 gram emas</td>
+</tr>
+<tr>
+<td>Waktu</td>
+<td>Ramadhan, paling lambat sebelum shalat Idul Fitri</td>
+<td>Setiap mencapai haul</td>
+</tr>
+</table></div>
+<h2>2. Dari Fikih ke Algoritma</h2>
+<div class="two"><div><pre class="code">INPUT jumlah_jiwa, harga_beras
+fitrah ← jumlah_jiwa × 2.5 × harga_beras
+TAMPILKAN fitrah
+
+INPUT harga_emas, harta, sudah_haul
+nisab ← 85 × harga_emas
+JIKA harta &gt;= nisab DAN sudah_haul MAKA
+   zakat ← harta × 2.5 / 100
+SELAIN ITU
+   zakat ← 0</pre>
+</div><div><ul>
+<li>Pisahkan menu: 1 = zakat fitrah, 2 = zakat mal, 0 = keluar (pakai while).</li>
+<li>Tampilkan angka dalam format rupiah: <code>f"Rp{x:,.0f}"</code></li>
+<li>Uji kasus: harta di bawah nisab, tepat nisab, di atas nisab, belum haul.</li>
+</ul>
+</div></div><h2>3. Contoh Format Output</h2>
+<pre class="code">=== KALKULATOR ZAKAT ===
+1. Zakat fitrah   2. Zakat mal   0. Keluar
+Pilih: 2
+Harga emas per gram: 1500000
+Total harta (Rp): 150000000
+Sudah 1 tahun? (y/t): y
+Nisab: Rp127,500,000
+Zakat yang wajib dikeluarkan: Rp3,750,000</pre>
+<h2>Cara Manual vs Cara dengan AI</h2>
+<div class="two"><div><div class="box"><div class="t">Cara manual (wajib dikuasai)</div>Rancang algoritma dan tulis program sendiri. Ini proyek penilaian.</div></div><div><div class="box"><div class="t">Cara dengan AI</div>Contoh prompt:<br><i>"Program kalkulator zakat Python saya error di bagian menu while. Ini potongan kodenya: [kode]. Tunjukkan baris yang salah dan alasannya, tanpa menulis ulang seluruh program."</i></div></div></div><p><b>Cek sebelum memakai jawaban AI:</b></p>
+<ol>
+<li><b>Ketentuan fikih tidak diambil dari AI.</b> Rujuk buku fikih dan ustadz.</li>
+<li>Uji perbaikan dengan kasus batas nisab.</li>
+<li>Catat di laporan bila memakai bantuan AI dan untuk apa.</li>
+</ol>
+<h2>Adab: Zakat Membersihkan Harta</h2>
+<div class="box adab"><div class="t">Zakat Membersihkan Harta</div><div class="arab">خُذْ مِنْ أَمْوَالِهِمْ صَدَقَةً تُطَهِّرُهُمْ وَتُزَكِّيهِم بِهَا</div><p class="small" style="text-align:center"><i>"Ambillah zakat dari harta mereka, guna membersihkan dan menyucikan mereka."</i> (QS. At-Taubah: 103)</p><div class="arab">بُنِيَ الْإِسْلَامُ عَلَى خَمْسٍ: شَهَادَةِ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَأَنَّ مُحَمَّدًا رَسُولُ اللَّهِ، وَإِقَامِ الصَّلَاةِ، وَإِيتَاءِ الزَّكَاةِ، وَالْحَجِّ، وَصَوْمِ رَمَضَانَ</div><p class="small" style="text-align:center"><i>"Islam dibangun di atas lima perkara: bersaksi bahwa tiada ilah yang berhak disembah selain Allah dan Muhammad utusan Allah, menegakkan shalat, menunaikan zakat, haji, dan puasa Ramadhan."</i> (HR. Al-Bukhari no. 8 dan Muslim no. 16)</p><p>Zakat adalah rukun Islam. Program yang menghitung zakat harus benar dan teliti, karena menyangkut hak orang yang berhak menerimanya.</p>
+</div><h2>Ringkasan</h2>
+<ul>
+<li>Zakat fitrah: per jiwa, umumnya 2,5 kg beras di Indonesia (ikuti ketetapan setempat).</li>
+<li>Zakat mal: 2,5% bila mencapai nisab (85 g emas) dan haul.</li>
+<li>Program: menu while, percabangan nisab dan haul, perhitungan, format rupiah.</li>
+<li>Uji kasus batas. Ketentuan fikih dirujuk ke ustadz dan buku fikih.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/id/grade-08/s2-ch-08.md">Edit halaman ini</a><a class="button" href="../../../pdf/ict-module-id-grade-08.pdf" download>Unduh PDF Kelas 8</a></div><div class="pager"><a class="button outline" href="../s2-ch-07/">← Sebelumnya</a><a class="button outline next" href="../s2-ch-09/">Berikutnya →</a></div></main><footer>Edisi 1 · 2026 · Disusun oleh <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

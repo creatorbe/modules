@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python I: Output, Input, Variables, and Operations - ICT Module Grade 8 Junior High</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="ICT Module Grade 8, Chapter 2. Run Python programs in Thonny. Display text with print() and f-strings. Take input with input(). Use variables and the int…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/en/grade-08/s2-ch-02/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-08/s2-ch-02/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-08/s2-ch-02/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Python I: Output, Input, Variables, and Operations - ICT Module Grade 8 Junior High">
+<meta property="og:description" content="ICT Module Grade 8, Chapter 2. Run Python programs in Thonny. Display text with print() and f-strings. Take input with input(). Use variables and the int…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/en/grade-08/s2-ch-02/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/en/grade-08/s2-ch-02/", "url": "https://creatorbe.github.io/modules/ict/en/grade-08/s2-ch-02/", "name": "Python I: Output, Input, Variables, and Operations - ICT Module Grade 8 Junior High", "description": "ICT Module Grade 8, Chapter 2. Run Python programs in Thonny. Display text with print() and f-strings. Take input with input(). Use variables and the int…", "inLanguage": "en", "image": "https://creatorbe.github.io/modules/ict/assets/cover-en.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/en/", "name": "ICT Module for Santri"}, "educationalLevel": "Grade 8, Junior High", "teaches": "Python I: Output, Input, Variables, and Operations"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ICT Module for Santri", "item": "https://creatorbe.github.io/modules/ict/en/"}, {"@type": "ListItem", "position": 2, "name": "Grade 8", "item": "https://creatorbe.github.io/modules/ict/en/grade-08/"}, {"@type": "ListItem", "position": 3, "name": "Python I: Output, Input, Variables, and Operations - ICT Module Grade 8 Junior High", "item": "https://creatorbe.github.io/modules/ict/en/grade-08/s2-ch-02/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">ICT Module for Santri</a><a href="../">Grade 8</a><a class="language" lang="id" href="../../../id/grade-08/s2-ch-02/">Bahasa Indonesia</a></nav></header><main><div class="head"><div class="kicker">Learning Book · Grade 8 · Semester 2 · Chapter 2</div><h1>Python I: Output, Input, Variables, and Operations</h1><div class="badges"><span>★ Core</span><span>⇄ May be combined with Chapter 3</span><span>Strand: Algorithms and Programming</span></div><div class="scroll"><table class="alok"><tr><td><b>Theory (40')</b></td><td>5' opening · 25' lesson · 10' quick quiz</td></tr><tr><td><b>Practicum (40')</b></td><td>5' typing · 30' practicum sheet · 5' save &amp; oral check</td></tr></table></div></div><h2>Chapter Goals</h2>
+<p>After this chapter, you can:</p>
+<ol>
+<li>Run Python programs in Thonny.</li>
+<li>Display text with print() and f-strings.</li>
+<li>Take input with input().</li>
+<li>Use variables and the int, float, str data types.</li>
+<li>Calculate with the operators + − * / // % **.</li>
+</ol>
+<div class="box"><div class="t">In the workplace</div>Python is one of the most widely used programming languages in the world: for office automation, data analysis, artificial intelligence, and websites.</div><h2>1. Thonny</h2>
+<p>The lab uses <b>Thonny</b>, a beginner-friendly Python editor. Write code in the top window, click <b>Run (F5)</b>, and the result appears in the <b>Shell</b> below. Save with the <code>.py</code> extension.</p>
+<h2>2. print() and Variables</h2>
+<div class="two"><div><pre class="code">print("Assalamu'alaikum")
+name = "Ahmad"
+age = 13
+height = 1.55
+print(name, age)
+print(f"My name is {name}, I am {age} years old")</pre>
+</div><div><div class="scroll"><table>
+<tr>
+<th>Type</th>
+<th>Example</th>
+<th>Meaning</th>
+</tr>
+<tr>
+<td><code>str</code></td>
+<td><code>"Ahmad"</code></td>
+<td>text</td>
+</tr>
+<tr>
+<td><code>int</code></td>
+<td><code>13</code></td>
+<td>whole number</td>
+</tr>
+<tr>
+<td><code>float</code></td>
+<td><code>1.55</code></td>
+<td>decimal number (with a point)</td>
+</tr>
+<tr>
+<td><code>bool</code></td>
+<td><code>True</code></td>
+<td>true/false</td>
+</tr>
+</table></div>
+</div></div><p class="small">Variable naming rules: lowercase, no spaces (use <code>_</code>), not starting with a digit. Example: <code>santri_count</code>.</p><h2>3. input()</h2>
+<pre class="code">name = input("What is your name? ")
+age = int(input("How old are you? "))   # turn text into a number
+print(f"Next year {name} will be {age + 1}")</pre>
+<div class="box warn"><div class="t">Important</div><code>input()</code> always produces <b>text</b>. Convert it with <code>int()</code> or <code>float()</code> before calculating.</div><h2>4. Operators</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:16%">Operator</th>
+<th style="width:34%">Meaning</th>
+<th style="width:22%">Example</th>
+<th>Result</th>
+</tr>
+<tr>
+<td>+ − *</td>
+<td>add, subtract, multiply</td>
+<td><code>7 * 3</code></td>
+<td>21</td>
+</tr>
+<tr>
+<td>/</td>
+<td>divide (decimal)</td>
+<td><code>7 / 2</code></td>
+<td>3.5</td>
+</tr>
+<tr>
+<td>//</td>
+<td>whole-number division</td>
+<td><code>7 // 2</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td>%</td>
+<td>remainder (modulo)</td>
+<td><code>7 % 2</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td>**</td>
+<td>power</td>
+<td><code>2 ** 3</code></td>
+<td>8</td>
+</tr>
+</table></div>
+<h2>5. Common Error Messages</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:24%">Error</th>
+<th>Cause</th>
+</tr>
+<tr>
+<td><code>SyntaxError</code></td>
+<td>Typo: brackets/quotes not paired</td>
+</tr>
+<tr>
+<td><code>NameError</code></td>
+<td>The variable has not been created or is misspelled</td>
+</tr>
+<tr>
+<td><code>TypeError</code></td>
+<td>Calculating text with numbers (forgot int())</td>
+</tr>
+<tr>
+<td><code>ValueError</code></td>
+<td>int() given text that is not a number</td>
+</tr>
+</table></div>
+<h2>Manual Way vs AI Way</h2>
+<div class="two"><div><div class="box"><div class="t">Manual way (must be mastered)</div>Type the code yourself; do not copy-paste. Fingers and brain learn together.</div></div><div><div class="box"><div class="t">AI way</div>Example prompt:<br><i>"My Python program gives 'TypeError: can only concatenate str (not "int") to str'. Here is the code: [code]. Explain the cause in simple language."</i></div></div></div><p><b>Check before using an AI answer:</b></p>
+<ol>
+<li>Understand the explanation, then fix it yourself.</li>
+<li>Run it again to prove it.</li>
+<li>Do not ask AI to write your whole assignment program.</li>
+</ol>
+<h2>Adab: Itqan: Perfecting Your Work</h2>
+<div class="box adab"><div class="t">Itqan: Perfecting Your Work</div><div class="arab">إِنَّ اللَّهَ تَعَالَى يُحِبُّ إِذَا عَمِلَ أَحَدُكُمْ عَمَلًا أَنْ يُتْقِنَهُ</div><p class="small" style="text-align:center"><i>"Indeed, Allah loves that when one of you does a job, he does it thoroughly."</i> (Narrated by Al-Bayhaqi in Shu'ab al-Iman and Abu Ya'la; graded hasan by Al-Albani in Silsilah As-Sahihah no. 1113)</p><p>One wrong letter or bracket makes a program fail. Neat, careful, tested code is a form of itqan.</p>
+</div><h2>Summary</h2>
+<ul>
+<li>print() displays, input() takes input (always text).</li>
+<li>int(), float() turn text into numbers.</li>
+<li>f-string: f"... {variable} ...".</li>
+<li>// whole division, % remainder, ** power.</li>
+<li>Read error messages: SyntaxError, NameError, TypeError, ValueError.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/en/grade-08/s2-ch-02.md">Edit this page</a><a class="button" href="../../../pdf/ict-module-en-grade-08.pdf" download>Download PDF Grade 8</a></div><div class="pager"><a class="button outline" href="../s2-ch-01/">← Previous</a><a class="button outline next" href="../s2-ch-03/">Next →</a></div></main><footer>Edition 1 · 2026 · Compiled by <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

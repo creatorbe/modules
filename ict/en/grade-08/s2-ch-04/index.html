@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python III: Loops (for and while) - ICT Module Grade 8 Junior High</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="ICT Module Grade 8, Chapter 4. Repeat commands with for and range(). Repeat while a condition holds with while. Accumulate values (totals, counts). Stop a…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/en/grade-08/s2-ch-04/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-08/s2-ch-04/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-08/s2-ch-04/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Python III: Loops (for and while) - ICT Module Grade 8 Junior High">
+<meta property="og:description" content="ICT Module Grade 8, Chapter 4. Repeat commands with for and range(). Repeat while a condition holds with while. Accumulate values (totals, counts). Stop a…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/en/grade-08/s2-ch-04/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/en/grade-08/s2-ch-04/", "url": "https://creatorbe.github.io/modules/ict/en/grade-08/s2-ch-04/", "name": "Python III: Loops (for and while) - ICT Module Grade 8 Junior High", "description": "ICT Module Grade 8, Chapter 4. Repeat commands with for and range(). Repeat while a condition holds with while. Accumulate values (totals, counts). Stop a…", "inLanguage": "en", "image": "https://creatorbe.github.io/modules/ict/assets/cover-en.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/en/", "name": "ICT Module for Santri"}, "educationalLevel": "Grade 8, Junior High", "teaches": "Python III: Loops (for and while)"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ICT Module for Santri", "item": "https://creatorbe.github.io/modules/ict/en/"}, {"@type": "ListItem", "position": 2, "name": "Grade 8", "item": "https://creatorbe.github.io/modules/ict/en/grade-08/"}, {"@type": "ListItem", "position": 3, "name": "Python III: Loops (for and while) - ICT Module Grade 8 Junior High", "item": "https://creatorbe.github.io/modules/ict/en/grade-08/s2-ch-04/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">ICT Module for Santri</a><a href="../">Grade 8</a><a class="language" lang="id" href="../../../id/grade-08/s2-ch-04/">Bahasa Indonesia</a></nav></header><main><div class="head"><div class="kicker">Learning Book · Grade 8 · Semester 2 · Chapter 4</div><h1>Python III: Loops (for and while)</h1><div class="badges"><span>★ Core</span><span>Strand: Algorithms and Programming</span></div><div class="scroll"><table class="alok"><tr><td><b>Theory (40')</b></td><td>5' opening · 25' lesson · 10' quick quiz</td></tr><tr><td><b>Practicum (40')</b></td><td>5' typing · 30' practicum sheet · 5' save &amp; oral check</td></tr></table></div></div><h2>Chapter Goals</h2>
+<p>After this chapter, you can:</p>
+<ol>
+<li>Repeat commands with for and range().</li>
+<li>Repeat while a condition holds with while.</li>
+<li>Accumulate values (totals, counts).</li>
+<li>Stop a loop with break.</li>
+<li>Avoid endless loops.</li>
+</ol>
+<div class="box"><div class="t">In the workplace</div>Computers excel because they can repeat millions of times without tiring: processing data for every santri, sending thousands of emails, or calculating reports every month.</div><h2>1. for and range()</h2>
+<div class="two"><div><pre class="code">for i in range(5):
+    print(i)        # 0 1 2 3 4
+
+for i in range(1, 6):
+    print(i)        # 1 2 3 4 5
+
+for i in range(2, 11, 2):
+    print(i)        # 2 4 6 8 10</pre>
+</div><div><div class="scroll"><table>
+<tr>
+<th>Form</th>
+<th>Meaning</th>
+</tr>
+<tr>
+<td><code>range(n)</code></td>
+<td>0 to n−1</td>
+</tr>
+<tr>
+<td><code>range(a, b)</code></td>
+<td>a to b−1</td>
+</tr>
+<tr>
+<td><code>range(a, b, s)</code></td>
+<td>a to b−1, step s</td>
+</tr>
+</table></div>
+</div></div><h2>2. Accumulating</h2>
+<pre class="code">total = 0
+for day in range(1, 8):
+    pages = int(input(f"Recital on day {day}: "))
+    total = total + pages      # or total += pages
+print("Weekly total:", total)</pre>
+<h2>3. while</h2>
+<div class="two"><div><pre class="code">savings = 0
+weeks = 0
+while savings &lt; 100000:
+    savings += 15000
+    weeks += 1
+print(weeks, "weeks")</pre>
+</div><div><p><code>while</code> repeats <b>as long as</b> the condition is true. Use it when the number of repeats is not known.</p>
+<div class="box warn"><div class="t">Beware of endless loops</div>Make sure something changes so the condition eventually becomes false. If the program hangs, press <b>Stop</b> (Ctrl+F2) in Thonny.</div></div></div><h2>4. break and Nested Loops</h2>
+<div class="two"><div><pre class="code">while True:
+    answer = input("Type 'done': ")
+    if answer == "done":
+        break</pre>
+</div><div><pre class="code">for i in range(1, 4):
+    for j in range(1, 4):
+        print(i * j, end=" ")
+    print()</pre>
+</div></div><h2>Manual Way vs AI Way</h2>
+<div class="two"><div><div class="box"><div class="t">Manual way (must be mastered)</div>Trace a loop with a table before running it, so you understand the variables on every pass.</div></div><div><div class="box"><div class="t">AI way</div>Example prompt:<br><i>"Explain pass by pass what happens in this code, as a table: [for/while code]."</i></div></div></div><p><b>Check before using an AI answer:</b></p>
+<ol>
+<li>Compare the AI's table with your own trace table.</li>
+<li>Run the code to prove it.</li>
+<li>AI can miscount the last pass of range (b−1).</li>
+</ol>
+<h2>Adab: Guarding Time</h2>
+<div class="box adab"><div class="t">Guarding Time</div><div class="arab">وَالْعَصْرِ ﴿١﴾ إِنَّ الْإِنسَانَ لَفِي خُسْرٍ ﴿٢﴾ إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ</div><p class="small" style="text-align:center"><i>"By time. Indeed, mankind is in loss, except those who believe, do righteous deeds, urge one another to the truth, and urge one another to patience."</i> (Qur'an, Al-'Asr: 1–3)</p><p>Loops let computers do repetitive work quickly, leaving us more time for more important things. Do not waste the time that is saved.</p>
+</div><h2>Summary</h2>
+<ul>
+<li>for i in range(a, b): a to b−1.</li>
+<li>Accumulate: total = 0, then total += value inside the loop.</li>
+<li>while repeats as long as a condition is true.</li>
+<li>break stops a loop.</li>
+<li>Avoid endless loops.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/en/grade-08/s2-ch-04.md">Edit this page</a><a class="button" href="../../../pdf/ict-module-en-grade-08.pdf" download>Download PDF Grade 8</a></div><div class="pager"><a class="button outline" href="../s2-ch-03/">← Previous</a><a class="button outline next" href="../s2-ch-05/">Next →</a></div></main><footer>Edition 1 · 2026 · Compiled by <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

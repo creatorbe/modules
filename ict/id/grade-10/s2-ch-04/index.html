@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visualisasi Data dan Membaca Grafik dengan Kritis - Modul TIK Kelas 10 SMA</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="Modul TIK Kelas 10, Bab 4. Memilih jenis grafik sesuai pesan data. Merancang grafik yang jelas: judul, label, skala, warna. Mengenali grafik yang…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/id/grade-10/s2-ch-04/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-10/s2-ch-04/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-10/s2-ch-04/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Visualisasi Data dan Membaca Grafik dengan Kritis - Modul TIK Kelas 10 SMA">
+<meta property="og:description" content="Modul TIK Kelas 10, Bab 4. Memilih jenis grafik sesuai pesan data. Merancang grafik yang jelas: judul, label, skala, warna. Mengenali grafik yang…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/id/grade-10/s2-ch-04/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-id.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/id/grade-10/s2-ch-04/", "url": "https://creatorbe.github.io/modules/ict/id/grade-10/s2-ch-04/", "name": "Visualisasi Data dan Membaca Grafik dengan Kritis - Modul TIK Kelas 10 SMA", "description": "Modul TIK Kelas 10, Bab 4. Memilih jenis grafik sesuai pesan data. Merancang grafik yang jelas: judul, label, skala, warna. Mengenali grafik yang…", "inLanguage": "id", "image": "https://creatorbe.github.io/modules/ict/assets/cover-id.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/id/", "name": "Modul TIK Santri"}, "educationalLevel": "Kelas 10, SMA", "teaches": "Visualisasi Data dan Membaca Grafik dengan Kritis"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Modul TIK Santri", "item": "https://creatorbe.github.io/modules/ict/id/"}, {"@type": "ListItem", "position": 2, "name": "Kelas 10", "item": "https://creatorbe.github.io/modules/ict/id/grade-10/"}, {"@type": "ListItem", "position": 3, "name": "Visualisasi Data dan Membaca Grafik dengan Kritis - Modul TIK Kelas 10 SMA", "item": "https://creatorbe.github.io/modules/ict/id/grade-10/s2-ch-04/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">Modul TIK Santri</a><a href="../">Kelas 10</a><a class="language" lang="en" href="../../../en/grade-10/s2-ch-04/">English</a></nav></header><main><div class="head"><div class="kicker">Buku Materi · Kelas 10 · Semester 2 · Bab 4</div><h1>Visualisasi Data dan Membaca Grafik dengan Kritis</h1><div class="badges"><span>★ Inti</span><span>Pilar: Analisis Data</span></div><div class="scroll"><table class="alok"><tr><td><b>Teori (40')</b></td><td>5' pembuka · 25' materi · 10' kuis kilat</td></tr><tr><td><b>Praktikum (40')</b></td><td>5' mengetik · 30' lembar praktikum · 5' simpan &amp; cek lisan</td></tr></table></div></div><h2>Target Bab</h2>
+<p>Setelah bab ini, kamu bisa:</p>
+<ol>
+<li>Memilih jenis grafik sesuai pesan data.</li>
+<li>Merancang grafik yang jelas: judul, label, skala, warna.</li>
+<li>Mengenali grafik yang menyesatkan.</li>
+<li>Membuat grafik dengan Calc dan dengan Python (matplotlib).</li>
+<li>Menyampaikan cerita dari data (data storytelling).</li>
+</ol>
+<div class="box"><div class="t">Di dunia kerja</div>Grafik yang tepat membuat rapat lebih cepat mengambil keputusan. Sebaliknya, grafik menyesatkan sering dipakai untuk memanipulasi opini, jadi kemampuan membaca grafik secara kritis sangat penting.</div><h2>1. Pilih Grafik Sesuai Pesan</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:45%">Pesan</th>
+<th>Grafik</th>
+</tr>
+<tr>
+<td>Membandingkan kategori</td>
+<td>Batang/kolom</td>
+</tr>
+<tr>
+<td>Perubahan dari waktu ke waktu</td>
+<td>Garis</td>
+</tr>
+<tr>
+<td>Porsi dari keseluruhan (≤ 5 bagian)</td>
+<td>Pie/donat, atau batang bertumpuk 100%</td>
+</tr>
+<tr>
+<td>Hubungan dua angka</td>
+<td>Scatter (titik)</td>
+</tr>
+<tr>
+<td>Sebaran nilai</td>
+<td>Histogram</td>
+</tr>
+</table></div>
+<h2>2. Grafik yang Jelas</h2>
+<ul>
+<li>Judul yang menyampaikan pesan, misal "Setoran naik 30% sejak Ramadhan".</li>
+<li>Label sumbu dan satuan.</li>
+<li>Sumbu batang dimulai dari 0.</li>
+<li>Warna sedikit: satu warna untuk data utama, abu-abu untuk lainnya.</li>
+<li>Hapus hiasan yang tidak perlu (efek 3D, bayangan, garis kisi berlebihan).</li>
+</ul>
+<h2>3. Grafik yang Menyesatkan</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:45%">Trik</th>
+<th>Dampak</th>
+</tr>
+<tr>
+<td>Sumbu Y tidak dimulai dari 0 pada grafik batang</td>
+<td>Selisih kecil tampak sangat besar</td>
+</tr>
+<tr>
+<td>Grafik 3D atau pie miring</td>
+<td>Bagian depan tampak lebih besar</td>
+</tr>
+<tr>
+<td>Memotong rentang waktu</td>
+<td>Tren tampak naik padahal turun dalam jangka panjang</td>
+</tr>
+<tr>
+<td>Skala berbeda pada dua grafik yang dibandingkan</td>
+<td>Perbandingan menipu</td>
+</tr>
+<tr>
+<td>Tanpa sumber dan jumlah data</td>
+<td>Tidak bisa diperiksa</td>
+</tr>
+</table></div>
+<h2>4. Grafik dengan Python</h2>
+<pre class="code">import matplotlib.pyplot as plt
+bulan = ["Jan", "Feb", "Mar", "Apr"]
+setoran = [40, 46, 52, 61]
+plt.plot(bulan, setoran, marker="o")
+plt.title("Setoran hafalan naik setiap bulan")
+plt.xlabel("Bulan"); plt.ylabel("Total halaman")
+plt.ylim(0, 70)
+plt.savefig("setoran.png", dpi=150)</pre>
+<p class="small">Pasang sekali dengan <code>pip install matplotlib</code> (bila diizinkan guru). Di Thonny: Tools → Manage packages.</p><h2>Cara Manual vs Cara dengan AI</h2>
+<div class="two"><div><div class="box"><div class="t">Cara manual (wajib dikuasai)</div>Rancang grafik sendiri: tentukan pesannya dulu, lalu pilih jenisnya.</div></div><div><div class="box"><div class="t">Cara dengan AI</div>Contoh prompt:<br><i>"Grafik batang ini sumbu Y-nya dimulai dari 95 dan perbedaan 97 dan 99 tampak sangat besar. Jelaskan kenapa ini bisa menyesatkan."</i></div></div></div><p><b>Cek sebelum memakai jawaban AI:</b></p>
+<ol>
+<li>Buat ulang grafik dengan sumbu dari 0 dan bandingkan sendiri.</li>
+<li>Data dihitung dari sumber asli, bukan dari AI.</li>
+<li>Kode matplotlib dari AI diuji dan dipahami.</li>
+</ol>
+<h2>Adab: Tidak Mengurangi Takaran</h2>
+<div class="box adab"><div class="t">Tidak Mengurangi Takaran</div><div class="arab">وَيْلٌ لِّلْمُطَفِّفِينَ ﴿١﴾ الَّذِينَ إِذَا اكْتَالُوا عَلَى النَّاسِ يَسْتَوْفُونَ ﴿٢﴾ وَإِذَا كَالُوهُمْ أَو وَّزَنُوهُمْ يُخْسِرُونَ</div><p class="small" style="text-align:center"><i>"Celakalah bagi orang-orang yang curang (dalam takaran). Yaitu orang-orang yang apabila menerima takaran dari orang lain mereka minta dicukupkan, dan apabila mereka menakar atau menimbang untuk orang lain, mereka mengurangi."</i> (QS. Al-Muthaffifin: 1–3)</p><p>Ayat ini mengecam kecurangan dalam takaran dan timbangan. Dari sini kita belajar bahwa memanipulasi skala grafik untuk menipu pembaca adalah bentuk ketidakjujuran yang serupa: "menakar" informasi secara curang.</p>
+</div><h2>Ringkasan</h2>
+<ul>
+<li>Batang membandingkan, garis waktu, pie porsi (sedikit bagian), scatter hubungan.</li>
+<li>Judul berisi pesan, label sumbu, sumbu batang dari 0, warna sedikit.</li>
+<li>Waspadai sumbu terpotong, 3D, rentang waktu dipotong, tanpa sumber.</li>
+<li>matplotlib: plot/bar, title, xlabel, ylabel, ylim, savefig.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/id/grade-10/s2-ch-04.md">Edit halaman ini</a><a class="button" href="../../../pdf/ict-module-id-grade-10.pdf" download>Unduh PDF Kelas 10</a></div><div class="pager"><a class="button outline" href="../s2-ch-03/">← Sebelumnya</a><a class="button outline next" href="../s2-ch-05/">Berikutnya →</a></div></main><footer>Edisi 1 · 2026 · Disusun oleh <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

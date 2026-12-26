@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scratch I: Urutan Perintah dan Gerak - Modul TIK Kelas 7 SMP</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="Modul TIK Kelas 7, Bab 5. Mengenal layar Scratch: panggung, sprite, dan blok. Memahami koordinat x dan y di panggung. Menyusun urutan blok gerak, tampilan…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/id/grade-07/s2-ch-05/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-07/s2-ch-05/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-07/s2-ch-05/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Scratch I: Urutan Perintah dan Gerak - Modul TIK Kelas 7 SMP">
+<meta property="og:description" content="Modul TIK Kelas 7, Bab 5. Mengenal layar Scratch: panggung, sprite, dan blok. Memahami koordinat x dan y di panggung. Menyusun urutan blok gerak, tampilan…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/id/grade-07/s2-ch-05/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-id.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/id/grade-07/s2-ch-05/", "url": "https://creatorbe.github.io/modules/ict/id/grade-07/s2-ch-05/", "name": "Scratch I: Urutan Perintah dan Gerak - Modul TIK Kelas 7 SMP", "description": "Modul TIK Kelas 7, Bab 5. Mengenal layar Scratch: panggung, sprite, dan blok. Memahami koordinat x dan y di panggung. Menyusun urutan blok gerak, tampilan…", "inLanguage": "id", "image": "https://creatorbe.github.io/modules/ict/assets/cover-id.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/id/", "name": "Modul TIK Santri"}, "educationalLevel": "Kelas 7, SMP", "teaches": "Scratch I: Urutan Perintah dan Gerak"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Modul TIK Santri", "item": "https://creatorbe.github.io/modules/ict/id/"}, {"@type": "ListItem", "position": 2, "name": "Kelas 7", "item": "https://creatorbe.github.io/modules/ict/id/grade-07/"}, {"@type": "ListItem", "position": 3, "name": "Scratch I: Urutan Perintah dan Gerak - Modul TIK Kelas 7 SMP", "item": "https://creatorbe.github.io/modules/ict/id/grade-07/s2-ch-05/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">Modul TIK Santri</a><a href="../">Kelas 7</a><a class="language" lang="en" href="../../../en/grade-07/s2-ch-05/">English</a></nav></header><main><div class="head"><div class="kicker">Buku Materi · Kelas 7 · Semester 2 · Bab 5</div><h1>Scratch I: Urutan Perintah dan Gerak</h1><div class="badges"><span>★ Inti</span><span>⇄ Boleh digabung dengan Bab 6</span><span>Pilar: Algoritma dan Pemrograman</span></div><div class="scroll"><table class="alok"><tr><td><b>Teori (40')</b></td><td>5' pembuka · 25' materi · 10' kuis kilat</td></tr><tr><td><b>Praktikum (40')</b></td><td>5' mengetik · 30' lembar praktikum · 5' simpan &amp; cek lisan</td></tr></table></div></div><h2>Target Bab</h2>
+<p>Setelah bab ini, kamu bisa:</p>
+<ol>
+<li>Mengenal layar Scratch: panggung, sprite, dan blok.</li>
+<li>Memahami koordinat x dan y di panggung.</li>
+<li>Menyusun urutan blok gerak, tampilan, dan suara.</li>
+<li>Menggambar bentuk dengan ekstensi Pen.</li>
+<li>Menyimpan dan membuka proyek .sb3.</li>
+</ol>
+<div class="box"><div class="t">Di dunia kerja</div>Semua aplikasi, game, dan situs dibuat dari urutan perintah. Scratch melatih logika pemrograman yang sama dengan bahasa profesional seperti Python, yang akan kamu pelajari di kelas 8.</div><h2>1. Mengenal Scratch</h2>
+<p>Scratch adalah bahasa pemrograman <b>berbasis blok</b>: perintah disusun seperti puzzle, tanpa mengetik kode. Di lab dipakai <b>Scratch Desktop</b> yang bisa berjalan tanpa internet.</p>
+<div class="scroll"><table>
+<tr>
+<th style="width:30%">Bagian</th>
+<th>Fungsi</th>
+</tr>
+<tr>
+<td><b>Panggung (Stage)</b></td>
+<td>Tempat hasil program tampil. Ukurannya 480 × 360</td>
+</tr>
+<tr>
+<td><b>Sprite</b></td>
+<td>Tokoh/benda yang diprogram (bawaan: kucing)</td>
+</tr>
+<tr>
+<td><b>Palet blok</b> (kiri)</td>
+<td>Kumpulan blok berwarna sesuai kategori</td>
+</tr>
+<tr>
+<td><b>Area kode</b> (tengah)</td>
+<td>Tempat menyusun blok</td>
+</tr>
+<tr>
+<td><b>Bendera hijau / tanda stop</b></td>
+<td>Menjalankan / menghentikan program</td>
+</tr>
+</table></div>
+<div class="shot">[Screenshot: jendela Scratch Desktop dengan panggung, sprite, palet blok, dan area kode ditandai]</div><h2>2. Koordinat Panggung</h2>
+<div class="two"><div><p>Posisi di panggung ditulis <b>(x, y)</b>. Titik tengah adalah <b>(0, 0)</b>.</p>
+<ul>
+<li>x: dari <b>−240</b> (kiri) sampai <b>240</b> (kanan)</li>
+<li>y: dari <b>−180</b> (bawah) sampai <b>180</b> (atas)</li>
+</ul>
+<p>Arah: 90 = kanan, 0 = atas, −90 = kiri, 180 = bawah.</p>
+</div><div><div class="stage"><span class="ax x">x</span><span class="ax y">y</span><span class="o">(0,0)</span><span class="c1">(−240, 180)</span><span class="c2">(240, −180)</span></div></div></div><h2>3. Blok Penting</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:22%">Kategori (warna)</th>
+<th style="width:45%">Blok</th>
+<th>Fungsi</th>
+</tr>
+<tr>
+<td>Events (kuning)</td>
+<td><i>when green flag clicked</i></td>
+<td>Program mulai saat bendera hijau diklik</td>
+</tr>
+<tr>
+<td>Motion (biru)</td>
+<td><i>move (10) steps</i> · <i>turn ↻ (15) degrees</i></td>
+<td>Maju · berbelok</td>
+</tr>
+<tr>
+<td>Motion</td>
+<td><i>go to x: () y: ()</i> · <i>glide (1) secs to x: y:</i> · <i>point in direction (90)</i></td>
+<td>Pindah langsung · meluncur · menghadap arah</td>
+</tr>
+<tr>
+<td>Looks (ungu)</td>
+<td><i>say (Hello!) for (2) seconds</i> · <i>next costume</i></td>
+<td>Berbicara · ganti kostum (animasi)</td>
+</tr>
+<tr>
+<td>Control (oranye)</td>
+<td><i>wait (1) seconds</i></td>
+<td>Menunggu</td>
+</tr>
+<tr>
+<td>Pen (hijau tua)</td>
+<td><i>erase all</i> · <i>pen down</i> · <i>pen up</i> · <i>set pen color</i> · <i>set pen size</i></td>
+<td>Menggambar jejak sprite</td>
+</tr>
+</table></div>
+<p><b>Menambah Pen:</b> klik tombol <b>Add Extension</b> (pojok kiri bawah) → pilih <b>Pen</b>.</p>
+<h2>4. Urutan Itu Penting</h2>
+<div class="two"><div><div class="box"><div class="t">Program menggambar persegi</div>when green flag clicked<br>erase all<br>go to x: 0 y: 0 · point in direction 90<br>pen down<br>move 100 · turn ↻ 90<br>move 100 · turn ↻ 90<br>move 100 · turn ↻ 90<br>move 100 · turn ↻ 90<br>pen up</div></div><div><p>Kalau <i>pen down</i> ditaruh di akhir, tidak ada garis yang tergambar. Komputer mengerjakan perintah <b>persis sesuai urutan</b>.</p>
+<p>Di Bab 6, blok yang berulang ini akan diringkas dengan <i>repeat</i>.</p>
+</div></div><p><b>Menyimpan:</b> File → <b>Save to your computer</b> → file .sb3. <b>Membuka:</b> File → Load from your computer.</p>
+<h2>Cara Manual vs Cara dengan AI</h2>
+<div class="two"><div><div class="box"><div class="t">Cara manual (wajib dikuasai)</div>Susun blok sendiri, jalankan, amati, perbaiki. Begitulah programmer bekerja.</div></div><div><div class="box"><div class="t">Cara dengan AI</div>Contoh prompt:<br><i>"Di Scratch 3, urutan blok apa untuk menggambar segitiga sama sisi dengan ekstensi Pen? Tulis daftar bloknya."</i></div></div></div><p><b>Cek sebelum memakai jawaban AI:</b></p>
+<ol>
+<li>Nama blok dari AI mungkin sedikit berbeda dengan Scratch di lab. Cari blok yang fungsinya sama.</li>
+<li>Cek sudut beloknya: untuk segitiga sama sisi, belok 120°, bukan 60°.</li>
+<li>Jalankan programnya. Hasil di panggung adalah juri terakhir.</li>
+</ol>
+<h2>Adab: Bersungguh-sungguh dan Tidak Mudah Menyerah</h2>
+<div class="box adab"><div class="t">Bersungguh-sungguh dan Tidak Mudah Menyerah</div><div class="arab">احْرِصْ عَلَى مَا يَنْفَعُكَ، وَاسْتَعِنْ بِاللَّهِ، وَلَا تَعْجَزْ</div><p class="small" style="text-align:center"><i>"Bersemangatlah terhadap apa yang bermanfaat bagimu, mintalah pertolongan kepada Allah, dan janganlah engkau lemah."</i> (HR. Muslim no. 2664)</p><p>Program jarang langsung benar. Cari kesalahannya dengan teliti (<i>debugging</i>), berdoa, dan jangan menyerah sebelum berhasil.</p>
+</div><h2>Ringkasan</h2>
+<ul>
+<li>Scratch: susun blok, klik bendera hijau, lihat hasil di panggung.</li>
+<li>Koordinat: x −240..240, y −180..180, tengah (0, 0).</li>
+<li>Pen: erase all, pen down (mulai menggambar), pen up (berhenti).</li>
+<li>Urutan blok menentukan hasil.</li>
+<li>Simpan dengan File → Save to your computer (.sb3).</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/id/grade-07/s2-ch-05.md">Edit halaman ini</a><a class="button" href="../../../pdf/ict-module-id-grade-07.pdf" download>Unduh PDF Kelas 7</a></div><div class="pager"><a class="button outline" href="../s2-ch-04/">← Sebelumnya</a><a class="button outline next" href="../s2-ch-06/">Berikutnya →</a></div></main><footer>Edisi 1 · 2026 · Disusun oleh <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calc II: IF, COUNTIF, Sort, Filter, and Charts - ICT Module Grade 8 Junior High</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="ICT Module Grade 8, Chapter 5. Make automatic decisions with the IF function. Count and sum conditional data with COUNTIF and SUMIF. Sort and filter data…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/en/grade-08/s1-ch-05/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-08/s1-ch-05/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-08/s1-ch-05/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Calc II: IF, COUNTIF, Sort, Filter, and Charts - ICT Module Grade 8 Junior High">
+<meta property="og:description" content="ICT Module Grade 8, Chapter 5. Make automatic decisions with the IF function. Count and sum conditional data with COUNTIF and SUMIF. Sort and filter data…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/en/grade-08/s1-ch-05/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/en/grade-08/s1-ch-05/", "url": "https://creatorbe.github.io/modules/ict/en/grade-08/s1-ch-05/", "name": "Calc II: IF, COUNTIF, Sort, Filter, and Charts - ICT Module Grade 8 Junior High", "description": "ICT Module Grade 8, Chapter 5. Make automatic decisions with the IF function. Count and sum conditional data with COUNTIF and SUMIF. Sort and filter data…", "inLanguage": "en", "image": "https://creatorbe.github.io/modules/ict/assets/cover-en.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/en/", "name": "ICT Module for Santri"}, "educationalLevel": "Grade 8, Junior High", "teaches": "Calc II: IF, COUNTIF, Sort, Filter, and Charts"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ICT Module for Santri", "item": "https://creatorbe.github.io/modules/ict/en/"}, {"@type": "ListItem", "position": 2, "name": "Grade 8", "item": "https://creatorbe.github.io/modules/ict/en/grade-08/"}, {"@type": "ListItem", "position": 3, "name": "Calc II: IF, COUNTIF, Sort, Filter, and Charts - ICT Module Grade 8 Junior High", "item": "https://creatorbe.github.io/modules/ict/en/grade-08/s1-ch-05/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">ICT Module for Santri</a><a href="../">Grade 8</a><a class="language" lang="id" href="../../../id/grade-08/s1-ch-05/">Bahasa Indonesia</a></nav></header><main><div class="head"><div class="kicker">Learning Book · Grade 8 · Semester 1 · Chapter 5</div><h1>Calc II: IF, COUNTIF, Sort, Filter, and Charts</h1><div class="badges"><span>★ Core</span><span>Strand: Office Applications</span></div><div class="scroll"><table class="alok"><tr><td><b>Theory (40')</b></td><td>5' opening · 25' lesson · 10' quick quiz</td></tr><tr><td><b>Practicum (40')</b></td><td>5' typing · 30' practicum sheet · 5' save &amp; oral check</td></tr></table></div></div><h2>Chapter Goals</h2>
+<p>After this chapter, you can:</p>
+<ol>
+<li>Make automatic decisions with the IF function.</li>
+<li>Count and sum conditional data with COUNTIF and SUMIF.</li>
+<li>Sort and filter data (Sort and AutoFilter).</li>
+<li>Colour cells automatically with Conditional Formatting.</li>
+<li>Make suitable charts from data.</li>
+</ol>
+<div class="box"><div class="t">In the workplace</div>Teachers process grades, admins process sales data, HR processes attendance. All use IF, filters, and charts to make decisions quickly.</div><h2>1. The IF Function</h2>
+<p><code>=IF(condition; value_if_true; value_if_false)</code></p>
+<div class="scroll"><table>
+<tr>
+<th style="width:50%">Example</th>
+<th>Meaning</th>
+</tr>
+<tr>
+<td><code>=IF(B2&gt;=75;"Pass";"Remedial")</code></td>
+<td>If B2 ≥ 75 write Pass, otherwise write Remedial</td>
+</tr>
+<tr>
+<td><code>=IF(B2&gt;=90;"A";IF(B2&gt;=80;"B";"C"))</code></td>
+<td>Nested IF: A, B, or C</td>
+</tr>
+<tr>
+<td><code>=IF(C2&gt;0;C2*10%;0)</code></td>
+<td>A 10% bonus if sales are above 0</td>
+</tr>
+</table></div>
+<p class="small">Comparison operators: <code>=</code> <code>&lt;&gt;</code> (not equal) <code>&gt;</code> <code>&lt;</code> <code>&gt;=</code> <code>&lt;=</code>. Text inside a formula goes between quotation marks.</p><h2>2. COUNTIF, SUMIF, and AVERAGEIF</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:18%">Function</th>
+<th style="width:45%">Example</th>
+<th>Meaning</th>
+</tr>
+<tr>
+<td><code>COUNTIF</code></td>
+<td><code>=COUNTIF(C2:C9;"Pass")</code></td>
+<td>Number of cells containing Pass</td>
+</tr>
+<tr>
+<td><code>COUNTIF</code></td>
+<td><code>=COUNTIF(B2:B9;"&gt;=75")</code></td>
+<td>Number of scores ≥ 75</td>
+</tr>
+<tr>
+<td><code>SUMIF</code></td>
+<td><code>=SUMIF(A2:A9;"Canteen";C2:C9)</code></td>
+<td>Sum of C where A = Canteen</td>
+</tr>
+<tr>
+<td><code>AVERAGEIF</code></td>
+<td><code>=AVERAGEIF(D2:D9;"7A";B2:B9)</code></td>
+<td>Average score of class 7A</td>
+</tr>
+</table></div>
+<h2>3. Sort, Filter, and Conditional Formatting</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:22%">Feature</th>
+<th>How</th>
+</tr>
+<tr>
+<td>Sorting</td>
+<td>Select the table (including headings) → <b>Data → Sort</b> → choose the column, Ascending/Descending</td>
+</tr>
+<tr>
+<td>Filtering</td>
+<td>Click in the table → <b>Data → AutoFilter</b> (Ctrl+Shift+L) → click the arrow in a column heading</td>
+</tr>
+<tr>
+<td>Automatic colour</td>
+<td>Select cells → <b>Format → Conditional → Condition…</b> → e.g. "cell value is less than 75" → choose a style (e.g. Bad)</td>
+</tr>
+</table></div>
+<h2>4. Charts</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:35%">Type</th>
+<th>Good for</th>
+</tr>
+<tr>
+<td>Column/bar</td>
+<td>Comparing categories</td>
+</tr>
+<tr>
+<td>Line</td>
+<td>Change over time</td>
+</tr>
+<tr>
+<td>Pie</td>
+<td>Shares of a whole (at most ± 6 parts)</td>
+</tr>
+</table></div>
+<p>Select the data (including column headings) → <b>Insert → Chart</b> → choose a type → Next → give the chart and axes titles → Finish.</p>
+<h2>Manual Way vs AI Way</h2>
+<div class="two"><div><div class="box"><div class="t">Manual way (must be mastered)</div>Write the IF yourself by translating the sentence "if … then … otherwise …" into a formula.</div></div><div><div class="box"><div class="t">AI way</div>Example prompt:<br><i>"In LibreOffice Calc, make a nested IF: score ≥ 90 = Mumtaz, ≥ 80 = Jayyid Jiddan, ≥ 70 = Jayyid, otherwise = Maqbul. The score is in B2."</i></div></div></div><p><b>Check before using an AI answer:</b></p>
+<ol>
+<li>Test at the boundaries: 90, 89, 80, 79, 70, 69.</li>
+<li>Make sure the separator is ; and the quotation marks are straight ("), not curly.</li>
+<li>Nested IF conditions must go from the largest.</li>
+</ol>
+<h2>Adab: Fairness in Weighing</h2>
+<div class="box adab"><div class="t">Fairness in Weighing</div><div class="arab">وَأَقِيمُوا الْوَزْنَ بِالْقِسْطِ وَلَا تُخْسِرُوا الْمِيزَانَ</div><p class="small" style="text-align:center"><i>"And establish weight in justice and do not make the balance deficient."</i> (Qur'an, Ar-Rahman: 9)</p><p>This verse commands justice in measuring and weighing. The same lesson applies when processing other people's grades and data: the rule (formula) must be the same for everyone, without favouritism.</p>
+</div><h2>Summary</h2>
+<ul>
+<li>IF(condition; true; false). Nested IF from the largest condition.</li>
+<li>COUNTIF counts, SUMIF sums, AVERAGEIF averages, all conditionally.</li>
+<li>Data → Sort sorts, Data → AutoFilter filters.</li>
+<li>Conditional Formatting colours automatically.</li>
+<li>Choose the chart type to suit the purpose.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/en/grade-08/s1-ch-05.md">Edit this page</a><a class="button" href="../../../pdf/ict-module-en-grade-08.pdf" download>Download PDF Grade 8</a></div><div class="pager"><a class="button outline" href="../s1-ch-04/">← Previous</a><a class="button outline next" href="../s1-ch-06/">Next →</a></div></main><footer>Edition 1 · 2026 · Compiled by <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basic Networking: Getting to Know Our Lab Network - ICT Module Grade 8 Junior High</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="ICT Module Grade 8, Chapter 5. Tell LAN, WAN, and the internet apart. Know network devices: switch, router, access point, UTP cable. Understand IP…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/en/grade-08/s2-ch-05/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-08/s2-ch-05/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-08/s2-ch-05/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Basic Networking: Getting to Know Our Lab Network - ICT Module Grade 8 Junior High">
+<meta property="og:description" content="ICT Module Grade 8, Chapter 5. Tell LAN, WAN, and the internet apart. Know network devices: switch, router, access point, UTP cable. Understand IP…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/en/grade-08/s2-ch-05/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/en/grade-08/s2-ch-05/", "url": "https://creatorbe.github.io/modules/ict/en/grade-08/s2-ch-05/", "name": "Basic Networking: Getting to Know Our Lab Network - ICT Module Grade 8 Junior High", "description": "ICT Module Grade 8, Chapter 5. Tell LAN, WAN, and the internet apart. Know network devices: switch, router, access point, UTP cable. Understand IP…", "inLanguage": "en", "image": "https://creatorbe.github.io/modules/ict/assets/cover-en.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/en/", "name": "ICT Module for Santri"}, "educationalLevel": "Grade 8, Junior High", "teaches": "Basic Networking: Getting to Know Our Lab Network"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ICT Module for Santri", "item": "https://creatorbe.github.io/modules/ict/en/"}, {"@type": "ListItem", "position": 2, "name": "Grade 8", "item": "https://creatorbe.github.io/modules/ict/en/grade-08/"}, {"@type": "ListItem", "position": 3, "name": "Basic Networking: Getting to Know Our Lab Network - ICT Module Grade 8 Junior High", "item": "https://creatorbe.github.io/modules/ict/en/grade-08/s2-ch-05/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">ICT Module for Santri</a><a href="../">Grade 8</a><a class="language" lang="id" href="../../../id/grade-08/s2-ch-05/">Bahasa Indonesia</a></nav></header><main><div class="head"><div class="kicker">Learning Book · Grade 8 · Semester 2 · Chapter 5</div><h1>Basic Networking: Getting to Know Our Lab Network</h1><div class="badges"><span>★ Core</span><span>Strand: Networks and the Internet</span></div><div class="scroll"><table class="alok"><tr><td><b>Theory (40')</b></td><td>5' opening · 25' lesson · 10' quick quiz</td></tr><tr><td><b>Practicum (40')</b></td><td>5' typing · 30' practicum sheet · 5' save &amp; oral check</td></tr></table></div></div><h2>Chapter Goals</h2>
+<p>After this chapter, you can:</p>
+<ol>
+<li>Tell LAN, WAN, and the internet apart.</li>
+<li>Know network devices: switch, router, access point, UTP cable.</li>
+<li>Understand IP addresses, gateways, and DHCP.</li>
+<li>Use the ipconfig and ping commands.</li>
+<li>Draw the lab's network topology.</li>
+</ol>
+<div class="box"><div class="t">In the workplace</div>Network technicians, school IT admins, and internet providers are much needed. Basic networking knowledge also helps anyone fix "no internet connection" problems themselves.</div><h2>1. Types of Network</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:15%">Type</th>
+<th style="width:30%">Coverage</th>
+<th>Example</th>
+</tr>
+<tr>
+<td>LAN</td>
+<td>One building/small area</td>
+<td>The computer lab network</td>
+</tr>
+<tr>
+<td>WAN</td>
+<td>Between cities/countries</td>
+<td>A bank's branch-office network</td>
+</tr>
+<tr>
+<td>Internet</td>
+<td>Worldwide</td>
+<td>A network of many networks</td>
+</tr>
+</table></div>
+<h2>2. Network Devices</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:30%">Device</th>
+<th>Function</th>
+</tr>
+<tr>
+<td>UTP cable + RJ45 connector</td>
+<td>Connects devices by cable</td>
+</tr>
+<tr>
+<td>Switch</td>
+<td>Connects many computers within one LAN</td>
+</tr>
+<tr>
+<td>Router</td>
+<td>Connects the LAN to other networks (the internet) and manages traffic. Example: MikroTik</td>
+</tr>
+<tr>
+<td>Access point</td>
+<td>Broadcasts WiFi</td>
+</tr>
+<tr>
+<td>Modem/ONT</td>
+<td>Connects to the internet service provider (ISP)</td>
+</tr>
+</table></div>
+<div class="flow"><div class="fbox">Lab computer</div><div class="farrow">→</div><div class="fbox">Switch</div><div class="farrow">→</div><div class="fbox">Router (MikroTik)</div><div class="farrow">→</div><div class="fbox">Modem/ONT</div><div class="farrow">→</div><div class="fbox">Internet</div></div><h2>3. IP Addresses</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:20%">Term</th>
+<th style="width:45%">Meaning</th>
+<th>Example</th>
+</tr>
+<tr>
+<td>IP address</td>
+<td>A device's "home address" on the network</td>
+<td><code>192.168.10.25</code></td>
+</tr>
+<tr>
+<td>Subnet mask</td>
+<td>Sets the boundary of the local network</td>
+<td><code>255.255.255.0</code></td>
+</tr>
+<tr>
+<td>Default gateway</td>
+<td>The exit to other networks (the router)</td>
+<td><code>192.168.10.1</code></td>
+</tr>
+<tr>
+<td>DNS</td>
+<td>Translates site names into IP addresses</td>
+<td><code>8.8.8.8</code></td>
+</tr>
+<tr>
+<td>DHCP</td>
+<td>Hands out IP addresses automatically</td>
+<td>Run by the router</td>
+</tr>
+<tr>
+<td>MAC address</td>
+<td>A network card's unique number</td>
+<td><code>3C-52-82-…</code></td>
+</tr>
+</table></div>
+<h2>4. Diagnostic Commands</h2>
+<p>Open <b>Command Prompt</b> (Start → type cmd → Enter):</p>
+<div class="scroll"><table>
+<tr>
+<th style="width:30%">Command</th>
+<th>Function</th>
+</tr>
+<tr>
+<td><code>ipconfig</code></td>
+<td>See the IP address, subnet mask, and gateway</td>
+</tr>
+<tr>
+<td><code>ipconfig /all</code></td>
+<td>Full details including MAC address and DNS</td>
+</tr>
+<tr>
+<td><code>ping 192.168.10.1</code></td>
+<td>Test the connection to another device. A reply = connected</td>
+</tr>
+<tr>
+<td><code>hostname</code></td>
+<td>The computer's name</td>
+</tr>
+</table></div>
+<div class="box warn"><div class="t">Ethics</div>Only run the diagnostic commands taught. Changing network settings or trying to access other devices without permission is forbidden.</div><h2>Manual Way vs AI Way</h2>
+<div class="two"><div><div class="box"><div class="t">Manual way (must be mastered)</div>Trace the lab's cables and devices yourself with the teacher, then draw the topology.</div></div><div><div class="box"><div class="t">AI way</div>Example prompt:<br><i>"My ping to the gateway 192.168.10.1 says 'Request timed out', but 127.0.0.1 works. What are the likely causes for a beginner?"</i></div></div></div><p><b>Check before using an AI answer:</b></p>
+<ol>
+<li>The AI's suggestions are possibilities. Check the cable and switch lights first.</li>
+<li>Do not change network settings without the teacher's permission.</li>
+<li>Report to the teacher if the problem continues.</li>
+</ol>
+<h2>Adab: Strengthening One Another</h2>
+<div class="box adab"><div class="t">Strengthening One Another</div><div class="arab">الْمُؤْمِنُ لِلْمُؤْمِنِ كَالْبُنْيَانِ يَشُدُّ بَعْضُهُ بَعْضًا</div><p class="small" style="text-align:center"><i>"A believer to another believer is like a building whose parts support one another."</i> (Narrated by Al-Bukhari no. 481 and Muslim no. 2585)</p><p>This hadith is about brotherhood among believers. A computer network works because every device plays its role and connects to the others. So do we: strengthening one another, not damaging a shared network.</p>
+</div><h2>Summary</h2>
+<ul>
+<li>LAN is local, WAN is wide, the internet is a network of networks.</li>
+<li>A switch connects computers, a router connects networks, an access point broadcasts WiFi.</li>
+<li>IP is a device's address, the gateway is the exit, DHCP hands out IPs, DNS translates names.</li>
+<li>ipconfig shows the IP, ping tests a connection.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/en/grade-08/s2-ch-05.md">Edit this page</a><a class="button" href="../../../pdf/ict-module-en-grade-08.pdf" download>Download PDF Grade 8</a></div><div class="pager"><a class="button outline" href="../s2-ch-04/">← Previous</a><a class="button outline next" href="../s2-ch-06/">Next →</a></div></main><footer>Edition 1 · 2026 · Compiled by <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

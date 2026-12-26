@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proyek Tim: Aplikasi untuk Pesantren - Modul TIK Kelas 11 SMA</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="Modul TIK Kelas 11, Bab 8. Membangun aplikasi web lengkap (Flask + SQLite atau sejenisnya) dalam tim. Menerapkan manajemen proyek: Kanban, Git, tenggat…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/id/grade-11/s2-ch-08/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-11/s2-ch-08/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-11/s2-ch-08/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Proyek Tim: Aplikasi untuk Pesantren - Modul TIK Kelas 11 SMA">
+<meta property="og:description" content="Modul TIK Kelas 11, Bab 8. Membangun aplikasi web lengkap (Flask + SQLite atau sejenisnya) dalam tim. Menerapkan manajemen proyek: Kanban, Git, tenggat…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/id/grade-11/s2-ch-08/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-id.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/id/grade-11/s2-ch-08/", "url": "https://creatorbe.github.io/modules/ict/id/grade-11/s2-ch-08/", "name": "Proyek Tim: Aplikasi untuk Pesantren - Modul TIK Kelas 11 SMA", "description": "Modul TIK Kelas 11, Bab 8. Membangun aplikasi web lengkap (Flask + SQLite atau sejenisnya) dalam tim. Menerapkan manajemen proyek: Kanban, Git, tenggat…", "inLanguage": "id", "image": "https://creatorbe.github.io/modules/ict/assets/cover-id.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/id/", "name": "Modul TIK Santri"}, "educationalLevel": "Kelas 11, SMA", "teaches": "Proyek Tim: Aplikasi untuk Pesantren"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Modul TIK Santri", "item": "https://creatorbe.github.io/modules/ict/id/"}, {"@type": "ListItem", "position": 2, "name": "Kelas 11", "item": "https://creatorbe.github.io/modules/ict/id/grade-11/"}, {"@type": "ListItem", "position": 3, "name": "Proyek Tim: Aplikasi untuk Pesantren - Modul TIK Kelas 11 SMA", "item": "https://creatorbe.github.io/modules/ict/id/grade-11/s2-ch-08/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">Modul TIK Santri</a><a href="../">Kelas 11</a><a class="language" lang="en" href="../../../en/grade-11/s2-ch-08/">English</a></nav></header><main><div class="head"><div class="kicker">Buku Materi · Kelas 11 · Semester 2 · Bab 8</div><h1>Proyek Tim: Aplikasi untuk Pesantren</h1><div class="badges"><span>★ Inti</span><span>Pilar: Proyek Lintas Bidang</span></div><div class="scroll"><table class="alok"><tr><td><b>Teori (40')</b></td><td>5' pembuka · 20' review rencana (Bab 3) · 15' pembagian sprint</td></tr><tr><td><b>Praktikum (40')</b></td><td>40' pengerjaan (3–4 pertemuan) + demo dan presentasi</td></tr></table></div></div><h2>Target Bab</h2>
+<p>Setelah bab ini, kamu bisa:</p>
+<ol>
+<li>Membangun aplikasi web lengkap (Flask + SQLite atau sejenisnya) dalam tim.</li>
+<li>Menerapkan manajemen proyek: Kanban, Git, tenggat.</li>
+<li>Menguji aplikasi dengan pengguna nyata.</li>
+<li>Menulis dokumentasi untuk pengguna dan pengembang.</li>
+<li>Mempresentasikan dan mendemokan aplikasi.</li>
+</ol>
+<div class="box"><div class="t">Di dunia kerja</div>Proyek ini meniru kerja tim pengembang perangkat lunak profesional, dari rencana sampai rilis. Hasilnya menjadi portofolio yang kuat untuk kuliah dan kerja.</div><h2>1. Syarat Minimal Aplikasi</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:20%">Aspek</th>
+<th>Syarat</th>
+</tr>
+<tr>
+<td>Fungsi</td>
+<td>CRUD lengkap untuk data utama + 1 fitur ringkasan/laporan</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>Basis data dengan minimal 2 tabel berelasi</td>
+</tr>
+<tr>
+<td>Keamanan</td>
+<td>Query berparameter, validasi server, tanpa data pribadi asli</td>
+</tr>
+<tr>
+<td>Tampilan</td>
+<td>Responsif, mudah dipakai (prinsip UI/UX)</td>
+</tr>
+<tr>
+<td>Kolaborasi</td>
+<td>Repositori Git bersama, setiap anggota punya commit</td>
+</tr>
+<tr>
+<td>Dokumentasi</td>
+<td>README: tujuan, cara pakai, cara menjalankan, keterbatasan, pernyataan AI</td>
+</tr>
+</table></div>
+<h2>2. Sprint (Putaran Kerja)</h2>
+<div class="flow"><div class="fbox">Sprint 1<br><span class="small">basis data dan halaman daftar</span></div><div class="farrow">→</div><div class="fbox">Sprint 2<br><span class="small">tambah, ubah, hapus</span></div><div class="farrow">→</div><div class="fbox">Sprint 3<br><span class="small">laporan dan tampilan</span></div><div class="farrow">→</div><div class="fbox">Sprint 4<br><span class="small">uji pengguna dan perbaikan</span></div></div><p>Di akhir setiap sprint, tunjukkan hasil yang bisa dipakai (demo kecil) kepada guru.</p>
+<h2>3. Uji Pengguna dan Rilis</h2>
+<ul>
+<li>Beri 3 pengguna nyata (santri/pengurus) tugas, amati, catat masalah.</li>
+<li>Perbaiki masalah prioritas tinggi dulu.</li>
+<li>Rilis: jalankan di PC/server lab dan tunjukkan ke klien (bagian pesantren terkait).</li>
+</ul>
+<h2>Cara Manual vs Cara dengan AI</h2>
+<div class="two"><div><div class="box"><div class="t">Cara manual (wajib dikuasai)</div>Rancangan, kode inti, dan keputusan teknis dibuat tim. AI sebagai asisten yang dicatat.</div></div><div><div class="box"><div class="t">Cara dengan AI</div>Contoh prompt:<br><i>"Review struktur folder dan app.py proyek Flask kami: apakah ada masalah keamanan atau struktur yang perlu diperbaiki? Sebutkan saja temuannya: [ringkasan kode]."</i></div></div></div><p><b>Cek sebelum memakai jawaban AI:</b></p>
+<ol>
+<li>Setiap temuan diuji dan diperbaiki oleh tim.</li>
+<li>Bantuan AI dicatat di README.</li>
+<li>Setiap anggota harus bisa menjelaskan bagian kodenya.</li>
+</ol>
+<h2>Adab: Kekuatan Ada dalam Kebersamaan</h2>
+<div class="box adab"><div class="t">Kekuatan Ada dalam Kebersamaan</div><div class="arab">يَدُ اللَّهِ مَعَ الْجَمَاعَةِ</div><p class="small" style="text-align:center"><i>"Tangan (pertolongan) Allah bersama jamaah."</i> (HR. At-Tirmidzi no. 2166; dinilai shahih oleh Al-Albani)</p><p>Hadits ini tentang pentingnya menjaga persatuan kaum muslimin. Pelajaran yang sama berlaku dalam kerja tim: musyawarah, saling membantu, dan tidak berjalan sendiri-sendiri membuat pekerjaan lebih berkah dan berhasil.</p>
+</div><h2>Ringkasan</h2>
+<ul>
+<li>Syarat: CRUD + laporan, 2 tabel berelasi, aman, responsif, Git, README.</li>
+<li>Kerja dalam 4 sprint dengan demo setiap akhir sprint.</li>
+<li>Uji dengan 3 pengguna nyata, perbaiki, rilis.</li>
+<li>Setiap anggota bertanggung jawab atas bagiannya.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/id/grade-11/s2-ch-08.md">Edit halaman ini</a><a class="button" href="../../../pdf/ict-module-id-grade-11.pdf" download>Unduh PDF Kelas 11</a></div><div class="pager"><a class="button outline" href="../s2-ch-07/">← Sebelumnya</a><a class="button outline next" href="../s2-ch-09/">Berikutnya →</a></div></main><footer>Edisi 1 · 2026 · Disusun oleh <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

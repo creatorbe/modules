@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agen AI dan Otomasi Alur Kerja - Modul TIK Kelas 12 SMA</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="Modul TIK Kelas 12, Bab 2. Menjelaskan beda chatbot dan agen AI. Memahami komponen agen: model, alat (tools), memori, dan perulangan. Merancang alur kerja…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/id/grade-12/s1-ch-02/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-12/s1-ch-02/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-12/s1-ch-02/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Agen AI dan Otomasi Alur Kerja - Modul TIK Kelas 12 SMA">
+<meta property="og:description" content="Modul TIK Kelas 12, Bab 2. Menjelaskan beda chatbot dan agen AI. Memahami komponen agen: model, alat (tools), memori, dan perulangan. Merancang alur kerja…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/id/grade-12/s1-ch-02/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-id.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/id/grade-12/s1-ch-02/", "url": "https://creatorbe.github.io/modules/ict/id/grade-12/s1-ch-02/", "name": "Agen AI dan Otomasi Alur Kerja - Modul TIK Kelas 12 SMA", "description": "Modul TIK Kelas 12, Bab 2. Menjelaskan beda chatbot dan agen AI. Memahami komponen agen: model, alat (tools), memori, dan perulangan. Merancang alur kerja…", "inLanguage": "id", "image": "https://creatorbe.github.io/modules/ict/assets/cover-id.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/id/", "name": "Modul TIK Santri"}, "educationalLevel": "Kelas 12, SMA", "teaches": "Agen AI dan Otomasi Alur Kerja"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Modul TIK Santri", "item": "https://creatorbe.github.io/modules/ict/id/"}, {"@type": "ListItem", "position": 2, "name": "Kelas 12", "item": "https://creatorbe.github.io/modules/ict/id/grade-12/"}, {"@type": "ListItem", "position": 3, "name": "Agen AI dan Otomasi Alur Kerja - Modul TIK Kelas 12 SMA", "item": "https://creatorbe.github.io/modules/ict/id/grade-12/s1-ch-02/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">Modul TIK Santri</a><a href="../">Kelas 12</a><a class="language" lang="en" href="../../../en/grade-12/s1-ch-02/">English</a></nav></header><main><div class="head"><div class="kicker">Buku Materi · Kelas 12 · Semester 1 · Bab 2</div><h1>Agen AI dan Otomasi Alur Kerja</h1><div class="badges"><span>★ Inti</span><span>Pilar: Kecerdasan Artifisial</span></div><div class="scroll"><table class="alok"><tr><td><b>Teori (40')</b></td><td>5' pembuka · 25' materi · 10' kuis kilat</td></tr><tr><td><b>Praktikum (40')</b></td><td>5' mengetik · 30' lembar praktikum · 5' simpan &amp; cek lisan</td></tr></table></div></div><h2>Target Bab</h2>
+<p>Setelah bab ini, kamu bisa:</p>
+<ol>
+<li>Menjelaskan beda chatbot dan agen AI.</li>
+<li>Memahami komponen agen: model, alat (tools), memori, dan perulangan.</li>
+<li>Merancang alur kerja otomatis dengan persetujuan manusia.</li>
+<li>Membuat agen sederhana yang memanggil fungsi Python.</li>
+<li>Mengenali risiko agen dan cara membatasinya.</li>
+</ol>
+<div class="box"><div class="t">Di dunia kerja</div>Perusahaan mulai memakai agen AI untuk menyusun laporan, membalas email rutin, dan mengolah data. Orang yang mampu merancang otomasi yang aman dan diawasi manusia akan sangat dibutuhkan.</div><h2>1. Chatbot vs Agen</h2>
+<div class="two"><div><div class="box"><div class="t">Chatbot</div>Menjawab pertanyaan dengan teks. Tidak melakukan tindakan.</div></div><div><div class="box"><div class="t">Agen AI</div>Merencanakan langkah, <b>memakai alat</b> (mencari data, menghitung, membuat file, mengirim pesan), mengamati hasil, lalu melanjutkan sampai tugas selesai.</div></div></div><h2>2. Komponen Agen</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:25%">Komponen</th>
+<th>Contoh</th>
+</tr>
+<tr>
+<td>Model (LLM)</td>
+<td>Memahami perintah dan memutuskan langkah</td>
+</tr>
+<tr>
+<td>Alat (tools)</td>
+<td>Fungsi Python: cari_santri(), hitung_rekap(), buat_draf_pengumuman()</td>
+</tr>
+<tr>
+<td>Memori</td>
+<td>Riwayat langkah dan hasil sebelumnya</td>
+</tr>
+<tr>
+<td>Perulangan</td>
+<td>Pikir → pakai alat → amati → ulangi, dengan batas langkah</td>
+</tr>
+<tr>
+<td>Pengawasan</td>
+<td>Manusia menyetujui sebelum tindakan penting</td>
+</tr>
+</table></div>
+<h2>3. Agen Sederhana dengan Python</h2>
+<pre class="code">ALAT = {"rekap_kelas": rekap_kelas, "cari_santri": cari_santri}
+instruksi = '''Kamu agen admin. Alat: rekap_kelas(kelas), cari_santri(nama).
+Balas HANYA JSON: {"alat": "...", "argumen": "..."} atau {"selesai": "jawaban"}'''
+
+riwayat = instruksi + "\nTugas: " + tugas
+for langkah in range(5):                     # batas langkah
+    keputusan = json.loads(tanya(riwayat))
+    if "selesai" in keputusan:
+        print(keputusan["selesai"]); break
+    hasil = ALAT[keputusan["alat"]](keputusan["argumen"])
+    riwayat += f"\nHasil {keputusan['alat']}: {hasil}"</pre>
+<p class="small">Model kecil kadang tidak mengikuti format JSON. Tangani dengan try/except dan minta ulang.</p><h2>4. Aturan Aman Agen</h2>
+<ul>
+<li><b>Persetujuan manusia</b> untuk tindakan yang berdampak: mengirim pesan, mengubah/menghapus data, membayar.</li>
+<li>Batasi alat hanya yang diperlukan (prinsip hak minimum).</li>
+<li>Batasi jumlah langkah dan waktu.</li>
+<li>Catat semua langkah (log) agar bisa diperiksa.</li>
+<li>Uji dengan data contoh dulu.</li>
+</ul>
+<p class="small">Alat otomasi alur kerja seperti n8n (open source, bisa dipasang di server sendiri) menghubungkan formulir, spreadsheet, email, dan AI tanpa banyak kode.</p><h2>Cara Manual vs Cara dengan AI</h2>
+<div class="two"><div><div class="box"><div class="t">Cara manual (wajib dikuasai)</div>Rancang alur kerja dan titik persetujuan manusia di kertas sebelum membuat agen.</div></div><div><div class="box"><div class="t">Cara dengan AI</div>Contoh prompt:<br><i>"Saya membuat agen AI yang membuat draf pengumuman dari data jadwal. Titik mana saja yang wajib meminta persetujuan manusia? Jelaskan risikonya."</i></div></div></div><p><b>Cek sebelum memakai jawaban AI:</b></p>
+<ol>
+<li>Terapkan persetujuan manusia sesuai rancanganmu, bukan hanya saran AI.</li>
+<li>Uji dengan data contoh.</li>
+<li>Jangan beri agen akses ke data atau akun nyata saat latihan.</li>
+</ol>
+<h2>Adab: Memikirkan Akibat Sebelum Bertindak</h2>
+<div class="box adab"><div class="t">Memikirkan Akibat Sebelum Bertindak</div><div class="arab">يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ وَلْتَنظُرْ نَفْسٌ مَّا قَدَّمَتْ لِغَدٍ</div><p class="small" style="text-align:center"><i>"Wahai orang-orang yang beriman, bertakwalah kepada Allah dan hendaklah setiap diri memperhatikan apa yang telah diperbuatnya untuk hari esok (akhirat)."</i> (QS. Al-Hasyr: 18)</p><p>Ayat ini memerintahkan kita merenungkan akibat perbuatan untuk akhirat. Pelajaran ini juga relevan saat membuat agen yang bertindak otomatis: pikirkan akibat setiap tindakannya, karena pembuat dan pemakainya tetap bertanggung jawab.</p>
+</div><h2>Ringkasan</h2>
+<ul>
+<li>Agen = model + alat + memori + perulangan + pengawasan.</li>
+<li>Agen memutuskan alat, menjalankan, mengamati, mengulang sampai selesai.</li>
+<li>Persetujuan manusia untuk tindakan berdampak.</li>
+<li>Batasi alat, langkah, waktu. Catat log.</li>
+<li>Uji dengan data contoh.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/id/grade-12/s1-ch-02.md">Edit halaman ini</a><a class="button" href="../../../pdf/ict-module-id-grade-12.pdf" download>Unduh PDF Kelas 12</a></div><div class="pager"><a class="button outline" href="../s1-ch-01/">← Sebelumnya</a><a class="button outline next" href="../s1-ch-03/">Berikutnya →</a></div></main><footer>Edisi 1 · 2026 · Disusun oleh <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

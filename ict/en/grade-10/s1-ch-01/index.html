@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computer Systems: Binary and Data Representation - ICT Module Grade 10 Senior High</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="ICT Module Grade 10, Chapter 1. Explain why computers use binary numbers. Convert decimal ↔ binary ↔ hexadecimal. Explain how letters are stored (ASCII and…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/en/grade-10/s1-ch-01/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-10/s1-ch-01/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-01/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Computer Systems: Binary and Data Representation - ICT Module Grade 10 Senior High">
+<meta property="og:description" content="ICT Module Grade 10, Chapter 1. Explain why computers use binary numbers. Convert decimal ↔ binary ↔ hexadecimal. Explain how letters are stored (ASCII and…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/en/grade-10/s1-ch-01/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/en/grade-10/s1-ch-01/", "url": "https://creatorbe.github.io/modules/ict/en/grade-10/s1-ch-01/", "name": "Computer Systems: Binary and Data Representation - ICT Module Grade 10 Senior High", "description": "ICT Module Grade 10, Chapter 1. Explain why computers use binary numbers. Convert decimal ↔ binary ↔ hexadecimal. Explain how letters are stored (ASCII and…", "inLanguage": "en", "image": "https://creatorbe.github.io/modules/ict/assets/cover-en.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/en/", "name": "ICT Module for Santri"}, "educationalLevel": "Grade 10, Senior High", "teaches": "Computer Systems: Binary and Data Representation"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ICT Module for Santri", "item": "https://creatorbe.github.io/modules/ict/en/"}, {"@type": "ListItem", "position": 2, "name": "Grade 10", "item": "https://creatorbe.github.io/modules/ict/en/grade-10/"}, {"@type": "ListItem", "position": 3, "name": "Computer Systems: Binary and Data Representation - ICT Module Grade 10 Senior High", "item": "https://creatorbe.github.io/modules/ict/en/grade-10/s1-ch-01/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">ICT Module for Santri</a><a href="../">Grade 10</a><a class="language" lang="id" href="../../../id/grade-10/s1-ch-01/">Bahasa Indonesia</a></nav></header><main><div class="head"><div class="kicker">Learning Book · Grade 10 · Semester 1 · Chapter 1</div><h1>Computer Systems: Binary and Data Representation</h1><div class="badges"><span>★ Core</span><span>Strand: Computer Systems</span></div><div class="scroll"><table class="alok"><tr><td><b>Theory (40')</b></td><td>5' opening · 25' lesson · 10' quick quiz</td></tr><tr><td><b>Practicum (40')</b></td><td>5' typing · 30' practicum sheet · 5' save &amp; oral check</td></tr></table></div></div><h2>Chapter Goals</h2>
+<p>After this chapter, you can:</p>
+<ol>
+<li>Explain why computers use binary numbers.</li>
+<li>Convert decimal ↔ binary ↔ hexadecimal.</li>
+<li>Explain how letters are stored (ASCII and Unicode/UTF-8).</li>
+<li>Explain how colours and images are stored (RGB, pixels).</li>
+<li>Calculate the size of text, image, and sound data.</li>
+</ol>
+<div class="box"><div class="t">In the workplace</div>Understanding data representation is the foundation for programmers, network specialists, digital designers, and data scientists. Misunderstanding data sizes can make systems slow or expensive.</div><h2>1. Why Binary?</h2>
+<p>A computer is made of billions of electronic switches (transistors) that have only two states: <b>off (0)</b> and <b>on (1)</b>. One binary digit is called a <b>bit</b>. 8 bits = 1 <b>byte</b>.</p>
+<h2>2. Decimal ↔ Binary</h2>
+<div class="two"><div><div class="scroll"><table class="mini"><tr><th>Place</th><th>128</th><th>64</th><th>32</th><th>16</th><th>8</th><th>4</th><th>2</th><th>1</th></tr><tr><td>13 =</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>200 =</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr></table></div></div><div><ul>
+<li><b>Decimal → binary</b>: subtract the largest place value that fits, write 1, continue; or divide by 2 repeatedly and read the remainders from the bottom.</li>
+<li><b>Binary → decimal</b>: add the place values holding a 1. <code>1101</code> = 8 + 4 + 1 = 13.</li>
+<li>8 bits can store 0–255 (2<sup>8</sup> = 256 values).</li>
+</ul>
+</div></div><p><b>Hexadecimal</b> (base 16: 0–9, A–F) shortens 4 bits into 1 digit: <code>1100 1000</code> = <code>C8</code> = 200. Used for colour codes and memory addresses.</p>
+<h2>3. Letters: ASCII and Unicode</h2>
+<div class="two"><div><div class="scroll"><table>
+<tr>
+<th>Character</th>
+<th>Decimal code</th>
+<th>Binary</th>
+</tr>
+<tr>
+<td>A</td>
+<td>65</td>
+<td>01000001</td>
+</tr>
+<tr>
+<td>a</td>
+<td>97</td>
+<td>01100001</td>
+</tr>
+<tr>
+<td>0</td>
+<td>48</td>
+<td>00110000</td>
+</tr>
+<tr>
+<td>space</td>
+<td>32</td>
+<td>00100000</td>
+</tr>
+</table></div>
+</div><div><p><b>ASCII</b> has only 128 characters (Latin letters). <b>Unicode</b> covers every script in the world, including Arabic: the letter <span class="arin">ب</span> = U+0628. <b>UTF-8</b> stores Latin letters in 1 byte and Arabic letters in 2 bytes.</p>
+</div></div><h2>4. Colours and Images</h2>
+<ul>
+<li>Each <b>pixel</b> stores a colour as a mix of <b>Red, Green, Blue (RGB)</b>, each 0–255 (1 byte).</li>
+<li>The web colour code <code>#1D6B57</code> = R <code>1D</code> (29), G <code>6B</code> (107), B <code>57</code> (87).</li>
+<li>Raw image size = width × height × 3 bytes. A 1920 × 1080 photo ≈ 6.2 MB before compression. JPG/PNG formats shrink it.</li>
+</ul>
+<h2>5. Calculating Data Size</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:20%">Data</th>
+<th style="width:40%">Formula</th>
+<th>Example</th>
+</tr>
+<tr>
+<td>Text</td>
+<td>number of characters × bytes per character</td>
+<td>1,000 Latin letters ≈ 1,000 bytes ≈ 1 KB</td>
+</tr>
+<tr>
+<td>Raw image</td>
+<td>width × height × 3 bytes</td>
+<td>800 × 600 × 3 = 1,440,000 bytes</td>
+</tr>
+<tr>
+<td>Sound (WAV)</td>
+<td>sample rate × bytes per sample × channels × seconds</td>
+<td>44,100 × 2 × 2 × 60 ≈ 10.6 MB per minute</td>
+</tr>
+</table></div>
+<h2>Manual Way vs AI Way</h2>
+<div class="two"><div><div class="box"><div class="t">Manual way (must be mastered)</div>Practise conversions by hand until fluent. This understanding is used constantly in networking and programming.</div></div><div><div class="box"><div class="t">AI way</div>Example prompt:<br><i>"Explain in simple language why Arabic letters need 2 bytes in UTF-8 while Latin letters need only 1 byte."</i></div></div></div><p><b>Check before using an AI answer:</b></p>
+<ol>
+<li>Recheck number conversions with Windows Calculator (Programmer mode).</li>
+<li>AI sometimes miscalculates large numbers. Calculate them yourself.</li>
+<li>Match against the tables in the material.</li>
+</ol>
+<h2>Adab: Everything in Due Measure</h2>
+<div class="box adab"><div class="t">Everything in Due Measure</div><div class="arab">إِنَّا كُلَّ شَيْءٍ خَلَقْنَاهُ بِقَدَرٍ</div><p class="small" style="text-align:center"><i>"Indeed, We have created everything in due measure."</i> (Qur'an, Al-Qamar: 49)</p><p>Everything Allah created has its exact measure. Studying data representation trains precision with measurement: one wrong bit can change a letter, a colour, or a number.</p>
+</div><h2>Summary</h2>
+<ul>
+<li>Bits 0/1, 8 bits = 1 byte = 0–255.</li>
+<li>Decimal ↔ binary with place values 128-64-32-16-8-4-2-1.</li>
+<li>Hexadecimal: 4 bits = 1 digit (0–F).</li>
+<li>ASCII 128 characters, Unicode all scripts, UTF-8: Latin 1 byte, Arabic 2 bytes.</li>
+<li>RGB pixel 3 bytes. Raw image size = width × height × 3.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/en/grade-10/s1-ch-01.md">Edit this page</a><a class="button" href="../../../pdf/ict-module-en-grade-10.pdf" download>Download PDF Grade 10</a></div><div class="pager"><a class="button outline next" href="../s1-ch-02/">Next →</a></div></main><footer>Edition 1 · 2026 · Compiled by <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

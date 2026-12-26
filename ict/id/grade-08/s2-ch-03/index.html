@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python II: Percabangan (if, elif, else) - Modul TIK Kelas 8 SMP</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="Modul TIK Kelas 8, Bab 3. Memakai operator perbandingan dan logika. Menulis percabangan if, if-else, dan if-elif-else. Memahami pentingnya indentasi di…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/id/grade-08/s2-ch-03/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-08/s2-ch-03/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-08/s2-ch-03/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Python II: Percabangan (if, elif, else) - Modul TIK Kelas 8 SMP">
+<meta property="og:description" content="Modul TIK Kelas 8, Bab 3. Memakai operator perbandingan dan logika. Menulis percabangan if, if-else, dan if-elif-else. Memahami pentingnya indentasi di…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/id/grade-08/s2-ch-03/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-id.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/id/grade-08/s2-ch-03/", "url": "https://creatorbe.github.io/modules/ict/id/grade-08/s2-ch-03/", "name": "Python II: Percabangan (if, elif, else) - Modul TIK Kelas 8 SMP", "description": "Modul TIK Kelas 8, Bab 3. Memakai operator perbandingan dan logika. Menulis percabangan if, if-else, dan if-elif-else. Memahami pentingnya indentasi di…", "inLanguage": "id", "image": "https://creatorbe.github.io/modules/ict/assets/cover-id.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/id/", "name": "Modul TIK Santri"}, "educationalLevel": "Kelas 8, SMP", "teaches": "Python II: Percabangan (if, elif, else)"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Modul TIK Santri", "item": "https://creatorbe.github.io/modules/ict/id/"}, {"@type": "ListItem", "position": 2, "name": "Kelas 8", "item": "https://creatorbe.github.io/modules/ict/id/grade-08/"}, {"@type": "ListItem", "position": 3, "name": "Python II: Percabangan (if, elif, else) - Modul TIK Kelas 8 SMP", "item": "https://creatorbe.github.io/modules/ict/id/grade-08/s2-ch-03/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">Modul TIK Santri</a><a href="../">Kelas 8</a><a class="language" lang="en" href="../../../en/grade-08/s2-ch-03/">English</a></nav></header><main><div class="head"><div class="kicker">Buku Materi · Kelas 8 · Semester 2 · Bab 3</div><h1>Python II: Percabangan (if, elif, else)</h1><div class="badges"><span>★ Inti</span><span>Pilar: Algoritma dan Pemrograman</span></div><div class="scroll"><table class="alok"><tr><td><b>Teori (40')</b></td><td>5' pembuka · 25' materi · 10' kuis kilat</td></tr><tr><td><b>Praktikum (40')</b></td><td>5' mengetik · 30' lembar praktikum · 5' simpan &amp; cek lisan</td></tr></table></div></div><h2>Target Bab</h2>
+<p>Setelah bab ini, kamu bisa:</p>
+<ol>
+<li>Memakai operator perbandingan dan logika.</li>
+<li>Menulis percabangan if, if-else, dan if-elif-else.</li>
+<li>Memahami pentingnya indentasi di Python.</li>
+<li>Membuat percabangan bersarang.</li>
+<li>Menguji program di nilai batas.</li>
+</ol>
+<div class="box"><div class="t">Di dunia kerja</div>Hampir semua aplikasi mengambil keputusan: aplikasi bank memeriksa saldo, aplikasi belanja menghitung ongkir, sistem sekolah menentukan kelulusan. Semuanya memakai percabangan.</div><h2>1. Operator Perbandingan dan Logika</h2>
+<div class="two"><div><div class="scroll"><table>
+<tr>
+<th>Operator</th>
+<th>Arti</th>
+</tr>
+<tr>
+<td><code>==</code></td>
+<td>sama dengan</td>
+</tr>
+<tr>
+<td><code>!=</code></td>
+<td>tidak sama</td>
+</tr>
+<tr>
+<td><code>&gt; &lt;</code></td>
+<td>lebih besar / kecil</td>
+</tr>
+<tr>
+<td><code>&gt;= &lt;=</code></td>
+<td>lebih besar/kecil atau sama</td>
+</tr>
+</table></div>
+</div><div><div class="scroll"><table>
+<tr>
+<th>Logika</th>
+<th>Benar jika</th>
+</tr>
+<tr>
+<td><code>and</code></td>
+<td>keduanya benar</td>
+</tr>
+<tr>
+<td><code>or</code></td>
+<td>salah satu benar</td>
+</tr>
+<tr>
+<td><code>not</code></td>
+<td>membalik nilai</td>
+</tr>
+</table></div>
+</div></div><div class="box warn"><div class="t">Awas</div><code>=</code> untuk mengisi variabel, <code>==</code> untuk membandingkan.</div><h2>2. Bentuk Percabangan</h2>
+<pre class="code">nilai = int(input("Nilai: "))
+if nilai &gt;= 90:
+    print("Mumtaz")
+elif nilai &gt;= 80:
+    print("Jayyid Jiddan")
+elif nilai &gt;= 70:
+    print("Jayyid")
+else:
+    print("Maqbul")</pre>
+<ul>
+<li>Setiap baris <code>if/elif/else</code> diakhiri titik dua <code>:</code>.</li>
+<li>Isi blok <b>menjorok 4 spasi</b> (indentasi). Thonny mengaturnya otomatis setelah titik dua.</li>
+<li>Python memeriksa dari atas. Begitu satu syarat benar, sisanya dilewati.</li>
+</ul>
+<h2>3. Gabungan Syarat dan Bersarang</h2>
+<div class="two"><div><pre class="code">hadir = 18
+nilai = 82
+if hadir &gt;= 16 and nilai &gt;= 75:
+    print("Lulus")</pre>
+</div><div><pre class="code">if umur &gt;= 7:
+    if sudah_hafal:
+        print("Ikut lomba")
+    else:
+        print("Latihan dulu")</pre>
+</div></div><h2>4. Menguji di Nilai Batas</h2>
+<p>Uji program dengan nilai tepat di batas dan di sekitarnya. Untuk batas 75: uji 74, 75, 76. Banyak kesalahan terjadi karena tertukar <code>&gt;</code> dan <code>&gt;=</code>.</p>
+<h2>Cara Manual vs Cara dengan AI</h2>
+<div class="two"><div><div class="box"><div class="t">Cara manual (wajib dikuasai)</div>Rancang syarat dengan flowchart, tulis kodenya, lalu uji di nilai batas.</div></div><div><div class="box"><div class="t">Cara dengan AI</div>Contoh prompt:<br><i>"Program Python saya selalu menampilkan 'Maqbul' walaupun nilainya 95. Ini kodenya: [kode]. Di mana kesalahannya?"</i></div></div></div><p><b>Cek sebelum memakai jawaban AI:</b></p>
+<ol>
+<li>Biasanya penyebabnya urutan syarat atau lupa int(). Cari sendiri dulu.</li>
+<li>Uji perbaikan dengan nilai batas.</li>
+<li>Pahami alasan perbaikannya.</li>
+</ol>
+<h2>Adab: Meninggalkan yang Meragukan</h2>
+<div class="box adab"><div class="t">Meninggalkan yang Meragukan</div><div class="arab">دَعْ مَا يَرِيبُكَ إِلَى مَا لَا يَرِيبُكَ</div><p class="small" style="text-align:center"><i>"Tinggalkan apa yang meragukanmu menuju apa yang tidak meragukanmu."</i> (HR. At-Tirmidzi no. 2518 dan An-Nasa'i no. 5711; At-Tirmidzi berkata: hasan shahih)</p><p>Hadits ini adalah pedoman mengambil keputusan dalam hidup: bila ragu, pilih yang jelas kebaikannya. Program mengambil keputusan dengan syarat yang jelas. Seorang muslim mengambil keputusan dengan pertimbangan halal-haram yang jelas.</p>
+</div><h2>Ringkasan</h2>
+<ul>
+<li>== membandingkan, = mengisi variabel.</li>
+<li>if, elif, else diakhiri titik dua, isinya menjorok 4 spasi.</li>
+<li>and: keduanya benar, or: salah satu benar.</li>
+<li>Syarat diperiksa dari atas.</li>
+<li>Uji di nilai batas.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/id/grade-08/s2-ch-03.md">Edit halaman ini</a><a class="button" href="../../../pdf/ict-module-id-grade-08.pdf" download>Unduh PDF Kelas 8</a></div><div class="pager"><a class="button outline" href="../s2-ch-02/">← Sebelumnya</a><a class="button outline next" href="../s2-ch-04/">Berikutnya →</a></div></main><footer>Edisi 1 · 2026 · Disusun oleh <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

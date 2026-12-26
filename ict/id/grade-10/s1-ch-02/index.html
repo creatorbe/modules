@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Command Line: CMD dan Git Bash - Modul TIK Kelas 10 SMA</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="Modul TIK Kelas 10, Bab 2. Menjelaskan kegunaan antarmuka baris perintah. Berpindah folder dan melihat isi dengan perintah. Membuat, menyalin, memindah, dan…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-02/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-02/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-10/s1-ch-02/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Command Line: CMD dan Git Bash - Modul TIK Kelas 10 SMA">
+<meta property="og:description" content="Modul TIK Kelas 10, Bab 2. Menjelaskan kegunaan antarmuka baris perintah. Berpindah folder dan melihat isi dengan perintah. Membuat, menyalin, memindah, dan…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-02/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-id.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-02/", "url": "https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-02/", "name": "Command Line: CMD dan Git Bash - Modul TIK Kelas 10 SMA", "description": "Modul TIK Kelas 10, Bab 2. Menjelaskan kegunaan antarmuka baris perintah. Berpindah folder dan melihat isi dengan perintah. Membuat, menyalin, memindah, dan…", "inLanguage": "id", "image": "https://creatorbe.github.io/modules/ict/assets/cover-id.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/id/", "name": "Modul TIK Santri"}, "educationalLevel": "Kelas 10, SMA", "teaches": "Command Line: CMD dan Git Bash"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Modul TIK Santri", "item": "https://creatorbe.github.io/modules/ict/id/"}, {"@type": "ListItem", "position": 2, "name": "Kelas 10", "item": "https://creatorbe.github.io/modules/ict/id/grade-10/"}, {"@type": "ListItem", "position": 3, "name": "Command Line: CMD dan Git Bash - Modul TIK Kelas 10 SMA", "item": "https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-02/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">Modul TIK Santri</a><a href="../">Kelas 10</a><a class="language" lang="en" href="../../../en/grade-10/s1-ch-02/">English</a></nav></header><main><div class="head"><div class="kicker">Buku Materi · Kelas 10 · Semester 1 · Bab 2</div><h1>Command Line: CMD dan Git Bash</h1><div class="badges"><span>★ Inti</span><span>⇄ Boleh digabung dengan Bab 3</span><span>Pilar: Sistem Komputer</span></div><div class="scroll"><table class="alok"><tr><td><b>Teori (40')</b></td><td>5' pembuka · 25' materi · 10' kuis kilat</td></tr><tr><td><b>Praktikum (40')</b></td><td>5' mengetik · 30' lembar praktikum · 5' simpan &amp; cek lisan</td></tr></table></div></div><h2>Target Bab</h2>
+<p>Setelah bab ini, kamu bisa:</p>
+<ol>
+<li>Menjelaskan kegunaan antarmuka baris perintah.</li>
+<li>Berpindah folder dan melihat isi dengan perintah.</li>
+<li>Membuat, menyalin, memindah, dan menghapus file lewat perintah.</li>
+<li>Memakai perintah setara di CMD (Windows) dan Bash (Linux/Git Bash).</li>
+<li>Bekerja hati-hati dengan perintah yang berbahaya.</li>
+</ol>
+<div class="box"><div class="t">Di dunia kerja</div>Admin server, programmer, dan ahli data bekerja setiap hari di terminal karena lebih cepat, bisa diotomasi, dan dipakai di server yang tidak punya tampilan grafis.</div><h2>1. Kenapa Command Line?</h2>
+<ul>
+<li>Lebih cepat untuk pekerjaan berulang (misal mengganti nama 100 file).</li>
+<li>Server di internet umumnya tidak memiliki tampilan grafis.</li>
+<li>Banyak alat programmer (Git, Python, pip) dijalankan dari terminal.</li>
+</ul>
+<p class="small">Di lab: <b>Command Prompt</b> (Start → cmd) dan <b>Git Bash</b> (terpasang bersama Git for Windows, memakai perintah gaya Linux).</p><h2>2. Perintah Setara</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:28%">Tugas</th>
+<th style="width:36%">CMD (Windows)</th>
+<th>Bash (Git Bash/Linux)</th>
+</tr>
+<tr>
+<td>Lihat lokasi sekarang</td>
+<td><code>cd</code></td>
+<td><code>pwd</code></td>
+</tr>
+<tr>
+<td>Lihat isi folder</td>
+<td><code>dir</code></td>
+<td><code>ls</code> / <code>ls -l</code></td>
+</tr>
+<tr>
+<td>Pindah folder</td>
+<td><code>cd Documents</code> · <code>cd ..</code></td>
+<td><code>cd Documents</code> · <code>cd ..</code></td>
+</tr>
+<tr>
+<td>Buat folder</td>
+<td><code>mkdir latihan</code></td>
+<td><code>mkdir latihan</code></td>
+</tr>
+<tr>
+<td>Buat file berisi teks</td>
+<td><code>echo halo &gt; a.txt</code></td>
+<td><code>echo halo &gt; a.txt</code></td>
+</tr>
+<tr>
+<td>Tampilkan isi file</td>
+<td><code>type a.txt</code></td>
+<td><code>cat a.txt</code></td>
+</tr>
+<tr>
+<td>Salin</td>
+<td><code>copy a.txt b.txt</code></td>
+<td><code>cp a.txt b.txt</code></td>
+</tr>
+<tr>
+<td>Pindah/ganti nama</td>
+<td><code>move a.txt c.txt</code> · <code>ren</code></td>
+<td><code>mv a.txt c.txt</code></td>
+</tr>
+<tr>
+<td>Hapus file</td>
+<td><code>del b.txt</code></td>
+<td><code>rm b.txt</code></td>
+</tr>
+<tr>
+<td>Bersihkan layar</td>
+<td><code>cls</code></td>
+<td><code>clear</code></td>
+</tr>
+</table></div>
+<h2>3. Trik Penting</h2>
+<ul>
+<li><b>Tab</b>: melengkapi nama file/folder otomatis.</li>
+<li><b>Panah atas</b>: memanggil perintah sebelumnya.</li>
+<li><code>&gt;</code> menulis ke file (menimpa), <code>&gt;&gt;</code> menambah di akhir file.</li>
+<li>Nama berspasi diberi tanda kutip: <code>cd "Tugas TIK"</code>.</li>
+<li><code>*</code> artinya semua: <code>dir *.txt</code> · <code>ls *.txt</code>.</li>
+</ul>
+<div class="box warn"><div class="t">Peringatan</div>Perintah hapus di terminal <b>tidak masuk Recycle Bin</b>. Jangan pernah menjalankan perintah dari internet atau AI yang tidak kamu pahami, terutama yang mengandung <code>del /s</code>, <code>rm -rf</code>, <code>format</code>.</div><h2>Cara Manual vs Cara dengan AI</h2>
+<div class="two"><div><div class="box"><div class="t">Cara manual (wajib dikuasai)</div>Ketik setiap perintah sendiri dan amati hasilnya. Hafalkan perintah inti.</div></div><div><div class="box"><div class="t">Cara dengan AI</div>Contoh prompt:<br><i>"Jelaskan apa fungsi perintah Bash berikut sebelum saya menjalankannya, baris per baris: [perintah]."</i></div></div></div><p><b>Cek sebelum memakai jawaban AI:</b></p>
+<ol>
+<li>Jangan jalankan perintah yang tidak dipahami walau AI bilang aman.</li>
+<li>Uji di folder latihan, bukan di folder penting.</li>
+<li>Periksa apakah perintah itu untuk CMD atau Bash.</li>
+</ol>
+<h2>Adab: Tenang dan Tidak Tergesa-gesa</h2>
+<div class="box adab"><div class="t">Tenang dan Tidak Tergesa-gesa</div><div class="arab">إِنَّ فِيكَ خَصْلَتَيْنِ يُحِبُّهُمَا اللَّهُ: الْحِلْمُ وَالْأَنَاةُ</div><p class="small" style="text-align:center"><i>"Sesungguhnya pada dirimu ada dua sifat yang dicintai Allah: sabar (santun) dan tidak tergesa-gesa."</i> (HR. Muslim no. 17)</p><p>Nabi ﷺ memuji sikap tidak tergesa-gesa. Di terminal, satu perintah yang diketik terburu-buru bisa menghapus banyak file. Baca ulang sebelum menekan Enter.</p>
+</div><h2>Ringkasan</h2>
+<ul>
+<li>CMD: cd, dir, mkdir, copy, move, del, type, cls.</li>
+<li>Bash: pwd, ls, cd, mkdir, cp, mv, rm, cat, clear.</li>
+<li>Tab melengkapi nama, panah atas memanggil perintah sebelumnya.</li>
+<li>&gt; menimpa, &gt;&gt; menambah.</li>
+<li>Hapus di terminal tidak masuk Recycle Bin.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/id/grade-10/s1-ch-02.md">Edit halaman ini</a><a class="button" href="../../../pdf/ict-module-id-grade-10.pdf" download>Unduh PDF Kelas 10</a></div><div class="pager"><a class="button outline" href="../s1-ch-01/">← Sebelumnya</a><a class="button outline next" href="../s1-ch-03/">Berikutnya →</a></div></main><footer>Edisi 1 · 2026 · Disusun oleh <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

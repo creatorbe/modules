@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dynamic Web with Flask - ICT Module Grade 11 Senior High</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="ICT Module Grade 11, Chapter 3. Explain the difference between static and dynamic (server) websites. Build a Flask application with several routes. Use HTML…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-03/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-03/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-03/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Dynamic Web with Flask - ICT Module Grade 11 Senior High">
+<meta property="og:description" content="ICT Module Grade 11, Chapter 3. Explain the difference between static and dynamic (server) websites. Build a Flask application with several routes. Use HTML…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-03/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-03/", "url": "https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-03/", "name": "Dynamic Web with Flask - ICT Module Grade 11 Senior High", "description": "ICT Module Grade 11, Chapter 3. Explain the difference between static and dynamic (server) websites. Build a Flask application with several routes. Use HTML…", "inLanguage": "en", "image": "https://creatorbe.github.io/modules/ict/assets/cover-en.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/en/", "name": "ICT Module for Santri"}, "educationalLevel": "Grade 11, Senior High", "teaches": "Dynamic Web with Flask"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ICT Module for Santri", "item": "https://creatorbe.github.io/modules/ict/en/"}, {"@type": "ListItem", "position": 2, "name": "Grade 11", "item": "https://creatorbe.github.io/modules/ict/en/grade-11/"}, {"@type": "ListItem", "position": 3, "name": "Dynamic Web with Flask - ICT Module Grade 11 Senior High", "item": "https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-03/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">ICT Module for Santri</a><a href="../">Grade 11</a><a class="language" lang="id" href="../../../id/grade-11/s1-ch-03/">Bahasa Indonesia</a></nav></header><main><div class="head"><div class="kicker">Learning Book · Grade 11 · Semester 1 · Chapter 3</div><h1>Dynamic Web with Flask</h1><div class="badges"><span>★ Core</span><span>⇄ May be combined with Chapter 4</span><span>Strand: Web Development</span></div><div class="scroll"><table class="alok"><tr><td><b>Theory (40')</b></td><td>5' opening · 25' lesson · 10' quick quiz</td></tr><tr><td><b>Practicum (40')</b></td><td>5' typing · 30' practicum sheet · 5' save &amp; oral check</td></tr></table></div></div><h2>Chapter Goals</h2>
+<p>After this chapter, you can:</p>
+<ol>
+<li>Explain the difference between static and dynamic (server) websites.</li>
+<li>Build a Flask application with several routes.</li>
+<li>Use HTML templates (Jinja) to display data.</li>
+<li>Receive form data (GET and POST).</li>
+<li>Run a server on the lab's local network.</li>
+</ol>
+<div class="box"><div class="t">In the workplace</div>Real web applications (online registration, grade systems, online shops) run on servers. Flask is a lightweight Python framework widely used for small to medium applications.</div><h2>1. Static vs Dynamic</h2>
+<div class="two"><div><div class="box"><div class="t">Static web</div>HTML files are sent as they are. The content is the same for everyone (Grades 9–10).</div></div><div><div class="box"><div class="t">Dynamic web</div>The server runs a program (Python) to build pages on request, e.g. showing data from a database or the result of a form.</div></div></div><h2>2. A First Flask Application</h2>
+<pre class="code"># install once: pip install flask
+from flask import Flask, render_template, request
+
+app = Flask(__name__)
+
+@app.route("/")
+def home():
+    return "Assalamu'alaikum from Flask"
+
+@app.route("/santri/&lt;name&gt;")
+def greet(name):
+    return f"Hello {name}"
+
+if __name__ == "__main__":
+    app.run(debug=True, host="0.0.0.0", port=5000)</pre>
+<p class="small">Run it, then open <code>http://127.0.0.1:5000</code>. Friends in the lab can open <code>http://[your-PC-IP]:5000</code> (check the IP with ipconfig).</p><h2>3. Jinja Templates</h2>
+<div class="two"><div><pre class="code"># app.py
+@app.route("/list")
+def list_page():
+    data = [{"name": "Ahmad", "recitals": 12},
+            {"name": "Umar", "recitals": 7}]
+    return render_template("list.html", santri=data)</pre>
+</div><div><pre class="code">&lt;!-- templates/list.html --&gt;
+&lt;h1&gt;Recital List&lt;/h1&gt;
+&lt;ul&gt;
+{% for s in santri %}
+  &lt;li&gt;{{ s.name }}: {{ s.recitals }} pages&lt;/li&gt;
+{% endfor %}
+&lt;/ul&gt;</pre>
+</div></div><p class="small">Template files go in the <code>templates/</code> folder. <code>{{ }}</code> shows a value, <code>{% %}</code> is for loops and conditions.</p><h2>4. Forms (POST)</h2>
+<pre class="code">@app.route("/recite", methods=["GET", "POST"])
+def recite():
+    if request.method == "POST":
+        name = request.form["name"]
+        pages = int(request.form["pages"])
+        return f"Recorded: {name} {pages} pages"
+    return render_template("form.html")
+
+&lt;!-- templates/form.html --&gt;
+&lt;form method="post"&gt;
+  &lt;input name="name" required&gt; &lt;input name="pages" type="number" min="1"&gt;
+  &lt;button&gt;Save&lt;/button&gt;
+&lt;/form&gt;</pre>
+<h2>Manual Way vs AI Way</h2>
+<div class="two"><div><div class="box"><div class="t">Manual way (must be mastered)</div>Type the Flask code yourself, run it each time you add a route, and read the error messages in the terminal.</div></div><div><div class="box"><div class="t">AI way</div>Example prompt:<br><i>"My Flask app shows 'TemplateNotFound: list.html'. What is the cause?"</i></div></div></div><p><b>Check before using an AI answer:</b></p>
+<ol>
+<li>Common causes: the file is not in the templates folder or is misnamed. Check it yourself.</li>
+<li>Do not copy a whole application from AI.</li>
+<li>Turn off debug=True when many people use the application.</li>
+</ol>
+<h2>Adab: Being Beneficial to Others</h2>
+<div class="box adab"><div class="t">Being Beneficial to Others</div><div class="arab">خَيْرُ النَّاسِ أَنْفَعُهُمْ لِلنَّاسِ</div><p class="small" style="text-align:center"><i>"The best of people are those most beneficial to people."</i> (Narrated by At-Tabarani in Al-Awsat; graded hasan by Al-Albani in Sahih Al-Jami' no. 3289)</p><p>A web application that eases many people's affairs (registration, information, services) is a way of becoming beneficial.</p>
+</div><h2>Summary</h2>
+<ul>
+<li>Dynamic web: the server runs a program to build pages.</li>
+<li>Flask: app = Flask(__name__), @app.route, app.run().</li>
+<li>render_template with Jinja: {{ value }}, {% for %}.</li>
+<li>request.form for POST data.</li>
+<li>host="0.0.0.0" so it can be reached on the LAN.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/en/grade-11/s1-ch-03.md">Edit this page</a><a class="button" href="../../../pdf/ict-module-en-grade-11.pdf" download>Download PDF Grade 11</a></div><div class="pager"><a class="button outline" href="../s1-ch-02/">← Previous</a><a class="button outline next" href="../s1-ch-04/">Next →</a></div></main><footer>Edition 1 · 2026 · Compiled by <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

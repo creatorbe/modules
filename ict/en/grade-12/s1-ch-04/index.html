@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deployment and Hosting - ICT Module Grade 12 Senior High</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="ICT Module Grade 12, Chapter 4. Explain the development, testing, and production stages. Run a Flask application with a production server (waitress)…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/en/grade-12/s1-ch-04/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-12/s1-ch-04/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-12/s1-ch-04/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Deployment and Hosting - ICT Module Grade 12 Senior High">
+<meta property="og:description" content="ICT Module Grade 12, Chapter 4. Explain the development, testing, and production stages. Run a Flask application with a production server (waitress)…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/en/grade-12/s1-ch-04/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/en/grade-12/s1-ch-04/", "url": "https://creatorbe.github.io/modules/ict/en/grade-12/s1-ch-04/", "name": "Deployment and Hosting - ICT Module Grade 12 Senior High", "description": "ICT Module Grade 12, Chapter 4. Explain the development, testing, and production stages. Run a Flask application with a production server (waitress)…", "inLanguage": "en", "image": "https://creatorbe.github.io/modules/ict/assets/cover-en.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/en/", "name": "ICT Module for Santri"}, "educationalLevel": "Grade 12, Senior High", "teaches": "Deployment and Hosting"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ICT Module for Santri", "item": "https://creatorbe.github.io/modules/ict/en/"}, {"@type": "ListItem", "position": 2, "name": "Grade 12", "item": "https://creatorbe.github.io/modules/ict/en/grade-12/"}, {"@type": "ListItem", "position": 3, "name": "Deployment and Hosting - ICT Module Grade 12 Senior High", "item": "https://creatorbe.github.io/modules/ict/en/grade-12/s1-ch-04/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">ICT Module for Santri</a><a href="../">Grade 12</a><a class="language" lang="id" href="../../../id/grade-12/s1-ch-04/">Bahasa Indonesia</a></nav></header><main><div class="head"><div class="kicker">Learning Book · Grade 12 · Semester 1 · Chapter 4</div><h1>Deployment and Hosting</h1><div class="badges"><span>★ Core</span><span>Strand: Web Development</span></div><div class="scroll"><table class="alok"><tr><td><b>Theory (40')</b></td><td>5' opening · 25' lesson · 10' quick quiz</td></tr><tr><td><b>Practicum (40')</b></td><td>5' typing · 30' practicum sheet · 5' save &amp; oral check</td></tr></table></div></div><h2>Chapter Goals</h2>
+<p>After this chapter, you can:</p>
+<ol>
+<li>Explain the development, testing, and production stages.</li>
+<li>Run a Flask application with a production server (waitress).</li>
+<li>Understand domains, DNS, and HTTPS for public sites.</li>
+<li>Compare hosting options.</li>
+<li>Set up backups, logs, and monitoring.</li>
+</ol>
+<div class="box"><div class="t">In the workplace</div>An application is only useful once users can reach it. DevOps engineers and system admins keep applications running stably, securely, and fast.</div><h2>1. From Laptop to Users</h2>
+<div class="flow"><div class="fbox">Development<br><span class="small">laptop, debug=True</span></div><div class="farrow">→</div><div class="fbox">Testing<br><span class="small">sample data, friends</span></div><div class="farrow">→</div><div class="fbox">Production<br><span class="small">server, real users</span></div></div><h2>2. A Production Server on the Lab Network</h2>
+<pre class="code">pip install waitress
+waitress-serve --listen=0.0.0.0:8080 app:app      # app.py contains the app object</pre>
+<ul>
+<li>Flask's built-in server (<code>app.run</code>) is for development only. For production use a server such as <b>waitress</b> (works on Windows) or gunicorn (Linux).</li>
+<li>Turn off debug, set SECRET_KEY through an environment variable.</li>
+<li>LAN users open <code>http://[server-IP]:8080</code>.</li>
+</ul>
+<h2>3. Public Sites: Domains, DNS, HTTPS</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:22%">Element</th>
+<th>Explanation</th>
+</tr>
+<tr>
+<td>Domain</td>
+<td>The site's name (e.g. ponpes-example.sch.id), rented yearly</td>
+</tr>
+<tr>
+<td>DNS</td>
+<td>Points the domain to the server's IP address</td>
+</tr>
+<tr>
+<td>HTTPS</td>
+<td>A certificate (e.g. free from Let's Encrypt) so the connection is encrypted</td>
+</tr>
+<tr>
+<td>Reverse proxy</td>
+<td>A web server (Nginx/Caddy) in front of the application for HTTPS and efficiency</td>
+</tr>
+</table></div>
+<h2>4. Hosting Options</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:28%">Type</th>
+<th style="width:32%">Suited to</th>
+<th>Notes</th>
+</tr>
+<tr>
+<td>Static hosting (e.g. GitHub Pages)</td>
+<td>HTML/CSS/JS sites without a server</td>
+<td>Free, easy, no database</td>
+</tr>
+<tr>
+<td>Shared hosting</td>
+<td>Small sites (usually PHP)</td>
+<td>Cheap, limited</td>
+</tr>
+<tr>
+<td>VPS (virtual server)</td>
+<td>Flask applications, databases</td>
+<td>Flexible, needs Linux skills</td>
+</tr>
+<tr>
+<td>Platform (PaaS)</td>
+<td>Applications without managing a server</td>
+<td>Easy, can be more expensive</td>
+</tr>
+<tr>
+<td>Local pesantren server</td>
+<td>Internal (LAN) applications</td>
+<td>Data stays at the pesantren, needs maintenance</td>
+</tr>
+</table></div>
+<h2>5. Backups, Logs, Monitoring</h2>
+<ul>
+<li>Back up the database automatically every day to another location (the 3-2-1 rule).</li>
+<li>Keep access and error logs to trace problems.</li>
+<li>Monitor: is the server up, disk space, recent errors.</li>
+<li>Prepare recovery steps and test restoring from a backup.</li>
+</ul>
+<h2>Manual Way vs AI Way</h2>
+<div class="two"><div><div class="box"><div class="t">Manual way (must be mastered)</div>Do the deployment in the lab yourself step by step and record every command.</div></div><div><div class="box"><div class="t">AI way</div>Example prompt:<br><i>"I run a Flask application with waitress on Windows, but other PCs on the LAN cannot open it. What should I check?"</i></div></div></div><p><b>Check before using an AI answer:</b></p>
+<ol>
+<li>Check the Windows firewall and the --listen address with the teacher.</li>
+<li>Do not open server ports to the internet without the network admin's permission.</li>
+<li>Record the configuration that works.</li>
+</ol>
+<h2>Adab: Make the Effort, Then Trust in Allah</h2>
+<div class="box adab"><div class="t">Make the Effort, Then Trust in Allah</div><div class="arab">اعْقِلْهَا وَتَوَكَّلْ</div><p class="small" style="text-align:center"><i>"Tie it (your camel), and then trust in Allah."</i> (Narrated by At-Tirmidhi no. 2517; graded hasan by Al-Albani)</p><p>The Prophet ﷺ taught effort before reliance on Allah. Preparing backups, security, and monitoring is "tying the camel". After that we put our trust in Allah.</p>
+</div><h2>Summary</h2>
+<ul>
+<li>Development → testing → production.</li>
+<li>Production: waitress/gunicorn, debug off, SECRET_KEY in an environment variable.</li>
+<li>Public sites: domain, DNS, HTTPS, reverse proxy.</li>
+<li>Hosting: static, shared, VPS, PaaS, local server.</li>
+<li>Daily backups, logs, monitoring, recovery tests.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/en/grade-12/s1-ch-04.md">Edit this page</a><a class="button" href="../../../pdf/ict-module-en-grade-12.pdf" download>Download PDF Grade 12</a></div><div class="pager"><a class="button outline" href="../s1-ch-03/">← Previous</a><a class="button outline next" href="../s1-ch-05/">Next →</a></div></main><footer>Edition 1 · 2026 · Compiled by <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

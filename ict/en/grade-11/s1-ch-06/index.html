@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Using an AI API in a Python Program - ICT Module Grade 11 Senior High</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="ICT Module Grade 11, Chapter 6. Explain the concept of an API and the JSON format. Call the Ollama API on the lab server from Python. Use a system prompt…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-06/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-06/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-06/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Using an AI API in a Python Program - ICT Module Grade 11 Senior High">
+<meta property="og:description" content="ICT Module Grade 11, Chapter 6. Explain the concept of an API and the JSON format. Call the Ollama API on the lab server from Python. Use a system prompt…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-06/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-06/", "url": "https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-06/", "name": "Using an AI API in a Python Program - ICT Module Grade 11 Senior High", "description": "ICT Module Grade 11, Chapter 6. Explain the concept of an API and the JSON format. Call the Ollama API on the lab server from Python. Use a system prompt…", "inLanguage": "en", "image": "https://creatorbe.github.io/modules/ict/assets/cover-en.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/en/", "name": "ICT Module for Santri"}, "educationalLevel": "Grade 11, Senior High", "teaches": "Using an AI API in a Python Program"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ICT Module for Santri", "item": "https://creatorbe.github.io/modules/ict/en/"}, {"@type": "ListItem", "position": 2, "name": "Grade 11", "item": "https://creatorbe.github.io/modules/ict/en/grade-11/"}, {"@type": "ListItem", "position": 3, "name": "Using an AI API in a Python Program - ICT Module Grade 11 Senior High", "item": "https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-06/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">ICT Module for Santri</a><a href="../">Grade 11</a><a class="language" lang="id" href="../../../id/grade-11/s1-ch-06/">Bahasa Indonesia</a></nav></header><main><div class="head"><div class="kicker">Learning Book · Grade 11 · Semester 1 · Chapter 6</div><h1>Using an AI API in a Python Program</h1><div class="badges"><span>★ Core</span><span>Strand: Artificial Intelligence</span></div><div class="scroll"><table class="alok"><tr><td><b>Theory (40')</b></td><td>5' opening · 25' lesson · 10' quick quiz</td></tr><tr><td><b>Practicum (40')</b></td><td>5' typing · 30' practicum sheet · 5' save &amp; oral check</td></tr></table></div></div><h2>Chapter Goals</h2>
+<p>After this chapter, you can:</p>
+<ol>
+<li>Explain the concept of an API and the JSON format.</li>
+<li>Call the Ollama API on the lab server from Python.</li>
+<li>Use a system prompt and conversation history.</li>
+<li>Handle errors and timeouts.</li>
+<li>Keep API keys and user data secure.</li>
+</ol>
+<div class="box"><div class="t">In the workplace</div>Many modern applications add AI features by calling an API. Programmers who can integrate AI safely and responsibly are much sought after.</div><h2>1. APIs and JSON</h2>
+<p>An <b>API</b> (Application Programming Interface) is a "door" through which a program can request services from another program. Data is sent and received in <b>JSON</b> format, similar to a Python dictionary.</p>
+<pre class="code">{"model": "qwen2.5:3b", "prompt": "What is an algorithm?", "stream": false}</pre>
+<h2>2. Calling Ollama from Python</h2>
+<pre class="code">import json, urllib.request
+
+SERVER = "http://192.168.10.5:11434"     # replace with the lab server's IP
+
+def ask(prompt, model="qwen2.5:3b"):
+    data = json.dumps({"model": model, "prompt": prompt, "stream": False}).encode()
+    req = urllib.request.Request(SERVER + "/api/generate", data=data,
+                                 headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        return json.loads(r.read())["response"]
+
+print(ask("Explain algorithms in 2 sentences."))</pre>
+<p class="small">This example uses the built-in library (urllib), no pip needed. The <code>requests</code> library also works. The model name follows the model installed on the server (check with the teacher).</p><h2>3. Chat with a System Prompt</h2>
+<pre class="code">messages = [{"role": "system", "content": "You are a study assistant for santri. Answer briefly and politely, "
+                                            "and say 'I don't know' when unsure."},
+            {"role": "user", "content": "What is the difference between RAM and an SSD?"}]
+data = json.dumps({"model": "qwen2.5:3b", "messages": messages, "stream": False}).encode()
+# send to SERVER + "/api/chat", the answer is in ["message"]["content"]</pre>
+<ul>
+<li><b>System prompt</b>: the assistant's rules of behaviour.</li>
+<li>Keep the history (a list of messages) so the assistant "remembers" the conversation, but mind the context limit.</li>
+</ul>
+<h2>4. Security and Ethics</h2>
+<ul>
+<li>Handle errors: server down, timeouts (try/except, timeout).</li>
+<li>Paid AI services use an <b>API key</b>: keep it in an environment variable or a separate file, <b>never</b> in the code or uploaded to GitHub.</li>
+<li>Do not send users' personal data to AI services without permission.</li>
+<li>Tell users that answers come from AI and may be wrong.</li>
+</ul>
+<h2>Manual Way vs AI Way</h2>
+<div class="two"><div><div class="box"><div class="t">Manual way (must be mastered)</div>Understand the JSON structure of requests and responses by printing them, before building complex features.</div></div><div><div class="box"><div class="t">AI way</div>Example prompt:<br><i>"My Python program calls the Ollama API and gets 'URLError: Connection refused'. What are the likely causes on a local network?"</i></div></div></div><p><b>Check before using an AI answer:</b></p>
+<ol>
+<li>Check the server IP, port 11434, and whether the server allows LAN access (OLLAMA_HOST).</li>
+<li>Ask the teacher before changing server settings.</li>
+<li>Do not paste API keys into AI or into shared code.</li>
+</ol>
+<h2>Adab: Entrust Matters to Those Qualified</h2>
+<div class="box adab"><div class="t">Entrust Matters to Those Qualified</div><div class="arab">إِذَا وُسِّدَ الْأَمْرُ إِلَى غَيْرِ أَهْلِهِ فَانْتَظِرِ السَّاعَةَ</div><p class="small" style="text-align:center"><i>"When a matter is entrusted to those not qualified for it, then wait for the Hour."</i> (Narrated by Al-Bukhari no. 59)</p><p>Leaving important decisions (religious rulings, health, finance) entirely to AI means entrusting matters to the unqualified. Design AI applications that still involve qualified humans for important decisions.</p>
+</div><h2>Summary</h2>
+<ul>
+<li>API: a door between programs, data in JSON.</li>
+<li>Ollama: POST /api/generate (prompt) or /api/chat (messages).</li>
+<li>The system prompt sets behaviour, message history for conversations.</li>
+<li>try/except and timeout for errors.</li>
+<li>No API keys in code. No personal data sent without permission.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/en/grade-11/s1-ch-06.md">Edit this page</a><a class="button" href="../../../pdf/ict-module-en-grade-11.pdf" download>Download PDF Grade 11</a></div><div class="pager"><a class="button outline" href="../s1-ch-05/">← Previous</a><a class="button outline next" href="../s1-ch-07/">Next →</a></div></main><footer>Edition 1 · 2026 · Compiled by <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

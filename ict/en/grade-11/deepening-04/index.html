@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Simple Faraid Calculator (Basic Cases) - ICT Module Grade 11 Senior High</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="ICT Module Grade 11, Deepening 4. Understand the order of settling an estate before division. Know the basic fixed shares (furud) and the children&#x27;s…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/en/grade-11/deepening-04/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-11/deepening-04/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-11/deepening-04/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A Simple Faraid Calculator (Basic Cases) - ICT Module Grade 11 Senior High">
+<meta property="og:description" content="ICT Module Grade 11, Deepening 4. Understand the order of settling an estate before division. Know the basic fixed shares (furud) and the children&#x27;s…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/en/grade-11/deepening-04/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/en/grade-11/deepening-04/", "url": "https://creatorbe.github.io/modules/ict/en/grade-11/deepening-04/", "name": "A Simple Faraid Calculator (Basic Cases) - ICT Module Grade 11 Senior High", "description": "ICT Module Grade 11, Deepening 4. Understand the order of settling an estate before division. Know the basic fixed shares (furud) and the children's…", "inLanguage": "en", "image": "https://creatorbe.github.io/modules/ict/assets/cover-en.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/en/", "name": "ICT Module for Santri"}, "educationalLevel": "Grade 11, Senior High", "teaches": "A Simple Faraid Calculator (Basic Cases)"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ICT Module for Santri", "item": "https://creatorbe.github.io/modules/ict/en/"}, {"@type": "ListItem", "position": 2, "name": "Grade 11", "item": "https://creatorbe.github.io/modules/ict/en/grade-11/"}, {"@type": "ListItem", "position": 3, "name": "A Simple Faraid Calculator (Basic Cases) - ICT Module Grade 11 Senior High", "item": "https://creatorbe.github.io/modules/ict/en/grade-11/deepening-04/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">ICT Module for Santri</a><a href="../">Grade 11</a><a class="language" lang="id" href="../../../id/grade-11/deepening-04/">Bahasa Indonesia</a></nav></header><main><div class="head"><div class="kicker">Learning Book · Grade 11 · Deepening 4</div><h1>A Simple Faraid Calculator (Basic Cases)</h1><div class="badges"><span>◆ Deepening (teacher's choice / self-study)</span><span>Strand: Programming</span></div><div class="scroll"><table class="alok"><tr><td><b>Theory (40')</b></td><td>In class: 5' opening · 25' lesson · 10' quick quiz. Self-study: ± 60' reading the examples + self-study exercises</td></tr><tr><td><b>Practicum (40')</b></td><td>In class: practicum sheet (Question Bank). Self-study: do Levels 1–2 of the practicum sheet if given by the teacher</td></tr><tr><td><b>Prerequisite</b></td><td>This book, Grade 11: OOP. Best taken alongside fiqh lessons on inheritance (mawarith).</td></tr></table></div></div><h2>Chapter Goals</h2>
+<p>After this chapter, you can:</p>
+<ol>
+<li>Understand the order of settling an estate before division.</li>
+<li>Know the basic fixed shares (furud) and the children's residuary share ('asabah).</li>
+<li>Translate fiqh rules into a program with fractions.</li>
+<li>Check that the shares total exactly one.</li>
+<li>Recognise the program's limits and the importance of verification by an ustadz.</li>
+</ol>
+<div class="box"><div class="t">In the workplace</div>Translating rules (law, tax, company regulations) into correct programs is important work in technology. Faraid is excellent practice: the rules are clear, and mistakes have real consequences.</div><div class="box warn"><div class="t">Important</div>The science of faraid is broad and detailed. This module covers only <b>basic cases</b>: the deceased leaves at least one son, with or without a husband/wife, father, and mother. Other cases (no son, siblings, grandfather, 'awl, radd, etc.) are <b>not</b> handled. Every result must be checked by an ustadz expert in faraid.</div><h2>1. The Order Before Division</h2>
+<ol>
+<li>Reasonable funeral costs.</li>
+<li>Paying off the deceased's debts.</li>
+<li>Carrying out the bequest, at most one third of the estate (and not for heirs).</li>
+<li>The remainder is the inheritance divided among the heirs.</li>
+</ol>
+<h2>2. Shares in Basic Cases (there is a son)</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:40%">Heir</th>
+<th>Share</th>
+</tr>
+<tr>
+<td>Husband</td>
+<td>1/4</td>
+</tr>
+<tr>
+<td>Wife (one or more, shared equally)</td>
+<td>1/8</td>
+</tr>
+<tr>
+<td>Mother</td>
+<td>1/6</td>
+</tr>
+<tr>
+<td>Father</td>
+<td>1/6</td>
+</tr>
+<tr>
+<td>Children</td>
+<td>The remainder ('asabah): a son receives twice a daughter's share</td>
+</tr>
+</table></div>
+<h2>3. A Program with Fractions</h2>
+<pre class="code">from fractions import Fraction as F
+
+def divide(estate, husband=False, wife=False, father=False, mother=False, L=1, P=0):
+    shares = {}
+    if husband: shares["Husband"] = F(1, 4)
+    if wife:    shares["Wife"]    = F(1, 8)
+    if father:  shares["Father"]  = F(1, 6)
+    if mother:  shares["Mother"]  = F(1, 6)
+    rest = 1 - sum(shares.values())
+    unit = rest / (2 * L + P)          # 1 son = 2 units, 1 daughter = 1 unit
+    shares["Each son"] = 2 * unit
+    if P: shares["Each daughter"] = unit
+    for name, f in shares.items():
+        print(f"{name:22} {str(f):&gt;6}  Rp{round(estate * f):,}")</pre>
+<p>Use <b>Fraction</b> so that 1/6 does not become a rounded 0.1666…. Check: the sum of all shares (multiplied by the number of people) must be exactly 1.</p>
+<h2>Manual Way vs AI Way</h2>
+<div class="two"><div><div class="box"><div class="t">Manual way (must be mastered)</div>Calculate the division by hand with fractions first, then match it with the program.</div></div><div><div class="box"><div class="t">AI way</div>Example prompt:<br><i>"Check my Python inheritance division code only from a programming perspective (fractions, rounding, loops), not its legal rulings: [code]."</i></div></div></div><p><b>Check before using an AI answer:</b></p>
+<ol>
+<li>Legal rulings are referred to an ustadz and the kitab, not AI.</li>
+<li>Test with examples from a fiqh book.</li>
+<li>Do not use the program for cases outside its scope.</li>
+</ol>
+<h2>Adab: The Division of Inheritance Is Allah's Decree</h2>
+<div class="box adab"><div class="t">The Division of Inheritance Is Allah's Decree</div><div class="arab">يُوصِيكُمُ اللَّهُ فِي أَوْلَادِكُمْ ۖ لِلذَّكَرِ مِثْلُ حَظِّ الْأُنثَيَيْنِ</div><p class="small" style="text-align:center"><i>"Allah instructs you concerning your children: for the male, a share equal to that of two females."</i> (Qur'an, An-Nisa': 11)</p><div class="arab">أَلْحِقُوا الْفَرَائِضَ بِأَهْلِهَا، فَمَا بَقِيَ فَهُوَ لِأَوْلَى رَجُلٍ ذَكَرٍ</div><p class="small" style="text-align:center"><i>"Give the fixed shares to those entitled to them, and what remains goes to the nearest male relative."</i> (Narrated by Al-Bukhari no. 6732, Muslim no. 1615)</p><p>The division of inheritance is set directly by Allah and His Messenger. The program is only a calculating aid. Legal accuracy is referred to people of knowledge.</p>
+</div><h2>Summary</h2>
+<ul>
+<li>Order: funeral → debts → bequest (max. 1/3) → inheritance.</li>
+<li>Basic cases (there is a son): husband 1/4, wife 1/8, mother 1/6, father 1/6.</li>
+<li>The remainder goes to the children, a son 2× a daughter.</li>
+<li>Use Fraction and check the total = 1.</li>
+<li>Basic cases only. Verification by an ustadz is required.</li>
+</ul>
+<h2>Self-Study Exercises</h2>
+<ol>
+<li>The maximum limit for a bequest?</li>
+<li>The wife's share when there are children?</li>
+<li>Husband 1/4, mother 1/6, father 1/6. What remains for the children?</li>
+<li>Remainder 1/2, children 1 son and 2 daughters. The son's share?</li>
+</ol>
+<div class="lmk"><b>Self-study answer key</b> (check after you finish): <b>1.</b> One third of the estate (after debts), and not for heirs. · <b>2.</b> 1/8 · <b>3.</b> 5/12 · <b>4.</b> 1/4 (2 units of 4)</div><div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/en/grade-11/deepening-04.md">Edit this page</a><a class="button" href="../../../pdf/ict-module-en-grade-11.pdf" download>Download PDF Grade 11</a></div><div class="pager"><a class="button outline" href="../deepening-03/">← Previous</a><a class="button outline next" href="../deepening-05/">Next →</a></div></main><footer>Edition 1 · 2026 · Compiled by <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

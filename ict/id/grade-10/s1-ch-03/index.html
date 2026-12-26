@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cara Kerja Internet: TCP/IP, DNS, dan HTTP - Modul TIK Kelas 10 SMA</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="Modul TIK Kelas 10, Bab 3. Menjelaskan model lapisan jaringan TCP/IP secara sederhana. Menjelaskan peran alamat IP, port, dan paket data. Menjelaskan proses…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-03/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-03/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-10/s1-ch-03/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cara Kerja Internet: TCP/IP, DNS, dan HTTP - Modul TIK Kelas 10 SMA">
+<meta property="og:description" content="Modul TIK Kelas 10, Bab 3. Menjelaskan model lapisan jaringan TCP/IP secara sederhana. Menjelaskan peran alamat IP, port, dan paket data. Menjelaskan proses…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-03/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-id.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-03/", "url": "https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-03/", "name": "Cara Kerja Internet: TCP/IP, DNS, dan HTTP - Modul TIK Kelas 10 SMA", "description": "Modul TIK Kelas 10, Bab 3. Menjelaskan model lapisan jaringan TCP/IP secara sederhana. Menjelaskan peran alamat IP, port, dan paket data. Menjelaskan proses…", "inLanguage": "id", "image": "https://creatorbe.github.io/modules/ict/assets/cover-id.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/id/", "name": "Modul TIK Santri"}, "educationalLevel": "Kelas 10, SMA", "teaches": "Cara Kerja Internet: TCP/IP, DNS, dan HTTP"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Modul TIK Santri", "item": "https://creatorbe.github.io/modules/ict/id/"}, {"@type": "ListItem", "position": 2, "name": "Kelas 10", "item": "https://creatorbe.github.io/modules/ict/id/grade-10/"}, {"@type": "ListItem", "position": 3, "name": "Cara Kerja Internet: TCP/IP, DNS, dan HTTP - Modul TIK Kelas 10 SMA", "item": "https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-03/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">Modul TIK Santri</a><a href="../">Kelas 10</a><a class="language" lang="en" href="../../../en/grade-10/s1-ch-03/">English</a></nav></header><main><div class="head"><div class="kicker">Buku Materi · Kelas 10 · Semester 1 · Bab 3</div><h1>Cara Kerja Internet: TCP/IP, DNS, dan HTTP</h1><div class="badges"><span>★ Inti</span><span>Pilar: Jaringan dan Internet</span></div><div class="scroll"><table class="alok"><tr><td><b>Teori (40')</b></td><td>5' pembuka · 25' materi · 10' kuis kilat</td></tr><tr><td><b>Praktikum (40')</b></td><td>5' mengetik · 30' lembar praktikum · 5' simpan &amp; cek lisan</td></tr></table></div></div><h2>Target Bab</h2>
+<p>Setelah bab ini, kamu bisa:</p>
+<ol>
+<li>Menjelaskan model lapisan jaringan TCP/IP secara sederhana.</li>
+<li>Menjelaskan peran alamat IP, port, dan paket data.</li>
+<li>Menjelaskan proses DNS dari nama domain ke alamat IP.</li>
+<li>Menjelaskan permintaan dan jawaban HTTP serta kode status.</li>
+<li>Memakai nslookup, ping, dan tracert untuk diagnosa.</li>
+</ol>
+<div class="box"><div class="t">Di dunia kerja</div>Network engineer, web developer, dan ahli keamanan harus paham perjalanan data di internet. Pemahaman ini juga membantu memecahkan masalah "situs tidak bisa dibuka".</div><h2>1. Lapisan TCP/IP (Disederhanakan)</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:20%">Lapisan</th>
+<th style="width:40%">Tugas</th>
+<th>Contoh</th>
+</tr>
+<tr>
+<td>Aplikasi</td>
+<td>Layanan yang dipakai pengguna</td>
+<td>HTTP/HTTPS (web), DNS, SMTP (email)</td>
+</tr>
+<tr>
+<td>Transport</td>
+<td>Memecah data jadi paket dan memastikan sampai utuh</td>
+<td>TCP (andal), UDP (cepat, untuk video/game)</td>
+</tr>
+<tr>
+<td>Internet</td>
+<td>Mengirim paket ke alamat tujuan</td>
+<td>IP (alamat), router</td>
+</tr>
+<tr>
+<td>Akses jaringan</td>
+<td>Mengirim sinyal di media fisik</td>
+<td>Kabel LAN, WiFi, fiber</td>
+</tr>
+</table></div>
+<p>Seperti mengirim paket pos: isi surat (aplikasi) → dipecah dan diberi nomor urut (transport) → diberi alamat tujuan (internet) → diangkut truk/kurir (akses jaringan).</p>
+<h2>2. Alamat IP dan Port</h2>
+<ul>
+<li><b>IP address</b> menunjuk komputer. IPv4: 4 angka 0–255 (<code>142.250.4.100</code>). IPv6 lebih panjang karena IPv4 hampir habis.</li>
+<li><b>Port</b> menunjuk layanan di komputer itu: 80 (HTTP), 443 (HTTPS), 53 (DNS), 22 (SSH).</li>
+<li>IP lokal (<code>192.168.x.x</code>) hanya berlaku di LAN. Router menerjemahkannya ke IP publik (NAT).</li>
+</ul>
+<h2>3. DNS: Buku Telepon Internet</h2>
+<div class="flow"><div class="fbox">Ketik <b>kemenag.go.id</b></div><div class="farrow">→</div><div class="fbox">Tanya server DNS</div><div class="farrow">→</div><div class="fbox">DNS menjawab alamat IP</div><div class="farrow">→</div><div class="fbox">Browser menghubungi IP itu</div></div><p>Perintah <code>nslookup kemenag.go.id</code> menampilkan alamat IP domain tersebut.</p>
+<h2>4. HTTP: Bahasa Web</h2>
+<div class="two"><div><pre class="code">Permintaan (request):
+GET /berita HTTP/1.1
+Host: contoh.sch.id
+
+Jawaban (response):
+HTTP/1.1 200 OK
+Content-Type: text/html
+&lt;html&gt;…&lt;/html&gt;</pre>
+</div><div><div class="scroll"><table>
+<tr>
+<th>Kode</th>
+<th>Arti</th>
+</tr>
+<tr>
+<td>200</td>
+<td>OK, berhasil</td>
+</tr>
+<tr>
+<td>301/302</td>
+<td>Dipindahkan (redirect)</td>
+</tr>
+<tr>
+<td>403</td>
+<td>Dilarang</td>
+</tr>
+<tr>
+<td>404</td>
+<td>Tidak ditemukan</td>
+</tr>
+<tr>
+<td>500</td>
+<td>Kesalahan di server</td>
+</tr>
+</table></div>
+</div></div><p><b>HTTPS</b> = HTTP yang dienkripsi (gembok di browser), sehingga isi data tidak bisa dibaca pihak di tengah jalan.</p>
+<h2>5. Alat Diagnosa</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:30%">Perintah</th>
+<th>Fungsi</th>
+</tr>
+<tr>
+<td><code>ping situs.id</code></td>
+<td>Cek tersambung dan waktu tempuh (ms)</td>
+</tr>
+<tr>
+<td><code>nslookup situs.id</code></td>
+<td>Cek DNS: domain → IP</td>
+</tr>
+<tr>
+<td><code>tracert situs.id</code></td>
+<td>Melihat router-router yang dilewati paket</td>
+</tr>
+<tr>
+<td><code>ipconfig /flushdns</code></td>
+<td>Menghapus cache DNS komputer (perlu izin admin)</td>
+</tr>
+</table></div>
+<p class="small">Lihat juga permintaan HTTP di browser: tekan <b>F12</b> → tab <b>Network</b>, lalu muat ulang halaman.</p><h2>Cara Manual vs Cara dengan AI</h2>
+<div class="two"><div><div class="box"><div class="t">Cara manual (wajib dikuasai)</div>Gambarkan sendiri perjalanan data dari browser sampai server dan kembali.</div></div><div><div class="box"><div class="t">Cara dengan AI</div>Contoh prompt:<br><i>"Jelaskan langkah demi langkah apa yang terjadi sejak saya mengetik alamat situs di browser sampai halamannya tampil, untuk siswa SMA."</i></div></div></div><p><b>Cek sebelum memakai jawaban AI:</b></p>
+<ol>
+<li>Bandingkan dengan materi: apakah ada langkah DNS, TCP, HTTP, dan render?</li>
+<li>Buktikan sebagian langkah dengan nslookup dan F12 → Network.</li>
+<li>AI bisa menyederhanakan berlebihan. Tanyakan bagian yang kabur.</li>
+</ol>
+<h2>Adab: Terhubung untuk Saling Mengenal</h2>
+<div class="box adab"><div class="t">Terhubung untuk Saling Mengenal</div><div class="arab">يَا أَيُّهَا النَّاسُ إِنَّا خَلَقْنَاكُم مِّن ذَكَرٍ وَأُنثَىٰ وَجَعَلْنَاكُمْ شُعُوبًا وَقَبَائِلَ لِتَعَارَفُوا ۚ إِنَّ أَكْرَمَكُمْ عِندَ اللَّهِ أَتْقَاكُمْ</div><p class="small" style="text-align:center"><i>"Wahai manusia, sesungguhnya Kami menciptakan kamu dari seorang laki-laki dan seorang perempuan, kemudian Kami jadikan kamu berbangsa-bangsa dan bersuku-suku agar kamu saling mengenal. Sesungguhnya yang paling mulia di antara kamu di sisi Allah ialah yang paling bertakwa."</i> (QS. Al-Hujurat: 13)</p><p>Internet menghubungkan bangsa-bangsa. Gunakan untuk saling mengenal, belajar, dan berbuat baik, bukan untuk merendahkan bangsa atau suku lain.</p>
+</div><h2>Ringkasan</h2>
+<ul>
+<li>Lapisan: aplikasi, transport (TCP/UDP), internet (IP), akses jaringan.</li>
+<li>IP menunjuk komputer, port menunjuk layanan (80, 443, 53).</li>
+<li>DNS menerjemahkan nama domain menjadi IP.</li>
+<li>HTTP request-response, kode 200, 404, 500. HTTPS terenkripsi.</li>
+<li>ping, nslookup, tracert, F12 → Network.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/id/grade-10/s1-ch-03.md">Edit halaman ini</a><a class="button" href="../../../pdf/ict-module-id-grade-10.pdf" download>Unduh PDF Kelas 10</a></div><div class="pager"><a class="button outline" href="../s1-ch-02/">← Sebelumnya</a><a class="button outline next" href="../s1-ch-04/">Berikutnya →</a></div></main><footer>Edisi 1 · 2026 · Disusun oleh <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

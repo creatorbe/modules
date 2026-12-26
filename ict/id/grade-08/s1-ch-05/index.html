@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calc II: IF, COUNTIF, Sort, Filter, dan Grafik - Modul TIK Kelas 8 SMP</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="Modul TIK Kelas 8, Bab 5. Membuat keputusan otomatis dengan fungsi IF. Menghitung data bersyarat dengan COUNTIF dan SUMIF. Mengurutkan dan menyaring data…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/id/grade-08/s1-ch-05/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-08/s1-ch-05/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-08/s1-ch-05/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Calc II: IF, COUNTIF, Sort, Filter, dan Grafik - Modul TIK Kelas 8 SMP">
+<meta property="og:description" content="Modul TIK Kelas 8, Bab 5. Membuat keputusan otomatis dengan fungsi IF. Menghitung data bersyarat dengan COUNTIF dan SUMIF. Mengurutkan dan menyaring data…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/id/grade-08/s1-ch-05/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-id.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/id/grade-08/s1-ch-05/", "url": "https://creatorbe.github.io/modules/ict/id/grade-08/s1-ch-05/", "name": "Calc II: IF, COUNTIF, Sort, Filter, dan Grafik - Modul TIK Kelas 8 SMP", "description": "Modul TIK Kelas 8, Bab 5. Membuat keputusan otomatis dengan fungsi IF. Menghitung data bersyarat dengan COUNTIF dan SUMIF. Mengurutkan dan menyaring data…", "inLanguage": "id", "image": "https://creatorbe.github.io/modules/ict/assets/cover-id.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/id/", "name": "Modul TIK Santri"}, "educationalLevel": "Kelas 8, SMP", "teaches": "Calc II: IF, COUNTIF, Sort, Filter, dan Grafik"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Modul TIK Santri", "item": "https://creatorbe.github.io/modules/ict/id/"}, {"@type": "ListItem", "position": 2, "name": "Kelas 8", "item": "https://creatorbe.github.io/modules/ict/id/grade-08/"}, {"@type": "ListItem", "position": 3, "name": "Calc II: IF, COUNTIF, Sort, Filter, dan Grafik - Modul TIK Kelas 8 SMP", "item": "https://creatorbe.github.io/modules/ict/id/grade-08/s1-ch-05/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">Modul TIK Santri</a><a href="../">Kelas 8</a><a class="language" lang="en" href="../../../en/grade-08/s1-ch-05/">English</a></nav></header><main><div class="head"><div class="kicker">Buku Materi · Kelas 8 · Semester 1 · Bab 5</div><h1>Calc II: IF, COUNTIF, Sort, Filter, dan Grafik</h1><div class="badges"><span>★ Inti</span><span>Pilar: Aplikasi Perkantoran</span></div><div class="scroll"><table class="alok"><tr><td><b>Teori (40')</b></td><td>5' pembuka · 25' materi · 10' kuis kilat</td></tr><tr><td><b>Praktikum (40')</b></td><td>5' mengetik · 30' lembar praktikum · 5' simpan &amp; cek lisan</td></tr></table></div></div><h2>Target Bab</h2>
+<p>Setelah bab ini, kamu bisa:</p>
+<ol>
+<li>Membuat keputusan otomatis dengan fungsi IF.</li>
+<li>Menghitung data bersyarat dengan COUNTIF dan SUMIF.</li>
+<li>Mengurutkan dan menyaring data (Sort dan AutoFilter).</li>
+<li>Memberi warna otomatis dengan Conditional Formatting.</li>
+<li>Membuat grafik yang tepat dari data.</li>
+</ol>
+<div class="box"><div class="t">Di dunia kerja</div>Guru mengolah nilai, admin mengolah data penjualan, HRD mengolah absensi. Semua memakai IF, filter, dan grafik untuk mengambil keputusan dengan cepat.</div><h2>1. Fungsi IF</h2>
+<p><code>=IF(syarat; nilai_jika_benar; nilai_jika_salah)</code></p>
+<div class="scroll"><table>
+<tr>
+<th style="width:50%">Contoh</th>
+<th>Arti</th>
+</tr>
+<tr>
+<td><code>=IF(B2&gt;=75;"Lulus";"Remedial")</code></td>
+<td>Jika B2 ≥ 75 tulis Lulus, jika tidak tulis Remedial</td>
+</tr>
+<tr>
+<td><code>=IF(B2&gt;=90;"A";IF(B2&gt;=80;"B";"C"))</code></td>
+<td>IF bertingkat: A, B, atau C</td>
+</tr>
+<tr>
+<td><code>=IF(C2&gt;0;C2*10%;0)</code></td>
+<td>Bonus 10% bila penjualan lebih dari 0</td>
+</tr>
+</table></div>
+<p class="small">Operator perbandingan: <code>=</code> <code>&lt;&gt;</code> (tidak sama) <code>&gt;</code> <code>&lt;</code> <code>&gt;=</code> <code>&lt;=</code>. Teks di dalam rumus ditulis di antara tanda kutip.</p><h2>2. COUNTIF, SUMIF, dan AVERAGEIF</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:18%">Fungsi</th>
+<th style="width:45%">Contoh</th>
+<th>Arti</th>
+</tr>
+<tr>
+<td><code>COUNTIF</code></td>
+<td><code>=COUNTIF(C2:C9;"Lulus")</code></td>
+<td>Banyak sel berisi Lulus</td>
+</tr>
+<tr>
+<td><code>COUNTIF</code></td>
+<td><code>=COUNTIF(B2:B9;"&gt;=75")</code></td>
+<td>Banyak nilai ≥ 75</td>
+</tr>
+<tr>
+<td><code>SUMIF</code></td>
+<td><code>=SUMIF(A2:A9;"Kantin";C2:C9)</code></td>
+<td>Jumlah C bila A = Kantin</td>
+</tr>
+<tr>
+<td><code>AVERAGEIF</code></td>
+<td><code>=AVERAGEIF(D2:D9;"7A";B2:B9)</code></td>
+<td>Rata-rata nilai kelas 7A</td>
+</tr>
+</table></div>
+<h2>3. Sort, Filter, dan Conditional Formatting</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:22%">Fitur</th>
+<th>Cara</th>
+</tr>
+<tr>
+<td>Mengurutkan</td>
+<td>Blok tabel (termasuk judul) → <b>Data → Sort</b> → pilih kolom, Ascending/Descending</td>
+</tr>
+<tr>
+<td>Menyaring</td>
+<td>Klik tabel → <b>Data → AutoFilter</b> (Ctrl+Shift+L) → klik panah di judul kolom</td>
+</tr>
+<tr>
+<td>Warna otomatis</td>
+<td>Blok sel → <b>Format → Conditional → Condition…</b> → misal "cell value is less than 75" → pilih style (misal Bad)</td>
+</tr>
+</table></div>
+<h2>4. Grafik</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:35%">Jenis</th>
+<th>Cocok untuk</th>
+</tr>
+<tr>
+<td>Batang/kolom (Column, Bar)</td>
+<td>Membandingkan antar-kategori</td>
+</tr>
+<tr>
+<td>Garis (Line)</td>
+<td>Perubahan dari waktu ke waktu</td>
+</tr>
+<tr>
+<td>Lingkaran (Pie)</td>
+<td>Porsi dari keseluruhan (maksimal ± 6 bagian)</td>
+</tr>
+</table></div>
+<p>Blok data (termasuk judul kolom) → <b>Insert → Chart</b> → pilih jenis → Next → beri judul grafik dan judul sumbu → Finish.</p>
+<h2>Cara Manual vs Cara dengan AI</h2>
+<div class="two"><div><div class="box"><div class="t">Cara manual (wajib dikuasai)</div>Tulis IF sendiri dengan menerjemahkan kalimat "jika … maka … jika tidak …" ke rumus.</div></div><div><div class="box"><div class="t">Cara dengan AI</div>Contoh prompt:<br><i>"Di LibreOffice Calc, buatkan rumus IF bertingkat: nilai ≥ 90 = Mumtaz, ≥ 80 = Jayyid Jiddan, ≥ 70 = Jayyid, selain itu = Maqbul. Nilai ada di B2."</i></div></div></div><p><b>Cek sebelum memakai jawaban AI:</b></p>
+<ol>
+<li>Uji di batas nilai: 90, 89, 80, 79, 70, 69.</li>
+<li>Pastikan pemisah ; dan tanda kutip lurus ("), bukan kutip miring.</li>
+<li>Urutan syarat IF bertingkat harus dari yang terbesar.</li>
+</ol>
+<h2>Adab: Adil dalam Menimbang</h2>
+<div class="box adab"><div class="t">Adil dalam Menimbang</div><div class="arab">وَأَقِيمُوا الْوَزْنَ بِالْقِسْطِ وَلَا تُخْسِرُوا الْمِيزَانَ</div><p class="small" style="text-align:center"><i>"Dan tegakkanlah timbangan itu dengan adil dan janganlah kamu mengurangi timbangan itu."</i> (QS. Ar-Rahman: 9)</p><p>Ayat ini memerintahkan keadilan dalam takaran dan timbangan. Pelajaran yang sama berlaku saat mengolah nilai dan data orang lain: aturan (rumus) harus sama untuk semua, tanpa pilih kasih.</p>
+</div><h2>Ringkasan</h2>
+<ul>
+<li>IF(syarat; benar; salah). IF bertingkat dari syarat terbesar.</li>
+<li>COUNTIF menghitung, SUMIF menjumlah, AVERAGEIF merata-rata secara bersyarat.</li>
+<li>Data → Sort mengurutkan, Data → AutoFilter menyaring.</li>
+<li>Conditional Formatting memberi warna otomatis.</li>
+<li>Pilih jenis grafik sesuai tujuan.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/id/grade-08/s1-ch-05.md">Edit halaman ini</a><a class="button" href="../../../pdf/ict-module-id-grade-08.pdf" download>Unduh PDF Kelas 8</a></div><div class="pager"><a class="button outline" href="../s1-ch-04/">← Sebelumnya</a><a class="button outline next" href="../s1-ch-06/">Berikutnya →</a></div></main><footer>Edisi 1 · 2026 · Disusun oleh <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

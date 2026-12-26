@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basic IoT with Arduino - ICT Module Grade 11 Senior High</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="ICT Module Grade 11, Chapter 7. Explain the concepts of the Internet of Things (IoT) and microcontrollers. Know the Arduino board, its pins, and basic…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/en/grade-11/s2-ch-07/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-11/s2-ch-07/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-11/s2-ch-07/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Basic IoT with Arduino - ICT Module Grade 11 Senior High">
+<meta property="og:description" content="ICT Module Grade 11, Chapter 7. Explain the concepts of the Internet of Things (IoT) and microcontrollers. Know the Arduino board, its pins, and basic…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/en/grade-11/s2-ch-07/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/en/grade-11/s2-ch-07/", "url": "https://creatorbe.github.io/modules/ict/en/grade-11/s2-ch-07/", "name": "Basic IoT with Arduino - ICT Module Grade 11 Senior High", "description": "ICT Module Grade 11, Chapter 7. Explain the concepts of the Internet of Things (IoT) and microcontrollers. Know the Arduino board, its pins, and basic…", "inLanguage": "en", "image": "https://creatorbe.github.io/modules/ict/assets/cover-en.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/en/", "name": "ICT Module for Santri"}, "educationalLevel": "Grade 11, Senior High", "teaches": "Basic IoT with Arduino"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ICT Module for Santri", "item": "https://creatorbe.github.io/modules/ict/en/"}, {"@type": "ListItem", "position": 2, "name": "Grade 11", "item": "https://creatorbe.github.io/modules/ict/en/grade-11/"}, {"@type": "ListItem", "position": 3, "name": "Basic IoT with Arduino - ICT Module Grade 11 Senior High", "item": "https://creatorbe.github.io/modules/ict/en/grade-11/s2-ch-07/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">ICT Module for Santri</a><a href="../">Grade 11</a><a class="language" lang="id" href="../../../id/grade-11/s2-ch-07/">Bahasa Indonesia</a></nav></header><main><div class="head"><div class="kicker">Learning Book · Grade 11 · Semester 2 · Chapter 7</div><h1>Basic IoT with Arduino</h1><div class="badges"><span>☆ Enrichment</span><span>Strand: Computer Systems</span></div><div class="scroll"><table class="alok"><tr><td><b>Theory (40')</b></td><td>5' opening · 25' lesson · 10' quick quiz</td></tr><tr><td><b>Practicum (40')</b></td><td>5' typing · 30' circuit practice (Arduino kit or simulator) · 5' tidy equipment</td></tr></table></div></div><h2>Chapter Goals</h2>
+<p>After this chapter, you can:</p>
+<ol>
+<li>Explain the concepts of the Internet of Things (IoT) and microcontrollers.</li>
+<li>Know the Arduino board, its pins, and basic components.</li>
+<li>Write Arduino programs: setup, loop, digitalWrite, delay.</li>
+<li>Read sensors (button, light/LDR, temperature).</li>
+<li>Design a simple automatic system for the pesantren.</li>
+</ol>
+<div class="box"><div class="t">In the workplace</div>IoT is used in smart homes, agriculture, factories, and health. Embedded engineers and IoT technicians are needed to make connected, automatic devices.</div><h2>1. IoT and Microcontrollers</h2>
+<p><b>IoT</b> means everyday objects equipped with sensors, a small processor, and connectivity so they can measure, decide, and act by themselves. Examples: a light that switches on automatically when dark, an automatic plant waterer.</p>
+<p class="small"><b>Arduino</b> is an easy-to-program microcontroller board. If there is no kit, use an online simulator (e.g. Wokwi or Tinkercad Circuits) with internet permission from the teacher.</p><h2>2. Basic Components</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:32%">Component</th>
+<th>Function</th>
+</tr>
+<tr>
+<td>Arduino Uno</td>
+<td>The brain: reads sensors and controls outputs</td>
+</tr>
+<tr>
+<td>Breadboard and jumper wires</td>
+<td>Building circuits without soldering</td>
+</tr>
+<tr>
+<td>LED + 220 Ω resistor</td>
+<td>An indicator light (the resistor prevents the LED burning out)</td>
+</tr>
+<tr>
+<td>Push button</td>
+<td>Button input</td>
+</tr>
+<tr>
+<td>LDR</td>
+<td>Light sensor (read as an analogue value 0–1023)</td>
+</tr>
+<tr>
+<td>Buzzer</td>
+<td>Sound</td>
+</tr>
+</table></div>
+<h2>3. A First Program: Blink</h2>
+<div class="two"><div><pre class="code">void setup() {
+  pinMode(13, OUTPUT);      // pin 13 as an output
+}
+
+void loop() {
+  digitalWrite(13, HIGH);   // LED on
+  delay(1000);              // wait 1 second
+  digitalWrite(13, LOW);    // LED off
+  delay(1000);
+}</pre>
+</div><div><ul>
+<li><code>setup()</code> runs once at power-on.</li>
+<li><code>loop()</code> repeats forever.</li>
+<li>Write it in the Arduino IDE → choose the board and port → Upload.</li>
+<li>The Arduino language resembles C/C++: semicolons end statements, curly braces mark blocks.</li>
+</ul>
+</div></div><h2>4. Reading Sensors</h2>
+<pre class="code">int ldr = analogRead(A0);          // 0 (dark) to 1023 (bright), depending on the circuit
+if (ldr &lt; 300) digitalWrite(8, HIGH); else digitalWrite(8, LOW);
+Serial.begin(9600); Serial.println(ldr);   // show the value in the Serial Monitor</pre>
+<div class="box warn"><div class="t">Safety</div>Work only with low voltage from USB. Never connect circuits to 220 V mains electricity. Unplug the USB before changing a circuit.</div><h2>Manual Way vs AI Way</h2>
+<div class="two"><div><div class="box"><div class="t">Manual way (must be mastered)</div>Build and program it yourself step by step, testing each part.</div></div><div><div class="box"><div class="t">AI way</div>Example prompt:<br><i>"My Arduino LED circuit does not light even though the Blink program uploaded. List the checks a beginner should do, in order."</i></div></div></div><p><b>Check before using an AI answer:</b></p>
+<ol>
+<li>Check the LED's polarity (long leg to the pin), the resistor, and the pin used.</li>
+<li>Never connect to mains electricity on anyone's advice.</li>
+<li>Test fixes one at a time.</li>
+</ol>
+<h2>Adab: Iron That Benefits</h2>
+<div class="box adab"><div class="t">Iron That Benefits</div><div class="arab">وَأَنزَلْنَا الْحَدِيدَ فِيهِ بَأْسٌ شَدِيدٌ وَمَنَافِعُ لِلنَّاسِ</div><p class="small" style="text-align:center"><i>"And We sent down iron, in which is great strength and benefits for people."</i> (Qur'an, Al-Hadid: 25)</p><p>Metals and other natural materials that Allah created become the materials of electronic devices. Use them for people's benefit and safety, not for harm.</p>
+</div><h2>Summary</h2>
+<ul>
+<li>IoT: objects with sensors, processors, and connectivity.</li>
+<li>Arduino: setup() once, loop() repeatedly.</li>
+<li>pinMode, digitalWrite, delay, analogRead, Serial.println.</li>
+<li>LEDs need resistors. Work with USB voltage only.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/en/grade-11/s2-ch-07.md">Edit this page</a><a class="button" href="../../../pdf/ict-module-en-grade-11.pdf" download>Download PDF Grade 11</a></div><div class="pager"><a class="button outline" href="../s2-ch-06/">← Previous</a><a class="button outline next" href="../s2-ch-08/">Next →</a></div></main><footer>Edition 1 · 2026 · Compiled by <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LibreOffice Calc I: Formulas, SUM, and AVERAGE - ICT Module Grade 8 Junior High</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="ICT Module Grade 8, Chapter 4. Name the parts of the Calc screen and read cell addresses. Write calculation formulas starting with =. Use SUM, AVERAGE, MIN…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/en/grade-08/s1-ch-04/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-08/s1-ch-04/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-08/s1-ch-04/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LibreOffice Calc I: Formulas, SUM, and AVERAGE - ICT Module Grade 8 Junior High">
+<meta property="og:description" content="ICT Module Grade 8, Chapter 4. Name the parts of the Calc screen and read cell addresses. Write calculation formulas starting with =. Use SUM, AVERAGE, MIN…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/en/grade-08/s1-ch-04/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/en/grade-08/s1-ch-04/", "url": "https://creatorbe.github.io/modules/ict/en/grade-08/s1-ch-04/", "name": "LibreOffice Calc I: Formulas, SUM, and AVERAGE - ICT Module Grade 8 Junior High", "description": "ICT Module Grade 8, Chapter 4. Name the parts of the Calc screen and read cell addresses. Write calculation formulas starting with =. Use SUM, AVERAGE, MIN…", "inLanguage": "en", "image": "https://creatorbe.github.io/modules/ict/assets/cover-en.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/en/", "name": "ICT Module for Santri"}, "educationalLevel": "Grade 8, Junior High", "teaches": "LibreOffice Calc I: Formulas, SUM, and AVERAGE"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ICT Module for Santri", "item": "https://creatorbe.github.io/modules/ict/en/"}, {"@type": "ListItem", "position": 2, "name": "Grade 8", "item": "https://creatorbe.github.io/modules/ict/en/grade-08/"}, {"@type": "ListItem", "position": 3, "name": "LibreOffice Calc I: Formulas, SUM, and AVERAGE - ICT Module Grade 8 Junior High", "item": "https://creatorbe.github.io/modules/ict/en/grade-08/s1-ch-04/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">ICT Module for Santri</a><a href="../">Grade 8</a><a class="language" lang="id" href="../../../id/grade-08/s1-ch-04/">Bahasa Indonesia</a></nav></header><main><div class="head"><div class="kicker">Learning Book · Grade 8 · Semester 1 · Chapter 4</div><h1>LibreOffice Calc I: Formulas, SUM, and AVERAGE</h1><div class="badges"><span>★ Core</span><span>⇄ May be combined with Chapter 5</span><span>Strand: Office Applications</span></div><div class="scroll"><table class="alok"><tr><td><b>Theory (40')</b></td><td>5' opening · 25' lesson · 10' quick quiz</td></tr><tr><td><b>Practicum (40')</b></td><td>5' typing · 30' practicum sheet · 5' save &amp; oral check</td></tr></table></div></div><h2>Chapter Goals</h2>
+<p>After this chapter, you can:</p>
+<ol>
+<li>Name the parts of the Calc screen and read cell addresses.</li>
+<li>Write calculation formulas starting with =.</li>
+<li>Use SUM, AVERAGE, MIN, MAX, and COUNT.</li>
+<li>Copy formulas with autofill and lock cells with $.</li>
+<li>Check AI-made formulas before using them.</li>
+</ol>
+<div class="box"><div class="t">In the workplace</div>Finance admins, cashiers, warehouse staff, committee treasurers, and small business owners use these formulas every day. It is one of the computer skills most asked for in office job ads.</div><h2>1. The Calc Screen</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:22%">Part</th>
+<th>Function</th>
+</tr>
+<tr>
+<td><b>Name Box</b></td>
+<td>Shows the selected cell's address. Type in it to jump, e.g. E100</td>
+</tr>
+<tr>
+<td><b>Formula Bar</b></td>
+<td>Shows a cell's real content. A cell may show Rp60,000 but contain <code>=C2*D2</code></td>
+</tr>
+<tr>
+<td><b>Cell</b></td>
+<td>Where a column (letter) meets a row (number): <code>E2</code></td>
+</tr>
+<tr>
+<td><b>Range</b></td>
+<td><code>C2:C6</code> means C2 to C6</td>
+</tr>
+<tr>
+<td><b>Sheet</b></td>
+<td>A worksheet. Its tabs are at the bottom</td>
+</tr>
+</table></div>
+<div class="shot">[Screenshot: LibreOffice Calc window with the Name Box, Formula Bar, and Sheet tabs labelled]</div><h2>2. Basic Formulas</h2>
+<div class="two"><div><div class="scroll"><table>
+<tr>
+<th>Operation</th>
+<th>Sign</th>
+<th>Example</th>
+</tr>
+<tr>
+<td>Add</td>
+<td>+</td>
+<td><code>=A1+B1</code></td>
+</tr>
+<tr>
+<td>Subtract</td>
+<td>-</td>
+<td><code>=A1-B1</code></td>
+</tr>
+<tr>
+<td>Multiply</td>
+<td>*</td>
+<td><code>=C2*D2</code></td>
+</tr>
+<tr>
+<td>Divide</td>
+<td>/</td>
+<td><code>=E7/5</code></td>
+</tr>
+<tr>
+<td>Power</td>
+<td>^</td>
+<td><code>=2^3</code> → 8</td>
+</tr>
+</table></div>
+</div><div><p><b>Every formula starts with</b> <code>=</code>.</p>
+<p>Order of operations: brackets → powers → multiply/divide → add/subtract.</p>
+<p><code>=2+3*4</code> → 14 · <code>=(2+3)*4</code> → 20</p>
+<div class="box warn"><div class="t">Use cell addresses</div><code>=C2*D2</code> ✔ not <code>=12000*5</code> ✘. Formulas with cell addresses recalculate when the data changes.</div></div></div><h2>3. Functions</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:22%">Function</th>
+<th style="width:35%">Use</th>
+<th>Example</th>
+</tr>
+<tr>
+<td><code>SUM</code></td>
+<td>Add up</td>
+<td><code>=SUM(E2:E6)</code></td>
+</tr>
+<tr>
+<td><code>AVERAGE</code></td>
+<td>Average</td>
+<td><code>=AVERAGE(C2:C6)</code></td>
+</tr>
+<tr>
+<td><code>MAX</code> / <code>MIN</code></td>
+<td>Largest / smallest</td>
+<td><code>=MAX(D2:D6)</code></td>
+</tr>
+<tr>
+<td><code>COUNT</code></td>
+<td>Count cells containing numbers</td>
+<td><code>=COUNT(C2:C6)</code></td>
+</tr>
+</table></div>
+<p>Separator between values: a semicolon <code>;</code>, e.g. <code>=SUM(A1;C1;E1)</code>. The <b>Σ</b> button on the Formula Bar = AutoSum.</p>
+<h2>4. Copying Formulas and the $ Sign</h2>
+<p>Drag the small square at the bottom right of a cell (autofill): <code>=C2*D2</code> becomes <code>=C3*D3</code> (relative addresses). For a cell that must stay fixed, lock it with <code>$</code>: <code>=E2*$B$1</code>. Press <b>Shift+F4</b> while typing to add $.</p>
+<h2>5. Number Formats and Error Messages</h2>
+<div class="two"><div><ul>
+<li><b>Ctrl+1</b> → Numbers → Currency → <i>Rp Indonesian</i></li>
+<li>Percent: Category Percent or the % button</li>
+<li>Type plain numbers (12000), not "Rp12,000"</li>
+</ul>
+</div><div><div class="scroll"><table>
+<tr>
+<th>Error</th>
+<th>Meaning</th>
+</tr>
+<tr>
+<td><code>###</code></td>
+<td>Column too narrow</td>
+</tr>
+<tr>
+<td><code>#NAME?</code></td>
+<td>Function name wrong</td>
+</tr>
+<tr>
+<td><code>#DIV/0!</code></td>
+<td>Divided by zero/empty cell</td>
+</tr>
+<tr>
+<td><code>#VALUE!</code></td>
+<td>Calculating with text</td>
+</tr>
+<tr>
+<td><code>Err:508</code></td>
+<td>Unmatched brackets</td>
+</tr>
+</table></div>
+</div></div><h2>Manual Way vs AI Way</h2>
+<div class="two"><div><div class="box"><div class="t">Manual way (must be mastered)</div>Decide what to calculate first, write the formula yourself, then test it with easy numbers. AI may not be used in the practical exam.</div></div><div><div class="box"><div class="t">AI way</div>Example prompt:<br><i>"I use LibreOffice Calc. Prices are in C8:C12, quantities in D8:D12. Give me the formula for each row's total in E8 and the grand total in E13. Explain briefly."</i></div></div></div><p><b>Check before using an AI answer:</b></p>
+<ol>
+<li>Formulas must be for LibreOffice, not Excel/Google Sheets.</li>
+<li>Separator: change commas to semicolons if you get an error.</li>
+<li>Cell addresses match your sheet.</li>
+<li>Test with easy numbers and compare with a manual calculation.</li>
+</ol>
+<h2>Adab: Trustworthiness with Numbers</h2>
+<div class="box adab"><div class="t">Trustworthiness with Numbers</div><div class="arab">يَا أَيُّهَا الَّذِينَ آمَنُوا إِذَا تَدَايَنتُم بِدَيْنٍ إِلَىٰ أَجَلٍ مُّسَمًّى فَاكْتُبُوهُ</div><p class="small" style="text-align:center"><i>"O you who believe, when you contract a debt for a specified term, write it down."</i> (Qur'an, Al-Baqarah: 282)</p><p>Islam commands record-keeping in transactions. A spreadsheet is a modern record-keeping tool, and the numbers in it are a trust: record them as they are, and never change them to cover a mistake.</p>
+</div><h2>Summary</h2>
+<ul>
+<li>Formulas start with = and use cell addresses.</li>
+<li>SUM, AVERAGE, MAX, MIN, COUNT.</li>
+<li>Autofill copies formulas. $ locks a cell (Shift+F4).</li>
+<li>Type plain numbers; let formatting add Rp and %.</li>
+<li>AI formulas must be checked.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/en/grade-08/s1-ch-04.md">Edit this page</a><a class="button" href="../../../pdf/ict-module-en-grade-08.pdf" download>Download PDF Grade 8</a></div><div class="pager"><a class="button outline" href="../s1-ch-03/">← Previous</a><a class="button outline next" href="../s1-ch-05/">Next →</a></div></main><footer>Edition 1 · 2026 · Compiled by <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

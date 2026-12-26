@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security: Encryption, Hashing, and Two-Step Verification - ICT Module Grade 10 Senior High</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="ICT Module Grade 10, Chapter 7. Explain symmetric and asymmetric encryption simply. Practise the Caesar cipher and understand its weakness. Explain hash…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/en/grade-10/s2-ch-07/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-10/s2-ch-07/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-10/s2-ch-07/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Security: Encryption, Hashing, and Two-Step Verification - ICT Module Grade 10 Senior High">
+<meta property="og:description" content="ICT Module Grade 10, Chapter 7. Explain symmetric and asymmetric encryption simply. Practise the Caesar cipher and understand its weakness. Explain hash…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/en/grade-10/s2-ch-07/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/en/grade-10/s2-ch-07/", "url": "https://creatorbe.github.io/modules/ict/en/grade-10/s2-ch-07/", "name": "Security: Encryption, Hashing, and Two-Step Verification - ICT Module Grade 10 Senior High", "description": "ICT Module Grade 10, Chapter 7. Explain symmetric and asymmetric encryption simply. Practise the Caesar cipher and understand its weakness. Explain hash…", "inLanguage": "en", "image": "https://creatorbe.github.io/modules/ict/assets/cover-en.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/en/", "name": "ICT Module for Santri"}, "educationalLevel": "Grade 10, Senior High", "teaches": "Security: Encryption, Hashing, and Two-Step Verification"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ICT Module for Santri", "item": "https://creatorbe.github.io/modules/ict/en/"}, {"@type": "ListItem", "position": 2, "name": "Grade 10", "item": "https://creatorbe.github.io/modules/ict/en/grade-10/"}, {"@type": "ListItem", "position": 3, "name": "Security: Encryption, Hashing, and Two-Step Verification - ICT Module Grade 10 Senior High", "item": "https://creatorbe.github.io/modules/ict/en/grade-10/s2-ch-07/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">ICT Module for Santri</a><a href="../">Grade 10</a><a class="language" lang="id" href="../../../id/grade-10/s2-ch-07/">Bahasa Indonesia</a></nav></header><main><div class="head"><div class="kicker">Learning Book · Grade 10 · Semester 2 · Chapter 7</div><h1>Security: Encryption, Hashing, and Two-Step Verification</h1><div class="badges"><span>☆ Enrichment</span><span>Strand: Digital Security</span></div><div class="scroll"><table class="alok"><tr><td><b>Theory (40')</b></td><td>5' opening · 25' lesson · 10' quick quiz</td></tr><tr><td><b>Practicum (40')</b></td><td>5' typing · 30' practicum sheet · 5' save &amp; oral check</td></tr></table></div></div><h2>Chapter Goals</h2>
+<p>After this chapter, you can:</p>
+<ol>
+<li>Explain symmetric and asymmetric encryption simply.</li>
+<li>Practise the Caesar cipher and understand its weakness.</li>
+<li>Explain hash functions and why passwords are stored as hashes.</li>
+<li>Explain how HTTPS protects data.</li>
+<li>Enable and use two-step verification (2FA).</li>
+</ol>
+<div class="box"><div class="t">In the workplace</div>Encryption protects bank transactions, chat messages, and health data. Cryptography and information security specialists are much needed in banks, government, and technology companies.</div><h2>1. Encryption</h2>
+<p><b>Encryption</b> turns an ordinary message (plaintext) into a scrambled one (ciphertext) using a <b>key</b>. Only someone with the key can open it (decryption).</p>
+<div class="scroll"><table>
+<tr>
+<th style="width:16%">Type</th>
+<th style="width:45%">How it works</th>
+<th>Example</th>
+</tr>
+<tr>
+<td>Symmetric</td>
+<td>The same single key locks and unlocks</td>
+<td>AES (used to encrypt files and disks)</td>
+</tr>
+<tr>
+<td>Asymmetric</td>
+<td>A key pair: public (to lock) and private (to unlock)</td>
+<td>RSA, used in HTTPS and digital signatures</td>
+</tr>
+</table></div>
+<h2>2. The Caesar Cipher (Practice)</h2>
+<div class="two"><div><pre class="code">def caesar(text, k):
+    result = ""
+    for ch in text.upper():
+        if ch.isalpha():
+            result += chr((ord(ch) - 65 + k) % 26 + 65)
+        else:
+            result += ch
+    return result
+
+print(caesar("ILMU", 3))   # LOPX</pre>
+</div><div><p>Each letter is shifted k places. Its weakness: only 25 possible keys, so it can be broken by trying them all (brute force) in seconds. Modern encryption uses much longer keys.</p>
+</div></div><h2>3. Hashing</h2>
+<ul>
+<li>A <b>hash</b> turns any data into a fixed-size "fingerprint", and <b>cannot be reversed</b>.</li>
+<li>Changing 1 letter produces a completely different hash.</li>
+<li>Good sites store a <b>password hash</b> (with added randomness/salt), not the password itself.</li>
+<li>Hashes are also used to check file authenticity (checksums).</li>
+</ul>
+<pre class="code">import hashlib
+print(hashlib.sha256("bismillah".encode()).hexdigest())</pre>
+<h2>4. HTTPS and 2FA</h2>
+<ul>
+<li><b>HTTPS</b>: the browser and server exchange keys with asymmetric encryption, then use symmetric encryption for the data. The padlock means the connection is encrypted, <b>not</b> that the site is honest.</li>
+<li><b>2FA</b>: logging in needs a password + a code from your phone. Authenticator apps (codes change every 30 seconds) are safer than SMS.</li>
+<li>Keep 2FA backup codes in a safe place.</li>
+</ul>
+<h2>Manual Way vs AI Way</h2>
+<div class="two"><div><div class="box"><div class="t">Manual way (must be mastered)</div>Do the Caesar cipher by hand first, then with a program, so you understand how it works.</div></div><div><div class="box"><div class="t">AI way</div>Example prompt:<br><i>"Explain the difference between encryption and hashing with everyday analogies for a senior high student."</i></div></div></div><p><b>Check before using an AI answer:</b></p>
+<ol>
+<li>Test your understanding by running the hashlib example yourself.</li>
+<li>Never paste a real password into AI to "check its strength".</li>
+<li>Match against the material.</li>
+</ol>
+<h2>Adab: A Secret Is a Trust</h2>
+<div class="box adab"><div class="t">A Secret Is a Trust</div><div class="arab">إِذَا حَدَّثَ الرَّجُلُ بِالْحَدِيثِ ثُمَّ الْتَفَتَ فَهِيَ أَمَانَةٌ</div><p class="small" style="text-align:center"><i>"When a man tells something and then looks around (fearing he is overheard), it is a trust."</i> (Narrated by Abu Dawud no. 4868 and At-Tirmidhi no. 1959; At-Tirmidhi said: hasan)</p><p>Information entrusted in confidence must be guarded. Encryption is a tool for keeping that trust in the digital world. Never use this knowledge to break into other people's secrets.</p>
+</div><h2>Summary</h2>
+<ul>
+<li>Encryption: plaintext → ciphertext with a key. Symmetric (1 key), asymmetric (public-private).</li>
+<li>Caesar: shifting letters, easy to break.</li>
+<li>Hash: a one-way fingerprint. Passwords are stored as hashes.</li>
+<li>HTTPS encrypts the connection; it does not guarantee the site is honest.</li>
+<li>2FA with an authenticator app is safer than SMS.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/en/grade-10/s2-ch-07.md">Edit this page</a><a class="button" href="../../../pdf/ict-module-en-grade-10.pdf" download>Download PDF Grade 10</a></div><div class="pager"><a class="button outline" href="../s2-ch-06/">← Previous</a><a class="button outline next" href="../s2-ch-08/">Next →</a></div></main><footer>Edition 1 · 2026 · Compiled by <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

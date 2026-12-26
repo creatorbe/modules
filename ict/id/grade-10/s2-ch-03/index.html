@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analisis Data dengan Pivot Table - Modul TIK Kelas 10 SMA</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="Modul TIK Kelas 10, Bab 3. Menyiapkan data mentah yang rapi untuk dianalisis. Membuat pivot table untuk meringkas data. Mengatur baris, kolom, nilai, dan…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/id/grade-10/s2-ch-03/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-10/s2-ch-03/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-10/s2-ch-03/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Analisis Data dengan Pivot Table - Modul TIK Kelas 10 SMA">
+<meta property="og:description" content="Modul TIK Kelas 10, Bab 3. Menyiapkan data mentah yang rapi untuk dianalisis. Membuat pivot table untuk meringkas data. Mengatur baris, kolom, nilai, dan…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/id/grade-10/s2-ch-03/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-id.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/id/grade-10/s2-ch-03/", "url": "https://creatorbe.github.io/modules/ict/id/grade-10/s2-ch-03/", "name": "Analisis Data dengan Pivot Table - Modul TIK Kelas 10 SMA", "description": "Modul TIK Kelas 10, Bab 3. Menyiapkan data mentah yang rapi untuk dianalisis. Membuat pivot table untuk meringkas data. Mengatur baris, kolom, nilai, dan…", "inLanguage": "id", "image": "https://creatorbe.github.io/modules/ict/assets/cover-id.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/id/", "name": "Modul TIK Santri"}, "educationalLevel": "Kelas 10, SMA", "teaches": "Analisis Data dengan Pivot Table"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Modul TIK Santri", "item": "https://creatorbe.github.io/modules/ict/id/"}, {"@type": "ListItem", "position": 2, "name": "Kelas 10", "item": "https://creatorbe.github.io/modules/ict/id/grade-10/"}, {"@type": "ListItem", "position": 3, "name": "Analisis Data dengan Pivot Table - Modul TIK Kelas 10 SMA", "item": "https://creatorbe.github.io/modules/ict/id/grade-10/s2-ch-03/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">Modul TIK Santri</a><a href="../">Kelas 10</a><a class="language" lang="en" href="../../../en/grade-10/s2-ch-03/">English</a></nav></header><main><div class="head"><div class="kicker">Buku Materi · Kelas 10 · Semester 2 · Bab 3</div><h1>Analisis Data dengan Pivot Table</h1><div class="badges"><span>★ Inti</span><span>Pilar: Analisis Data</span></div><div class="scroll"><table class="alok"><tr><td><b>Teori (40')</b></td><td>5' pembuka · 25' materi · 10' kuis kilat</td></tr><tr><td><b>Praktikum (40')</b></td><td>5' mengetik · 30' lembar praktikum · 5' simpan &amp; cek lisan</td></tr></table></div></div><h2>Target Bab</h2>
+<p>Setelah bab ini, kamu bisa:</p>
+<ol>
+<li>Menyiapkan data mentah yang rapi untuk dianalisis.</li>
+<li>Membuat pivot table untuk meringkas data.</li>
+<li>Mengatur baris, kolom, nilai, dan filter pivot.</li>
+<li>Mengubah fungsi ringkasan (jumlah, rata-rata, hitung).</li>
+<li>Menarik kesimpulan dan rekomendasi dari ringkasan.</li>
+</ol>
+<div class="box"><div class="t">Di dunia kerja</div>Pivot table adalah alat favorit analis bisnis dan staf keuangan: ribuan baris transaksi bisa diringkas menjadi laporan dalam hitungan detik.</div><h2>1. Data Mentah yang Siap Dipivot</h2>
+<ul>
+<li>Satu baris = satu transaksi/kejadian.</li>
+<li>Baris judul jelas, tanpa sel gabungan dan baris kosong.</li>
+<li>Kolom kategori (hari, unit, jenis) dan kolom angka (jumlah, nilai).</li>
+</ul>
+<h2>2. Membuat Pivot Table di Calc</h2>
+<ol>
+<li>Klik di dalam data → <b>Insert → Pivot Table…</b> → Current selection → OK.</li>
+<li>Seret kolom ke kotak: <b>Row Fields</b> (baris), <b>Column Fields</b> (kolom), <b>Data Fields</b> (nilai yang dihitung), <b>Filters</b>.</li>
+<li>Klik dua kali Data Field untuk mengganti fungsi: Sum, Count, Average, Max, Min.</li>
+<li>OK. Pivot muncul di sheet baru. Bila data berubah: klik kanan pivot → <b>Refresh</b>.</li>
+</ol>
+<div class="shot">[Screenshot: jendela Pivot Table Layout dengan Row Fields, Column Fields, dan Data Fields]</div><h2>3. Contoh Pertanyaan dan Susunannya</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:40%">Pertanyaan</th>
+<th style="width:16%">Baris</th>
+<th style="width:16%">Kolom</th>
+<th>Nilai</th>
+</tr>
+<tr>
+<td>Total pendapatan tiap unit?</td>
+<td>Unit</td>
+<td>–</td>
+<td>Sum Nilai</td>
+</tr>
+<tr>
+<td>Pendapatan unit per hari?</td>
+<td>Hari</td>
+<td>Unit</td>
+<td>Sum Nilai</td>
+</tr>
+<tr>
+<td>Berapa transaksi tiap jenis?</td>
+<td>Jenis</td>
+<td>–</td>
+<td>Count Nilai</td>
+</tr>
+<tr>
+<td>Rata-rata transaksi tiap unit?</td>
+<td>Unit</td>
+<td>–</td>
+<td>Average Nilai</td>
+</tr>
+</table></div>
+<h2>4. Dari Angka ke Keputusan</h2>
+<p>Analisis tidak berhenti di tabel. Tulis: <b>temuan</b> (apa yang terlihat), <b>penjelasan</b> (kemungkinan sebabnya), dan <b>rekomendasi</b> (apa yang sebaiknya dilakukan).</p>
+<h2>Cara Manual vs Cara dengan AI</h2>
+<div class="two"><div><div class="box"><div class="t">Cara manual (wajib dikuasai)</div>Tentukan sendiri pertanyaan analisis dan susunan pivotnya. Pertanyaan yang tepat lebih penting daripada alat.</div></div><div><div class="box"><div class="t">Cara dengan AI</div>Contoh prompt:<br><i>"Saya punya data transaksi unit usaha pesantren (hari, unit, jenis, nilai). Sarankan 5 pertanyaan analisis yang berguna bagi pengurus."</i></div></div></div><p><b>Cek sebelum memakai jawaban AI:</b></p>
+<ol>
+<li>Hitung jawaban sendiri dengan pivot, bukan meminta AI menghitung.</li>
+<li>Jangan menempel data keuangan asli ke AI.</li>
+<li>Rekomendasi akhir disesuaikan dengan kondisi nyata.</li>
+</ol>
+<h2>Adab: Merencanakan dengan Data</h2>
+<div class="box adab"><div class="t">Merencanakan dengan Data</div><div class="arab">قَالَ تَزْرَعُونَ سَبْعَ سِنِينَ دَأَبًا فَمَا حَصَدتُّمْ فَذَرُوهُ فِي سُنبُلِهِ إِلَّا قَلِيلًا مِّمَّا تَأْكُلُونَ</div><p class="small" style="text-align:center"><i>"Yusuf berkata: Agar kamu bercocok tanam tujuh tahun (berturut-turut) sebagaimana biasa. Kemudian apa yang kamu tuai, hendaklah kamu biarkan di tangkainya, kecuali sedikit untuk kamu makan."</i> (QS. Yusuf: 47)</p><p>Nabi Yusuf menyusun rencana ekonomi jangka panjang untuk menghadapi masa paceklik. Analisis data membantu pengurus merencanakan dengan bijak, bukan sekadar menebak.</p>
+</div><h2>Ringkasan</h2>
+<ul>
+<li>Data mentah rapi: satu baris satu transaksi.</li>
+<li>Insert → Pivot Table → Row, Column, Data, Filter.</li>
+<li>Ganti fungsi: Sum, Count, Average.</li>
+<li>Refresh bila data berubah.</li>
+<li>Temuan → penjelasan → rekomendasi.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/id/grade-10/s2-ch-03.md">Edit halaman ini</a><a class="button" href="../../../pdf/ict-module-id-grade-10.pdf" download>Unduh PDF Kelas 10</a></div><div class="pager"><a class="button outline" href="../s2-ch-02/">← Sebelumnya</a><a class="button outline next" href="../s2-ch-04/">Berikutnya →</a></div></main><footer>Edisi 1 · 2026 · Disusun oleh <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

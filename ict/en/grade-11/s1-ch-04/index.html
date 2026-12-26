@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connecting the Web and a Database - ICT Module Grade 11 Senior High</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="ICT Module Grade 11, Chapter 4. Connect Flask with SQLite. Display data from the database on a page. Insert, update, and delete data through forms (CRUD)…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-04/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-04/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-04/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Connecting the Web and a Database - ICT Module Grade 11 Senior High">
+<meta property="og:description" content="ICT Module Grade 11, Chapter 4. Connect Flask with SQLite. Display data from the database on a page. Insert, update, and delete data through forms (CRUD)…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-04/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-04/", "url": "https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-04/", "name": "Connecting the Web and a Database - ICT Module Grade 11 Senior High", "description": "ICT Module Grade 11, Chapter 4. Connect Flask with SQLite. Display data from the database on a page. Insert, update, and delete data through forms (CRUD)…", "inLanguage": "en", "image": "https://creatorbe.github.io/modules/ict/assets/cover-en.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/en/", "name": "ICT Module for Santri"}, "educationalLevel": "Grade 11, Senior High", "teaches": "Connecting the Web and a Database"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ICT Module for Santri", "item": "https://creatorbe.github.io/modules/ict/en/"}, {"@type": "ListItem", "position": 2, "name": "Grade 11", "item": "https://creatorbe.github.io/modules/ict/en/grade-11/"}, {"@type": "ListItem", "position": 3, "name": "Connecting the Web and a Database - ICT Module Grade 11 Senior High", "item": "https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-04/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">ICT Module for Santri</a><a href="../">Grade 11</a><a class="language" lang="id" href="../../../id/grade-11/s1-ch-04/">Bahasa Indonesia</a></nav></header><main><div class="head"><div class="kicker">Learning Book · Grade 11 · Semester 1 · Chapter 4</div><h1>Connecting the Web and a Database</h1><div class="badges"><span>★ Core</span><span>Strand: Web Development</span></div><div class="scroll"><table class="alok"><tr><td><b>Theory (40')</b></td><td>5' opening · 25' lesson · 10' quick quiz</td></tr><tr><td><b>Practicum (40')</b></td><td>5' typing · 30' practicum sheet · 5' save &amp; oral check</td></tr></table></div></div><h2>Chapter Goals</h2>
+<p>After this chapter, you can:</p>
+<ol>
+<li>Connect Flask with SQLite.</li>
+<li>Display data from the database on a page.</li>
+<li>Insert, update, and delete data through forms (CRUD).</li>
+<li>Prevent SQL injection with parameterised queries.</li>
+<li>Validate user input.</li>
+</ol>
+<div class="box"><div class="t">In the workplace</div>Almost every web application is a CRUD application (Create, Read, Update, Delete). Mastering this pattern means you can build your own inventory, registration, or attendance systems.</div><h2>1. The CRUD Pattern</h2>
+<div class="scroll"><table><tr><th style="width:18%">Operation</th><th style="width:20%">SQL</th><th>Sample route</th></tr><tr><td>Create</td><td>INSERT</td><td>/add (POST)</td></tr><tr><td>Read</td><td>SELECT</td><td>/ and /santri/&lt;id&gt;</td></tr><tr><td>Update</td><td>UPDATE</td><td>/edit/&lt;id&gt; (POST)</td></tr><tr><td>Delete</td><td>DELETE</td><td>/delete/&lt;id&gt; (POST)</td></tr></table></div>
+<h2>2. Flask + SQLite</h2>
+<pre class="code">import sqlite3
+from flask import Flask, render_template, request, redirect
+
+app = Flask(__name__)
+DB = "data.db"
+
+def query(sql, args=(), one=False):
+    with sqlite3.connect(DB) as con:
+        con.row_factory = sqlite3.Row
+        cur = con.execute(sql, args)
+        con.commit()
+        result = cur.fetchall()
+    return (result[0] if result else None) if one else result
+
+@app.route("/")
+def index():
+    santri = query("SELECT * FROM santri ORDER BY name")
+    return render_template("index.html", santri=santri)
+
+@app.route("/add", methods=["POST"])
+def add():
+    name = request.form["name"].strip()
+    pages = int(request.form["recitals"])
+    if name and pages &gt;= 0:
+        query("INSERT INTO santri (name, recitals) VALUES (?, ?)", (name, pages))
+    return redirect("/")</pre>
+<h2>3. The Danger of SQL Injection</h2>
+<div class="two"><div><div class="box warn"><div class="t">✘ Dangerous</div><code>f"SELECT * FROM santri WHERE name='{name}'"</code><br>If a user types <code>' OR '1'='1</code>, all data could be read or deleted.</div></div><div><div class="box"><div class="t">✔ Safe</div><code>query("SELECT * FROM santri WHERE name=?", (name,))</code><br>The <code>?</code> makes the input be treated as data, not as a command.</div></div></div><h2>4. Validation</h2>
+<ul>
+<li>HTML validation (<code>required</code>, <code>min</code>) helps users, but <b>can be bypassed</b>.</li>
+<li>Server validation (Python) is <b>required</b>: check for empty values, types, value ranges.</li>
+<li>Deleting and editing data use POST (not GET links) and ideally ask for confirmation.</li>
+</ul>
+<h2>Manual Way vs AI Way</h2>
+<div class="two"><div><div class="box"><div class="t">Manual way (must be mastered)</div>Write the query function and CRUD routes yourself, one at a time, then test.</div></div><div><div class="box"><div class="t">AI way</div>Example prompt:<br><i>"Check my Flask code: are there SQL injection holes or missing validation? Point out the lines: [code]."</i></div></div></div><p><b>Check before using an AI answer:</b></p>
+<ol>
+<li>Fix it yourself, then attack your own application with odd input.</li>
+<li>Do not use real santri data for practice.</li>
+<li>Understand every fix.</li>
+</ol>
+<h2>Adab: Do Not Betray a Trust</h2>
+<div class="box adab"><div class="t">Do Not Betray a Trust</div><div class="arab">آيَةُ الْمُنَافِقِ ثَلَاثٌ: إِذَا حَدَّثَ كَذَبَ، وَإِذَا وَعَدَ أَخْلَفَ، وَإِذَا اؤْتُمِنَ خَانَ</div><p class="small" style="text-align:center"><i>"The signs of a hypocrite are three: when he speaks he lies, when he promises he breaks it, and when he is entrusted he betrays."</i> (Narrated by Al-Bukhari no. 33 and Muslim no. 59)</p><p>Data users enter into our application is a trust. An application easily broken into through negligence fails to keep that trust.</p>
+</div><h2>Summary</h2>
+<ul>
+<li>CRUD: INSERT, SELECT, UPDATE, DELETE.</li>
+<li>sqlite3.connect, execute, commit, fetchall, row_factory.</li>
+<li>Always use parameterised queries (?). Never assemble SQL from input.</li>
+<li>Server validation is required. Delete/edit use POST.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/en/grade-11/s1-ch-04.md">Edit this page</a><a class="button" href="../../../pdf/ict-module-en-grade-11.pdf" download>Download PDF Grade 11</a></div><div class="pager"><a class="button outline" href="../s1-ch-03/">← Previous</a><a class="button outline next" href="../s1-ch-05/">Next →</a></div></main><footer>Edition 1 · 2026 · Compiled by <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

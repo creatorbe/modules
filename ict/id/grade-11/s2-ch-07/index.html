@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IoT Dasar dengan Arduino - Modul TIK Kelas 11 SMA</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="Modul TIK Kelas 11, Bab 7. Menjelaskan konsep Internet of Things (IoT) dan mikrokontroler. Mengenal papan Arduino, pin, dan komponen dasar. Menulis program…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/id/grade-11/s2-ch-07/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-11/s2-ch-07/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-11/s2-ch-07/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="IoT Dasar dengan Arduino - Modul TIK Kelas 11 SMA">
+<meta property="og:description" content="Modul TIK Kelas 11, Bab 7. Menjelaskan konsep Internet of Things (IoT) dan mikrokontroler. Mengenal papan Arduino, pin, dan komponen dasar. Menulis program…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/id/grade-11/s2-ch-07/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-id.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/id/grade-11/s2-ch-07/", "url": "https://creatorbe.github.io/modules/ict/id/grade-11/s2-ch-07/", "name": "IoT Dasar dengan Arduino - Modul TIK Kelas 11 SMA", "description": "Modul TIK Kelas 11, Bab 7. Menjelaskan konsep Internet of Things (IoT) dan mikrokontroler. Mengenal papan Arduino, pin, dan komponen dasar. Menulis program…", "inLanguage": "id", "image": "https://creatorbe.github.io/modules/ict/assets/cover-id.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/id/", "name": "Modul TIK Santri"}, "educationalLevel": "Kelas 11, SMA", "teaches": "IoT Dasar dengan Arduino"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Modul TIK Santri", "item": "https://creatorbe.github.io/modules/ict/id/"}, {"@type": "ListItem", "position": 2, "name": "Kelas 11", "item": "https://creatorbe.github.io/modules/ict/id/grade-11/"}, {"@type": "ListItem", "position": 3, "name": "IoT Dasar dengan Arduino - Modul TIK Kelas 11 SMA", "item": "https://creatorbe.github.io/modules/ict/id/grade-11/s2-ch-07/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">Modul TIK Santri</a><a href="../">Kelas 11</a><a class="language" lang="en" href="../../../en/grade-11/s2-ch-07/">English</a></nav></header><main><div class="head"><div class="kicker">Buku Materi · Kelas 11 · Semester 2 · Bab 7</div><h1>IoT Dasar dengan Arduino</h1><div class="badges"><span>☆ Pengayaan</span><span>Pilar: Sistem Komputer</span></div><div class="scroll"><table class="alok"><tr><td><b>Teori (40')</b></td><td>5' pembuka · 25' materi · 10' kuis kilat</td></tr><tr><td><b>Praktikum (40')</b></td><td>5' mengetik · 30' praktik rangkaian (kit Arduino atau simulator) · 5' rapikan alat</td></tr></table></div></div><h2>Target Bab</h2>
+<p>Setelah bab ini, kamu bisa:</p>
+<ol>
+<li>Menjelaskan konsep Internet of Things (IoT) dan mikrokontroler.</li>
+<li>Mengenal papan Arduino, pin, dan komponen dasar.</li>
+<li>Menulis program Arduino: setup, loop, digitalWrite, delay.</li>
+<li>Membaca sensor (tombol, cahaya/LDR, suhu).</li>
+<li>Merancang sistem otomatis sederhana untuk pesantren.</li>
+</ol>
+<div class="box"><div class="t">Di dunia kerja</div>IoT dipakai di rumah pintar, pertanian, pabrik, dan kesehatan. Insinyur embedded dan teknisi IoT dibutuhkan untuk membuat perangkat yang terhubung dan otomatis.</div><h2>1. IoT dan Mikrokontroler</h2>
+<p><b>IoT</b> adalah benda sehari-hari yang dilengkapi sensor, pemroses kecil, dan koneksi sehingga bisa mengukur, memutuskan, dan bertindak sendiri. Contoh: lampu menyala otomatis saat gelap, alat penyiram tanaman otomatis.</p>
+<p class="small"><b>Arduino</b> adalah papan mikrokontroler yang mudah diprogram. Bila tidak ada kit, gunakan simulator daring (misal Wokwi atau Tinkercad Circuits) dengan izin internet dari guru.</p><h2>2. Komponen Dasar</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:32%">Komponen</th>
+<th>Fungsi</th>
+</tr>
+<tr>
+<td>Arduino Uno</td>
+<td>Otak: membaca sensor dan mengendalikan output</td>
+</tr>
+<tr>
+<td>Breadboard dan kabel jumper</td>
+<td>Merangkai tanpa solder</td>
+</tr>
+<tr>
+<td>LED + resistor 220 Ω</td>
+<td>Lampu indikator (resistor mencegah LED rusak)</td>
+</tr>
+<tr>
+<td>Push button</td>
+<td>Masukan tombol</td>
+</tr>
+<tr>
+<td>LDR</td>
+<td>Sensor cahaya (dibaca sebagai nilai analog 0–1023)</td>
+</tr>
+<tr>
+<td>Buzzer</td>
+<td>Bunyi</td>
+</tr>
+</table></div>
+<h2>3. Program Pertama: Blink</h2>
+<div class="two"><div><pre class="code">void setup() {
+  pinMode(13, OUTPUT);      // pin 13 sebagai keluaran
+}
+
+void loop() {
+  digitalWrite(13, HIGH);   // LED nyala
+  delay(1000);              // tunggu 1 detik
+  digitalWrite(13, LOW);    // LED mati
+  delay(1000);
+}</pre>
+</div><div><ul>
+<li><code>setup()</code> dijalankan sekali saat menyala.</li>
+<li><code>loop()</code> diulang terus.</li>
+<li>Tulis di Arduino IDE → pilih board dan port → Upload.</li>
+<li>Bahasa Arduino mirip C/C++: titik koma di akhir perintah, kurung kurawal untuk blok.</li>
+</ul>
+</div></div><h2>4. Membaca Sensor</h2>
+<pre class="code">int ldr = analogRead(A0);          // 0 (gelap) sampai 1023 (terang), tergantung rangkaian
+if (ldr &lt; 300) digitalWrite(8, HIGH); else digitalWrite(8, LOW);
+Serial.begin(9600); Serial.println(ldr);   // tampilkan nilai di Serial Monitor</pre>
+<div class="box warn"><div class="t">Keselamatan</div>Kerjakan dengan tegangan rendah dari USB saja. Jangan menyambungkan rangkaian ke listrik PLN 220 V. Cabut USB sebelum mengubah rangkaian.</div><h2>Cara Manual vs Cara dengan AI</h2>
+<div class="two"><div><div class="box"><div class="t">Cara manual (wajib dikuasai)</div>Rangkai dan program sendiri langkah demi langkah, uji setiap bagian.</div></div><div><div class="box"><div class="t">Cara dengan AI</div>Contoh prompt:<br><i>"Rangkaian LED Arduino saya tidak menyala padahal program Blink sudah diunggah. Sebutkan urutan pemeriksaan untuk pemula."</i></div></div></div><p><b>Cek sebelum memakai jawaban AI:</b></p>
+<ol>
+<li>Periksa polaritas LED (kaki panjang ke pin), resistor, dan pin yang dipakai.</li>
+<li>Jangan menyambung ke listrik PLN atas saran siapa pun.</li>
+<li>Uji perbaikan satu per satu.</li>
+</ol>
+<h2>Adab: Besi yang Bermanfaat</h2>
+<div class="box adab"><div class="t">Besi yang Bermanfaat</div><div class="arab">وَأَنزَلْنَا الْحَدِيدَ فِيهِ بَأْسٌ شَدِيدٌ وَمَنَافِعُ لِلنَّاسِ</div><p class="small" style="text-align:center"><i>"Dan Kami menurunkan besi yang padanya terdapat kekuatan yang hebat dan berbagai manfaat bagi manusia."</i> (QS. Al-Hadid: 25)</p><p>Logam dan bahan alam lain yang Allah ciptakan menjadi bahan perangkat elektronik. Gunakan untuk kemanfaatan dan keselamatan manusia, bukan untuk merusak.</p>
+</div><h2>Ringkasan</h2>
+<ul>
+<li>IoT: benda dengan sensor, pemroses, dan koneksi.</li>
+<li>Arduino: setup() sekali, loop() berulang.</li>
+<li>pinMode, digitalWrite, delay, analogRead, Serial.println.</li>
+<li>LED perlu resistor. Kerjakan dengan tegangan USB saja.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/id/grade-11/s2-ch-07.md">Edit halaman ini</a><a class="button" href="../../../pdf/ict-module-id-grade-11.pdf" download>Unduh PDF Kelas 11</a></div><div class="pager"><a class="button outline" href="../s2-ch-06/">← Sebelumnya</a><a class="button outline next" href="../s2-ch-08/">Berikutnya →</a></div></main><footer>Edisi 1 · 2026 · Disusun oleh <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

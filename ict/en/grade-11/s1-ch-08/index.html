@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine Learning with Python (scikit-learn) - ICT Module Grade 11 Senior High</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="ICT Module Grade 11, Chapter 8. Load a dataset and understand features and labels. Split training and test data. Train Decision Tree and k-NN models…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-08/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-08/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-08/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Machine Learning with Python (scikit-learn) - ICT Module Grade 11 Senior High">
+<meta property="og:description" content="ICT Module Grade 11, Chapter 8. Load a dataset and understand features and labels. Split training and test data. Train Decision Tree and k-NN models…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-08/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-08/", "url": "https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-08/", "name": "Machine Learning with Python (scikit-learn) - ICT Module Grade 11 Senior High", "description": "ICT Module Grade 11, Chapter 8. Load a dataset and understand features and labels. Split training and test data. Train Decision Tree and k-NN models…", "inLanguage": "en", "image": "https://creatorbe.github.io/modules/ict/assets/cover-en.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/en/", "name": "ICT Module for Santri"}, "educationalLevel": "Grade 11, Senior High", "teaches": "Machine Learning with Python (scikit-learn)"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ICT Module for Santri", "item": "https://creatorbe.github.io/modules/ict/en/"}, {"@type": "ListItem", "position": 2, "name": "Grade 11", "item": "https://creatorbe.github.io/modules/ict/en/grade-11/"}, {"@type": "ListItem", "position": 3, "name": "Machine Learning with Python (scikit-learn) - ICT Module Grade 11 Senior High", "item": "https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-08/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">ICT Module for Santri</a><a href="../">Grade 11</a><a class="language" lang="id" href="../../../id/grade-11/s1-ch-08/">Bahasa Indonesia</a></nav></header><main><div class="head"><div class="kicker">Learning Book · Grade 11 · Semester 1 · Chapter 8</div><h1>Machine Learning with Python (scikit-learn)</h1><div class="badges"><span>☆ Enrichment</span><span>Strand: Artificial Intelligence</span></div><div class="scroll"><table class="alok"><tr><td><b>Theory (40')</b></td><td>5' opening · 25' lesson · 10' quick quiz</td></tr><tr><td><b>Practicum (40')</b></td><td>5' typing · 30' practicum sheet · 5' save &amp; oral check</td></tr></table></div></div><h2>Chapter Goals</h2>
+<p>After this chapter, you can:</p>
+<ol>
+<li>Load a dataset and understand features and labels.</li>
+<li>Split training and test data.</li>
+<li>Train Decision Tree and k-NN models.</li>
+<li>Measure accuracy and read a confusion matrix.</li>
+<li>Explain overfitting and model fairness.</li>
+</ol>
+<div class="box"><div class="t">In the workplace</div>scikit-learn is the most widely used machine learning library for tabular data in industry and research. It is the first step to becoming a data scientist.</div><h2>1. The Machine Learning Workflow</h2>
+<div class="flow"><div class="fbox">Load data</div><div class="farrow">→</div><div class="fbox">Separate features (X) and labels (y)</div><div class="farrow">→</div><div class="fbox">Split train/test</div><div class="farrow">→</div><div class="fbox">Train the model</div><div class="farrow">→</div><div class="fbox">Test and measure</div><div class="farrow">→</div><div class="fbox">Improve</div></div><h2>2. An Example with the Iris Dataset</h2>
+<pre class="code"># install once: pip install scikit-learn
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score, confusion_matrix
+
+X, y = load_iris(return_X_y=True)        # 150 flowers, 4 features, 3 species
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.3, random_state=8)
+
+model = DecisionTreeClassifier(max_depth=3)
+model.fit(X_train, y_train)
+pred = model.predict(X_test)
+print("Accuracy:", accuracy_score(y_test, pred))
+print(confusion_matrix(y_test, pred))</pre>
+<p class="small">The Iris dataset comes with scikit-learn, so no internet is needed once the library is installed.</p><h2>3. The Confusion Matrix</h2>
+<p>A table showing how many items of each class were guessed correctly and how many were confused with another class. The diagonal numbers = correct guesses. From it we learn which classes are often confused.</p>
+<h2>4. Overfitting and Fairness</h2>
+<ul>
+<li><b>Overfitting</b>: the model "memorises" the training data, so training accuracy is very high but test accuracy is low. Counter it with a simpler model (e.g. a small <code>max_depth</code>) and more data.</li>
+<li><b>Fairness</b>: check whether the model often errs on certain groups. Unbalanced data produces unfair decisions.</li>
+<li>A model is only a tool. Important decisions about people must still be reviewed by people.</li>
+</ul>
+<h2>Manual Way vs AI Way</h2>
+<div class="two"><div><div class="box"><div class="t">Manual way (must be mastered)</div>Change the parameters yourself (test_size, max_depth, random_state) and record their effect on accuracy.</div></div><div><div class="box"><div class="t">AI way</div>Example prompt:<br><i>"My model's accuracy is 100% on training data but 70% on test data. Explain what is happening and how to fix it."</i></div></div></div><p><b>Check before using an AI answer:</b></p>
+<ol>
+<li>Prove it by changing max_depth and comparing accuracies.</li>
+<li>Understand every line of code before using it.</li>
+<li>Do not use santri personal data for experiments.</li>
+</ol>
+<h2>Adab: Just Even Towards Those You Dislike</h2>
+<div class="box adab"><div class="t">Just Even Towards Those You Dislike</div><div class="arab">وَلَا يَجْرِمَنَّكُمْ شَنَآنُ قَوْمٍ عَلَىٰ أَلَّا تَعْدِلُوا ۚ اعْدِلُوا هُوَ أَقْرَبُ لِلتَّقْوَىٰ</div><p class="small" style="text-align:center"><i>"And do not let the hatred of a people prevent you from being just. Be just; that is nearer to righteousness."</i> (Qur'an, Al-Ma'idah: 8)</p><p>AI models used to assess or select people must be checked for fairness. Lopsided data can lead to unjust decisions, which goes against the command to be just.</p>
+</div><h2>Summary</h2>
+<ul>
+<li>Workflow: data → X and y → train_test_split → fit → predict → measure.</li>
+<li>DecisionTreeClassifier, KNeighborsClassifier.</li>
+<li>accuracy_score and confusion_matrix.</li>
+<li>Overfitting: memorises training data, poor on test data.</li>
+<li>Check model fairness. Important decisions reviewed by people.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/en/grade-11/s1-ch-08.md">Edit this page</a><a class="button" href="../../../pdf/ict-module-en-grade-11.pdf" download>Download PDF Grade 11</a></div><div class="pager"><a class="button outline" href="../s1-ch-07/">← Previous</a><a class="button outline next" href="../s1-ch-09/">Next →</a></div></main><footer>Edition 1 · 2026 · Compiled by <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

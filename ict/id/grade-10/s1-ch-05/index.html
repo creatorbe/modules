@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript Dasar: Membuat Halaman Interaktif - Modul TIK Kelas 10 SMA</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="Modul TIK Kelas 10, Bab 5. Menambahkan JavaScript ke halaman HTML. Memakai variabel (let, const), tipe data, dan operator. Membuat fungsi dan percabangan…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-05/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-05/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-10/s1-ch-05/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="JavaScript Dasar: Membuat Halaman Interaktif - Modul TIK Kelas 10 SMA">
+<meta property="og:description" content="Modul TIK Kelas 10, Bab 5. Menambahkan JavaScript ke halaman HTML. Memakai variabel (let, const), tipe data, dan operator. Membuat fungsi dan percabangan…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-05/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-id.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-05/", "url": "https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-05/", "name": "JavaScript Dasar: Membuat Halaman Interaktif - Modul TIK Kelas 10 SMA", "description": "Modul TIK Kelas 10, Bab 5. Menambahkan JavaScript ke halaman HTML. Memakai variabel (let, const), tipe data, dan operator. Membuat fungsi dan percabangan…", "inLanguage": "id", "image": "https://creatorbe.github.io/modules/ict/assets/cover-id.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/id/", "name": "Modul TIK Santri"}, "educationalLevel": "Kelas 10, SMA", "teaches": "JavaScript Dasar: Membuat Halaman Interaktif"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Modul TIK Santri", "item": "https://creatorbe.github.io/modules/ict/id/"}, {"@type": "ListItem", "position": 2, "name": "Kelas 10", "item": "https://creatorbe.github.io/modules/ict/id/grade-10/"}, {"@type": "ListItem", "position": 3, "name": "JavaScript Dasar: Membuat Halaman Interaktif - Modul TIK Kelas 10 SMA", "item": "https://creatorbe.github.io/modules/ict/id/grade-10/s1-ch-05/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">Modul TIK Santri</a><a href="../">Kelas 10</a><a class="language" lang="en" href="../../../en/grade-10/s1-ch-05/">English</a></nav></header><main><div class="head"><div class="kicker">Buku Materi · Kelas 10 · Semester 1 · Bab 5</div><h1>JavaScript Dasar: Membuat Halaman Interaktif</h1><div class="badges"><span>★ Inti</span><span>Pilar: Pengembangan Web</span></div><div class="scroll"><table class="alok"><tr><td><b>Teori (40')</b></td><td>5' pembuka · 25' materi · 10' kuis kilat</td></tr><tr><td><b>Praktikum (40')</b></td><td>5' mengetik · 30' lembar praktikum · 5' simpan &amp; cek lisan</td></tr></table></div></div><h2>Target Bab</h2>
+<p>Setelah bab ini, kamu bisa:</p>
+<ol>
+<li>Menambahkan JavaScript ke halaman HTML.</li>
+<li>Memakai variabel (let, const), tipe data, dan operator.</li>
+<li>Membuat fungsi dan percabangan.</li>
+<li>Mengubah isi halaman lewat DOM.</li>
+<li>Menanggapi aksi pengguna dengan event (klik, input).</li>
+</ol>
+<div class="box"><div class="t">Di dunia kerja</div>JavaScript adalah bahasa yang berjalan di semua browser. Hampir semua aplikasi web modern (media sosial, toko online, aplikasi kantor online) memakainya.</div><h2>1. Menyisipkan JavaScript</h2>
+<pre class="code">&lt;!-- di akhir &lt;body&gt; --&gt;
+&lt;script src="app.js"&gt;&lt;/script&gt;</pre>
+<p>Lihat hasil dan error di <b>F12 → Console</b>. <code>console.log("halo")</code> menampilkan pesan di Console.</p>
+<h2>2. Variabel, Tipe, dan Fungsi</h2>
+<div class="two"><div><pre class="code">const nama = "Ahmad";      // tidak berubah
+let skor = 0;              // bisa berubah
+skor = skor + 10;
+const aktif = true;
+const nilai = [80, 90, 75];
+
+function predikat(n) {
+  if (n &gt;= 90) return "A";
+  else if (n &gt;= 80) return "B";
+  else return "C";
+}
+console.log(predikat(85));   // B</pre>
+</div><div><div class="scroll"><table>
+<tr>
+<th>Python</th>
+<th>JavaScript</th>
+</tr>
+<tr>
+<td><code>nama = "A"</code></td>
+<td><code>let nama = "A";</code></td>
+</tr>
+<tr>
+<td><code>def f(x):</code></td>
+<td><code>function f(x) { }</code></td>
+</tr>
+<tr>
+<td><code>if x &gt; 5:</code></td>
+<td><code>if (x &gt; 5) { }</code></td>
+</tr>
+<tr>
+<td><code>elif</code></td>
+<td><code>else if</code></td>
+</tr>
+<tr>
+<td><code>and / or</code></td>
+<td><code>&amp;&amp; / ||</code></td>
+</tr>
+<tr>
+<td><code>print()</code></td>
+<td><code>console.log()</code></td>
+</tr>
+<tr>
+<td><code>f"{x} hari"</code></td>
+<td><code>`${x} hari`</code></td>
+</tr>
+</table></div>
+</div></div><h2>3. DOM dan Event</h2>
+<pre class="code">&lt;input id="nilai" type="number"&gt;
+&lt;button id="cek"&gt;Cek&lt;/button&gt;
+&lt;p id="hasil"&gt;&lt;/p&gt;
+
+// app.js
+const tombol = document.getElementById("cek");
+tombol.addEventListener("click", function () {
+  const n = Number(document.getElementById("nilai").value);
+  document.getElementById("hasil").textContent = "Predikat: " + predikat(n);
+});</pre>
+<ul>
+<li><b>DOM</b>: struktur halaman yang bisa diakses JavaScript.</li>
+<li><code>document.getElementById("id")</code> mengambil elemen.</li>
+<li><code>.textContent</code> mengubah teks, <code>.style.color</code> mengubah gaya, <code>.classList.add()</code> menambah class.</li>
+<li><code>Number()</code> mengubah teks masukan menjadi angka (seperti int() di Python).</li>
+</ul>
+<h2>Cara Manual vs Cara dengan AI</h2>
+<div class="two"><div><div class="box"><div class="t">Cara manual (wajib dikuasai)</div>Tulis kode sedikit demi sedikit, cek Console setiap kali, dan perbaiki error satu per satu.</div></div><div><div class="box"><div class="t">Cara dengan AI</div>Contoh prompt:<br><i>"Console browser menampilkan 'Uncaught TypeError: Cannot read properties of null'. Ini kode saya: [kode]. Jelaskan penyebabnya."</i></div></div></div><p><b>Cek sebelum memakai jawaban AI:</b></p>
+<ol>
+<li>Penyebab umum: id salah ketik atau script dimuat sebelum elemennya ada.</li>
+<li>Perbaiki sendiri dan uji ulang.</li>
+<li>Pahami beda konsep Python dan JavaScript yang dijelaskan AI.</li>
+</ol>
+<h2>Adab: Amal yang Terbaik</h2>
+<div class="box adab"><div class="t">Amal yang Terbaik</div><div class="arab">الَّذِي خَلَقَ الْمَوْتَ وَالْحَيَاةَ لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًا</div><p class="small" style="text-align:center"><i>"Yang menciptakan mati dan hidup untuk menguji kamu, siapa di antara kamu yang lebih baik amalnya."</i> (QS. Al-Mulk: 2)</p><p>Ukurannya adalah amal yang terbaik, bukan yang terbanyak. Dalam pemrograman pun begitu: kode yang rapi, benar, dan bermanfaat lebih utama daripada kode yang panjang.</p>
+</div><h2>Ringkasan</h2>
+<ul><li>&lt;script src="app.js"&gt; di akhir body. Error terlihat di F12 → Console.</li><li>const tetap, let berubah. function, if/else if/else.</li><li>document.getElementById, textContent, style, classList.</li><li>addEventListener("click", …) menanggapi aksi.</li><li>Number() mengubah teks menjadi angka.</li></ul><div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/id/grade-10/s1-ch-05.md">Edit halaman ini</a><a class="button" href="../../../pdf/ict-module-id-grade-10.pdf" download>Unduh PDF Kelas 10</a></div><div class="pager"><a class="button outline" href="../s1-ch-04/">← Sebelumnya</a><a class="button outline next" href="../s1-ch-06/">Berikutnya →</a></div></main><footer>Edisi 1 · 2026 · Disusun oleh <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How LLMs Work: Tokens, Prediction, and Hallucination - ICT Module Grade 11 Senior High</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="ICT Module Grade 11, Chapter 5. Explain what a Large Language Model (LLM) is. Understand tokens and the context window. Explain the training process…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-05/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-05/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-11/s1-ch-05/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How LLMs Work: Tokens, Prediction, and Hallucination - ICT Module Grade 11 Senior High">
+<meta property="og:description" content="ICT Module Grade 11, Chapter 5. Explain what a Large Language Model (LLM) is. Understand tokens and the context window. Explain the training process…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-05/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-05/", "url": "https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-05/", "name": "How LLMs Work: Tokens, Prediction, and Hallucination - ICT Module Grade 11 Senior High", "description": "ICT Module Grade 11, Chapter 5. Explain what a Large Language Model (LLM) is. Understand tokens and the context window. Explain the training process…", "inLanguage": "en", "image": "https://creatorbe.github.io/modules/ict/assets/cover-en.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/en/", "name": "ICT Module for Santri"}, "educationalLevel": "Grade 11, Senior High", "teaches": "How LLMs Work: Tokens, Prediction, and Hallucination"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ICT Module for Santri", "item": "https://creatorbe.github.io/modules/ict/en/"}, {"@type": "ListItem", "position": 2, "name": "Grade 11", "item": "https://creatorbe.github.io/modules/ict/en/grade-11/"}, {"@type": "ListItem", "position": 3, "name": "How LLMs Work: Tokens, Prediction, and Hallucination - ICT Module Grade 11 Senior High", "item": "https://creatorbe.github.io/modules/ict/en/grade-11/s1-ch-05/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">ICT Module for Santri</a><a href="../">Grade 11</a><a class="language" lang="id" href="../../../id/grade-11/s1-ch-05/">Bahasa Indonesia</a></nav></header><main><div class="head"><div class="kicker">Learning Book · Grade 11 · Semester 1 · Chapter 5</div><h1>How LLMs Work: Tokens, Prediction, and Hallucination</h1><div class="badges"><span>★ Core</span><span>Strand: Artificial Intelligence</span></div><div class="scroll"><table class="alok"><tr><td><b>Theory (40')</b></td><td>5' opening · 25' lesson · 10' quick quiz</td></tr><tr><td><b>Practicum (40')</b></td><td>5' typing · 30' practicum sheet · 5' save &amp; oral check</td></tr></table></div></div><h2>Chapter Goals</h2>
+<p>After this chapter, you can:</p>
+<ol>
+<li>Explain what a Large Language Model (LLM) is.</li>
+<li>Understand tokens and the context window.</li>
+<li>Explain the training process: pretraining, fine-tuning, and human feedback.</li>
+<li>Understand the effect of the temperature setting.</li>
+<li>Explain the causes of hallucination and how to reduce it (including RAG).</li>
+</ol>
+<div class="box"><div class="t">In the workplace</div>LLMs are the basis of AI assistants, customer-service chatbots, and work tools. Understanding how they work helps us use, build, and supervise them properly.</div><h2>1. An LLM: A Next-Word Guessing Machine</h2>
+<p>An LLM is trained on an enormous amount of text for one task: <b>guessing the next piece of a word</b>. With billions of examples it captures language patterns, general facts, and writing styles. Its answer is built word by word from the most likely guesses.</p>
+<pre class="code">Input        : "The capital of Indonesia is"
+Probabilities: " Jakarta" 0.82 | " Nusantara" 0.11 | " a" 0.03 | ...
+Chosen       : " Jakarta"</pre>
+<h2>2. Tokens and the Context Window</h2>
+<ul>
+<li>A <b>token</b> is a piece of text (a word, part of a word, or punctuation). "santri" may be 1–2 tokens. Arabic text usually uses more tokens.</li>
+<li>The <b>context window</b> is the limit on how many tokens the model can "remember" in one conversation. When exceeded, the early part is forgotten.</li>
+<li>The cost and speed of AI APIs are counted per token.</li>
+</ul>
+<h2>3. The Training Process</h2>
+<div class="flow"><div class="fbox"><b>Pretraining</b><br><span class="small">huge amounts of text,<br>learning language</span></div><div class="farrow">→</div><div class="fbox"><b>Fine-tuning</b><br><span class="small">question-answer examples,<br>learning to follow instructions</span></div><div class="farrow">→</div><div class="fbox"><b>Human feedback</b><br><span class="small">answers are rated,<br>to be helpful and safe</span></div></div><h2>4. Temperature</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:22%">Temperature</th>
+<th style="width:40%">Result</th>
+<th>Suited to</th>
+</tr>
+<tr>
+<td>Low (0–0.3)</td>
+<td>Consistent, picks the most likely words</td>
+<td>Facts, summaries, code</td>
+</tr>
+<tr>
+<td>High (0.8–1.2)</td>
+<td>Varied, more "creative", more likely to go astray</td>
+<td>Ideas, stories</td>
+</tr>
+</table></div>
+<h2>5. Hallucination and How to Reduce It</h2>
+<ul>
+<li>An LLM builds answers that <b>sound</b> right; it does not check truth. When it does not know, it can still "invent" convincingly.</li>
+<li>Reduce it with: prompts asking for honesty when unsure, low temperature, asking for sources and checking them.</li>
+<li><b>RAG</b> (Retrieval-Augmented Generation): a program first searches for relevant documents, then the LLM is asked to answer <b>only</b> from those documents. Used in Grade 12 for the pesantren chatbot.</li>
+</ul>
+<h2>Manual Way vs AI Way</h2>
+<div class="two"><div><div class="box"><div class="t">Manual way (must be mastered)</div>Understand the concepts by experimenting with the lab's Ollama: change the prompt and temperature, and observe the results.</div></div><div><div class="box"><div class="t">AI way</div>Example prompt:<br><i>"Explain why LLMs can hallucinate even though they are trained on vast amounts of text. Use an analogy for senior high students."</i></div></div></div><p><b>Check before using an AI answer:</b></p>
+<ol>
+<li>Compare with the material.</li>
+<li>Test it yourself: ask about things the model cannot possibly know (e.g. pesantren data).</li>
+<li>Remember: AI can be wrong even when explaining itself.</li>
+</ol>
+<h2>Adab: Human Knowledge Is Little</h2>
+<div class="box adab"><div class="t">Human Knowledge Is Little</div><div class="arab">وَمَا أُوتِيتُم مِّنَ الْعِلْمِ إِلَّا قَلِيلًا</div><p class="small" style="text-align:center"><i>"…and you have not been given of knowledge except a little."</i> (Qur'an, Al-Isra': 85)</p><p>All human knowledge is little compared with Allah's knowledge, let alone a machine that only imitates patterns in human-written text. This humility keeps us from over-glorifying AI and keeps us careful in checking its answers.</p>
+</div><h2>Summary</h2>
+<ul>
+<li>An LLM guesses the next token from patterns in huge data.</li>
+<li>Token = a piece of text. Context window = the conversation's memory limit.</li>
+<li>Pretraining → fine-tuning → human feedback.</li>
+<li>Low temperature is consistent, high is varied.</li>
+<li>Hallucination: sounds right but is wrong. Reduce with honest prompts, low temperature, source checking, RAG.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/en/grade-11/s1-ch-05.md">Edit this page</a><a class="button" href="../../../pdf/ict-module-en-grade-11.pdf" download>Download PDF Grade 11</a></div><div class="pager"><a class="button outline" href="../s1-ch-04/">← Previous</a><a class="button outline next" href="../s1-ch-06/">Next →</a></div></main><footer>Edition 1 · 2026 · Compiled by <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

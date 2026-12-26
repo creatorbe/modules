@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rekursi dan Kompleksitas Algoritma - Modul TIK Kelas 11 SMA</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="Modul TIK Kelas 11, Pendalaman 1. Menjelaskan rekursi: kasus dasar dan kasus rekursif. Menulis fungsi rekursif sederhana. Mengenali bahaya rekursi tanpa…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/id/grade-11/deepening-01/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-11/deepening-01/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-11/deepening-01/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Rekursi dan Kompleksitas Algoritma - Modul TIK Kelas 11 SMA">
+<meta property="og:description" content="Modul TIK Kelas 11, Pendalaman 1. Menjelaskan rekursi: kasus dasar dan kasus rekursif. Menulis fungsi rekursif sederhana. Mengenali bahaya rekursi tanpa…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/id/grade-11/deepening-01/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-id.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/id/grade-11/deepening-01/", "url": "https://creatorbe.github.io/modules/ict/id/grade-11/deepening-01/", "name": "Rekursi dan Kompleksitas Algoritma - Modul TIK Kelas 11 SMA", "description": "Modul TIK Kelas 11, Pendalaman 1. Menjelaskan rekursi: kasus dasar dan kasus rekursif. Menulis fungsi rekursif sederhana. Mengenali bahaya rekursi tanpa…", "inLanguage": "id", "image": "https://creatorbe.github.io/modules/ict/assets/cover-id.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/id/", "name": "Modul TIK Santri"}, "educationalLevel": "Kelas 11, SMA", "teaches": "Rekursi dan Kompleksitas Algoritma"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Modul TIK Santri", "item": "https://creatorbe.github.io/modules/ict/id/"}, {"@type": "ListItem", "position": 2, "name": "Kelas 11", "item": "https://creatorbe.github.io/modules/ict/id/grade-11/"}, {"@type": "ListItem", "position": 3, "name": "Rekursi dan Kompleksitas Algoritma - Modul TIK Kelas 11 SMA", "item": "https://creatorbe.github.io/modules/ict/id/grade-11/deepening-01/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">Modul TIK Santri</a><a href="../">Kelas 11</a><a class="language" lang="en" href="../../../en/grade-11/deepening-01/">English</a></nav></header><main><div class="head"><div class="kicker">Buku Materi · Kelas 11 · Pendalaman 1</div><h1>Rekursi dan Kompleksitas Algoritma</h1><div class="badges"><span>◆ Pendalaman (pilihan guru / belajar mandiri)</span><span>Pilar: Algoritma</span></div><div class="scroll"><table class="alok"><tr><td><b>Teori (40')</b></td><td>Di kelas: 5' pembuka · 25' materi · 10' kuis kilat. Mandiri: ± 60' membaca contoh + latihan mandiri</td></tr><tr><td><b>Praktikum (40')</b></td><td>Di kelas: lembar praktikum (Bank Soal). Mandiri: kerjakan Level 1–2 lembar praktikum bila diberikan guru</td></tr><tr><td><b>Prasyarat</b></td><td>Buku ini Kelas 11: Searching dan Sorting.</td></tr></table></div></div><h2>Target Bab</h2>
+<p>Setelah bab ini, kamu bisa:</p>
+<ol>
+<li>Menjelaskan rekursi: kasus dasar dan kasus rekursif.</li>
+<li>Menulis fungsi rekursif sederhana.</li>
+<li>Mengenali bahaya rekursi tanpa kasus dasar dan pemborosan perhitungan.</li>
+<li>Membaca notasi O: O(1), O(log n), O(n), O(n log n), O(n²).</li>
+<li>Memilih algoritma berdasarkan pertumbuhan jumlah langkah.</li>
+</ol>
+<div class="box"><div class="t">Di dunia kerja</div>Programmer profesional menilai algoritma dari seberapa cepat ia melambat ketika data membesar. Rekursi dan notasi O adalah materi wajib di kuliah informatika dan wawancara kerja.</div><h2>1. Rekursi</h2>
+<p>Fungsi rekursif memanggil dirinya sendiri untuk versi masalah yang lebih kecil, sampai mencapai <b>kasus dasar</b> yang langsung diketahui jawabannya.</p>
+<pre class="code">def faktorial(n):
+    if n &lt;= 1:              # kasus dasar
+        return 1
+    return n * faktorial(n - 1)   # kasus rekursif
+
+def jumlah_digit(n):
+    if n &lt; 10: return n
+    return n % 10 + jumlah_digit(n // 10)
+
+print(faktorial(5), jumlah_digit(2026))   # 120 10</pre>
+<div class="box warn"><div class="t">Tanpa kasus dasar</div>Fungsi akan memanggil dirinya terus sampai Python berhenti dengan <code>RecursionError</code>. Pastikan setiap panggilan bergerak mendekati kasus dasar.</div><h2>2. Rekursi yang Boros</h2>
+<pre class="code">def fib(n):                       # 0, 1, 1, 2, 3, 5, 8, ...
+    return n if n &lt; 2 else fib(n - 1) + fib(n - 2)
+# fib(30) memanggil fungsi lebih dari 2,6 juta kali karena menghitung ulang hal yang sama</pre>
+<p>Solusinya: simpan hasil yang sudah dihitung (memoization), misalnya dengan <code>@functools.lru_cache</code>, atau ubah ke perulangan biasa.</p>
+<h2>3. Notasi O: Seberapa Cepat Melambat?</h2>
+<div class="scroll"><table>
+<tr>
+<th style="width:14%">Notasi</th>
+<th style="width:16%">Nama</th>
+<th style="width:36%">Contoh</th>
+<th>Langkah bila n = 1.000.000</th>
+</tr>
+<tr>
+<td>O(1)</td>
+<td>Konstan</td>
+<td>Ambil data dari dictionary</td>
+<td>1</td>
+</tr>
+<tr>
+<td>O(log n)</td>
+<td>Logaritmik</td>
+<td>Binary search</td>
+<td>± 20</td>
+</tr>
+<tr>
+<td>O(n)</td>
+<td>Linear</td>
+<td>Linear search, menjumlah list</td>
+<td>1.000.000</td>
+</tr>
+<tr>
+<td>O(n log n)</td>
+<td></td>
+<td>Pengurutan yang baik (sort Python)</td>
+<td>± 20.000.000</td>
+</tr>
+<tr>
+<td>O(n²)</td>
+<td>Kuadratik</td>
+<td>Bubble sort, dua perulangan bersarang</td>
+<td>1.000.000.000.000</td>
+</tr>
+</table></div>
+<p>Pada data kecil semua terasa cepat. Pada data besar, perbedaan O(n log n) dan O(n²) bisa berarti detik melawan berhari-hari.</p>
+<h2>Cara Manual vs Cara dengan AI</h2>
+<div class="two"><div><div class="box"><div class="t">Cara manual (wajib dikuasai)</div>Telusuri pohon panggilan rekursi di kertas untuk n kecil sebelum menjalankan program.</div></div><div><div class="box"><div class="t">Cara dengan AI</div>Contoh prompt:<br><i>"Berapa kompleksitas (notasi O) fungsi saya ini dan bagian mana yang membuatnya lambat? Jelaskan alasannya: [kode]."</i></div></div></div><p><b>Cek sebelum memakai jawaban AI:</b></p>
+<ol>
+<li>Buktikan dengan mengukur waktu untuk beberapa ukuran n.</li>
+<li>Pahami alasannya, bukan sekadar label O.</li>
+<li>Uji hasil fungsi tetap benar setelah dioptimalkan.</li>
+</ol>
+<h2>Adab: Allah Tidak Membebani di Luar Kemampuan</h2>
+<div class="box adab"><div class="t">Allah Tidak Membebani di Luar Kemampuan</div><div class="arab">لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا</div><p class="small" style="text-align:center"><i>"Allah tidak membebani seseorang melainkan sesuai dengan kesanggupannya."</i> (QS. Al-Baqarah: 286)</p><p>Ayat ini tentang taklif syariat yang selalu sesuai kemampuan hamba. Sebagai renungan: rekursi mengajarkan memecah masalah besar menjadi bagian yang sanggup diselesaikan. Kerjakan bagian demi bagian dengan sungguh-sungguh, jangan putus asa melihat besarnya masalah.</p>
+</div><h2>Ringkasan</h2>
+<ul><li>Rekursi: kasus dasar + kasus rekursif yang mendekati dasar.</li><li>Tanpa kasus dasar → RecursionError.</li><li>Rekursi boros (fib) diperbaiki dengan memoization atau perulangan.</li><li>O(1) &lt; O(log n) &lt; O(n) &lt; O(n log n) &lt; O(n²).</li><li>Pilih algoritma berdasarkan pertumbuhan langkah.</li></ul>
+<h2>Latihan Mandiri</h2>
+<ol>
+<li>Apa kasus dasar faktorial?</li>
+<li>Hasil jumlah_digit(907)?</li>
+<li>Kompleksitas binary search?</li>
+<li>Dua perulangan bersarang sepanjang n biasanya berkompleksitas?</li>
+</ol>
+<div class="lmk"><b>Kunci latihan mandiri</b> (cocokkan setelah mengerjakan): <b>1.</b> n ≤ 1 → 1 · <b>2.</b> 16 · <b>3.</b> O(log n) · <b>4.</b> O(n²)</div><div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/id/grade-11/deepening-01.md">Edit halaman ini</a><a class="button" href="../../../pdf/ict-module-id-grade-11.pdf" download>Unduh PDF Kelas 11</a></div><div class="pager"><a class="button outline" href="../s2-ch-09/">← Sebelumnya</a><a class="button outline next" href="../deepening-02/">Berikutnya →</a></div></main><footer>Edisi 1 · 2026 · Disusun oleh <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>

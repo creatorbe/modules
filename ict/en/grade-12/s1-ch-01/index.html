@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building a Pesantren FAQ Chatbot - ICT Module Grade 12 Senior High</title><link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="ICT Module Grade 12, Chapter 1. Explain the architecture of a knowledge-based chatbot (simple RAG). Prepare a correct, verified FAQ knowledge base. Write a…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://creatorbe.github.io/modules/ict/en/grade-12/s1-ch-01/">
+<link rel="alternate" hreflang="en" href="https://creatorbe.github.io/modules/ict/en/grade-12/s1-ch-01/">
+<link rel="alternate" hreflang="id" href="https://creatorbe.github.io/modules/ict/id/grade-12/s1-ch-01/">
+<link rel="alternate" hreflang="x-default" href="https://creatorbe.github.io/modules/ict/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Building a Pesantren FAQ Chatbot - ICT Module Grade 12 Senior High">
+<meta property="og:description" content="ICT Module Grade 12, Chapter 1. Explain the architecture of a knowledge-based chatbot (simple RAG). Prepare a correct, verified FAQ knowledge base. Write a…">
+<meta property="og:url" content="https://creatorbe.github.io/modules/ict/en/grade-12/s1-ch-01/">
+<meta property="og:image" content="https://creatorbe.github.io/modules/ict/assets/cover-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://creatorbe.github.io/modules/ict/en/grade-12/s1-ch-01/", "url": "https://creatorbe.github.io/modules/ict/en/grade-12/s1-ch-01/", "name": "Building a Pesantren FAQ Chatbot - ICT Module Grade 12 Senior High", "description": "ICT Module Grade 12, Chapter 1. Explain the architecture of a knowledge-based chatbot (simple RAG). Prepare a correct, verified FAQ knowledge base. Write a…", "inLanguage": "en", "image": "https://creatorbe.github.io/modules/ict/assets/cover-en.png", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "learningResourceType": "Textbook", "author": {"@type": "Person", "name": "Hasan B", "url": "https://github.com/CreatorB"}, "isPartOf": {"@type": "Book", "@id": "https://creatorbe.github.io/modules/ict/en/", "name": "ICT Module for Santri"}, "educationalLevel": "Grade 12, Senior High", "teaches": "Building a Pesantren FAQ Chatbot"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ICT Module for Santri", "item": "https://creatorbe.github.io/modules/ict/en/"}, {"@type": "ListItem", "position": 2, "name": "Grade 12", "item": "https://creatorbe.github.io/modules/ict/en/grade-12/"}, {"@type": "ListItem", "position": 3, "name": "Building a Pesantren FAQ Chatbot - ICT Module Grade 12 Senior High", "item": "https://creatorbe.github.io/modules/ict/en/grade-12/s1-ch-01/"}]}]}</script>
+<link rel="stylesheet" href="../../../assets/font.css"><link rel="stylesheet" href="../../../assets/web.css"></head>
+<body><header class="topbar"><nav><a href="../../">ICT Module for Santri</a><a href="../">Grade 12</a><a class="language" lang="id" href="../../../id/grade-12/s1-ch-01/">Bahasa Indonesia</a></nav></header><main><div class="head"><div class="kicker">Learning Book · Grade 12 · Semester 1 · Chapter 1</div><h1>Building a Pesantren FAQ Chatbot</h1><div class="badges"><span>★ Core</span><span>Strand: Artificial Intelligence</span></div><div class="scroll"><table class="alok"><tr><td><b>Theory (40')</b></td><td>5' opening · 25' lesson · 10' quick quiz</td></tr><tr><td><b>Practicum (40')</b></td><td>5' typing · 30' practicum sheet · 5' save &amp; oral check</td></tr></table></div></div><h2>Chapter Goals</h2>
+<p>After this chapter, you can:</p>
+<ol>
+<li>Explain the architecture of a knowledge-based chatbot (simple RAG).</li>
+<li>Prepare a correct, verified FAQ knowledge base.</li>
+<li>Write a program that retrieves relevant answers.</li>
+<li>Connect the search results to the LLM on the lab server.</li>
+<li>Restrict the chatbot to answer only from sources and be honest when it does not know.</li>
+</ol>
+<div class="box"><div class="t">In the workplace</div>Many organisations deploy chatbots to answer routine questions: schedules, admission requirements, services. Building an accurate, safe chatbot is a highly sought applied AI skill.</div><h2>1. Architecture</h2>
+<div class="flow"><div class="fbox">User question</div><div class="farrow">→</div><div class="fbox">Find relevant FAQs</div><div class="farrow">→</div><div class="fbox">Build the prompt: context + question</div><div class="farrow">→</div><div class="fbox">The LLM answers from the context</div><div class="farrow">→</div><div class="fbox">Show the answer + sources</div></div><p>This is the concept of <b>RAG</b> (Retrieval-Augmented Generation). The LLM is not left to guess freely, but is given correct pieces of knowledge.</p>
+<h2>2. The Knowledge Base</h2>
+<pre class="code"># faq.csv
+question,answer,source
+When can parents visit?,Sunday 08:00–15:00 in the guest room.,Code of Conduct Ch. 4
+What is needed for home leave?,Fill in the leave form and get the homeroom teacher's approval.,Santri Affairs Office</pre>
+<div class="box warn"><div class="t">Important</div>FAQ content must come from official pesantren documents and be checked by the officers. The chatbot does <b>not</b> answer questions of religious rulings or fatwa: it directs them to an ustadz.</div><h2>3. Finding Relevant FAQs</h2>
+<pre class="code">import csv, re
+def words(t): return set(re.findall(r"\w+", t.lower()))
+
+faq = list(csv.DictReader(open("faq.csv", encoding="utf-8")))
+def search(q, k=2):
+    scores = [(len(words(q) &amp; words(f["question"] + " " + f["answer"])), f) for f in faq]
+    scores.sort(key=lambda x: x[0], reverse=True)
+    return [f for s, f in scores[:k] if s &gt; 0]</pre>
+<p class="small">This is simple keyword search. An advanced version uses <i>embeddings</i> (meaning vectors), e.g. Ollama's <code>/api/embed</code> endpoint, so questions with different words but the same meaning are still found.</p><h2>4. Prompt and Limits</h2>
+<pre class="code">context = "\n".join(f"- {f['answer']} (source: {f['source']})" for f in search(q))
+prompt = f"""You are the Pesantren's information assistant. Answer ONLY from the context.
+If the answer is not in the context, say: "Sorry, I don't have that information yet.
+Please contact the secretariat." Do not answer questions of religious rulings.
+Context:
+{context}
+Question: {q}
+Short, polite answer:"""</pre>
+<p>Call the lab LLM with the <code>ask()</code> function from Grade 11. Show the sources below the answer so users can check.</p>
+<h2>Manual Way vs AI Way</h2>
+<div class="two"><div><div class="box"><div class="t">Manual way (must be mastered)</div>Collect and verify the FAQs yourself from the officers. A chatbot's quality is decided by the quality of its data.</div></div><div><div class="box"><div class="t">AI way</div>Example prompt:<br><i>"My RAG chatbot often answers outside the given context. How can I improve the prompt and the flow?"</i></div></div></div><p><b>Check before using an AI answer:</b></p>
+<ol>
+<li>Test the improvement with questions outside the FAQ.</li>
+<li>Internal pesantren data is not sent to outside AI services without permission. Use the lab server.</li>
+<li>Officers check the chatbot's answers before public use.</li>
+</ol>
+<h2>Adab: No Fatwa Without Knowledge</h2>
+<div class="box adab"><div class="t">No Fatwa Without Knowledge</div><div class="arab">مَنْ أُفْتِيَ بِغَيْرِ عِلْمٍ كَانَ إِثْمُهُ عَلَى مَنْ أَفْتَاهُ</div><p class="small" style="text-align:center"><i>"Whoever is given a fatwa without knowledge, the sin is upon the one who gave it to him."</i> (Narrated by Abu Dawud no. 3657; graded hasan by Al-Albani)</p><p>A chatbot that answers without basis can mislead many people, and its maker shares the consequences. Restrict the chatbot to answering from correct sources, and direct religious questions to an ustadz.</p>
+</div><h2>Summary</h2>
+<ul>
+<li>RAG: retrieve knowledge first, then the LLM answers from the context.</li>
+<li>FAQs from official documents, verified.</li>
+<li>Simple keyword search; advanced versions use embeddings.</li>
+<li>Prompt: answer only from context, honest when absent, decline fatwa.</li>
+<li>Show sources. Use the lab server for internal data.</li>
+</ul>
+<div class="actions"><a class="button outline" href="https://github.com/CreatorB/modules/edit/main/ict/en/grade-12/s1-ch-01.md">Edit this page</a><a class="button" href="../../../pdf/ict-module-en-grade-12.pdf" download>Download PDF Grade 12</a></div><div class="pager"><a class="button outline next" href="../s1-ch-02/">Next →</a></div></main><footer>Edition 1 · 2026 · Compiled by <a href="https://github.com/CreatorB">Hasan B</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer></body></html>
